@@ -4,7 +4,8 @@
   "scripts": {
     "test": "node --test",
     "data": "node scripts/build-data.mjs",
-    "start": "python3 -m http.server 8000"
+    "start": "python3 -m http.server 8000",
+    "tickets": "node scripts/ticketmaster.mjs"
   },
   "repository": {
     "type": "git",

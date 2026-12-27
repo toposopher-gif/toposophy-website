@@ -27,6 +27,10 @@ This rewrites `data/planner.json`. For another year, use `npm run data -- 2028`.
 
 - `data/events.json`: published events, conferences and exhibitions, with a source for each date. `tentative` means the date comes from a listing site or could not be confirmed. `known` is a published attendance figure, shown as a hint and never added to the score. `data/school-extra.json`: school breaks that the open sources lack. Both were collected by hand for 2027 and need redoing each year.
 
+## Ticketmaster (not connected yet)
+
+`npm run tickets` fetches ticketed events near each destination into `data/ticketmaster.json`. It needs `TICKETMASTER_API_KEY` and, behind a proxy, `NODE_USE_ENV_PROXY=1`. The file is git-ignored because Ticketmaster's terms allow caching only for reasonable periods. The app does not read it yet.
+
 ## How far to trust it
 
 The holiday (+20%) and weekend (+15%) uplifts are judgements. Two checks were run in December 2026:
