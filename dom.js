@@ -7,3 +7,18 @@ export const store = {
   get(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked: keep going without saving */ } },
 };
+// Offers a file. False if the person declined or the page may not save files.
+export async function download(name, text, type = 'text/csv') {
+  if (window.claude?.use) { // hosted as a Claude artifact, where ordinary downloads are blocked
+    try {
+      const downloads = await window.claude.use('downloads');
+      if (!downloads) throw new Error('unavailable');
+      await downloads.save({ filename: name, data: text });
+      return true;
+    } catch (err) { console.warn('Download not saved', err); return false; }
+  }
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  el('a', { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return true;
+}

@@ -1,7 +1,8 @@
 import { $, el, link, plural, store } from './dom.js';
 import * as calendar from './calendar.js';
+import * as check from './check.js';
 import * as world from './world.js';
-import { extremeWeek, rankAreas } from './model.js';
+import { drawsCrowd, extremeWeek, rankAreas } from './model.js';
 import { ahead, alertsFor, holidaysAhead, marketAlerts, serious } from './overview.js';
 
 // The shell: the places a person follows, the three views, and the overview of the active place.
@@ -14,7 +15,7 @@ const the = (c) => (/^(Netherlands|United|Philippines|Bahamas|Maldives|Gambia|De
 const day = (s, o = { day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...o }).format(Date.parse(`${s}T00:00:00Z`));
 const span = (a, b) => (a === b ? day(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)}–${day(b)}` : `${day(a)} – ${day(b)}`);
 const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
-const VIEWS = ['overview', 'calendar', 'world'];
+const VIEWS = ['overview', 'pressure', 'calendar', 'world'];
 
 let planner, monitor, places = [], active = null, jumping = false;
 const destOf = (p) => planner.destinations.find((d) => d.id === p);
@@ -118,6 +119,32 @@ function table(title, list) {
   s.className = 'full'; return s;
 }
 
+// Local facts that fill in the recommendations and the playbook. Countries have none.
+function factsFor(d) {
+  if (!d) return {};
+  const days = calendar.forecastFor(d), left = ahead(days, today, 366), next = left.length > 7 ? left : days, peak = extremeWeek(next), best = top(next);
+  const areas = rankAreas(d.areas?.list, { ...best, events: [] }).map((a) => a.name), high = new Map(next.filter((x) => x.index >= 75).map((x) => [x.date, x.index]));
+  const events = d.published.filter((e) => drawsCrowd(e) && [...high.keys()].some((k) => e.start <= k && k <= e.end)).map((e) => ({ e, at: Math.max(...[...high].filter(([k]) => e.start <= k && k <= e.end).map(([, v]) => v)) })).sort((a, b) => b.at - a.at);
+  const very = next.filter((x) => x.level.id === 4).length;
+  return { week: span(peak.start, peak.end), area: areas[0], area2: areas[1], event: events[0]?.e.name, busy: very && `${very} very busy days` };
+}
+const checkPlace = (p) => { const d = destOf(p); return { id: p, name: nameOf(p), area: d?.area, facts: factsFor(d) }; };
+let checkTab = '';
+function openCheck(t) { checkTab = t; jump('pressure'); scrollTo(0, 0); }
+function checkSection(p) {
+  const r = check.result(p), open = r.actions.filter((a) => a.status < 2).slice(0, 5), started = r.prep.answered > 0;
+  const s = section('Visitor pressure check', '', check.meters(r));
+  if (open.length) s.append(el('h3', { textContent: 'Do these first' }), el('ol', { className: 'facts' }, ...open.map((a, i) => el('li', {}, `${i + 1}. ${a.title}`, el('small', { textContent: `${a.when}${a.status ? '. In progress' : ''}` })))));
+  s.append(started ? press('See results and actions', () => openCheck('results'), 'main') : press('Start the assessment', () => openCheck('questions'), 'main'));
+  s.className = 'full'; return s;
+}
+function pressureView() {
+  const t = checkTab; checkTab = '';
+  if (active && check.ready()) return check.show(checkPlace(active), t);
+  $('v-pressure').replaceChildren(el('p', { className: 'reading', textContent: check.ready() ? 'Choose a place on the overview first.' : "The assessment content isn't included in this copy of the app." }), press('Go to the overview', () => { location.hash = 'overview'; }));
+  return { title: 'Visitor pressure check', sub: 'How much pressure there is, how ready you are for it, and what to do first.' };
+}
+
 function overview() {
   if (!active) {
     const box = el('div', { className: 'choices' }, ...planner.destinations.map((d) => press(d.name, () => addPlace(d.id))));
@@ -129,6 +156,7 @@ function overview() {
   const code = codeOf(active), d = destOf(active), inside = inCountry(code), kids = [];
   const next = d ? ahead(calendar.forecastFor(d), today) : [];
   if (places.length > 1) kids.push(table('Your places', places));
+  if (check.ready()) kids.push(checkSection(active));
   if (monitor) kids.push(nowSection(active));
   if (next.length) kids.push(aheadSection(d, next));
   if (monitor) kids.push(adviceSection(code));
@@ -158,16 +186,17 @@ function render() {
   for (const a of document.querySelectorAll('nav a')) if (a.hash === `#${v}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   $('w-mapbox').hidden = v !== 'world' || !monitor;
   if (v === 'world' && !monitor) $('v-world').hidden = true;
-  const head = v === 'overview' ? overview() : v === 'calendar' ? calendarView() : monitor ? world.head : { title: "The disruption data couldn't be loaded", sub: 'Refresh the page to try again.' };
+  const head = v === 'overview' ? overview() : v === 'pressure' ? pressureView() : v === 'calendar' ? calendarView() : monitor ? world.head : { title: "The disruption data couldn't be loaded", sub: 'Refresh the page to try again.' };
   $('headline').textContent = head.title; $('summary').textContent = head.sub;
 }
 
 try {
   const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
   const optional = (u) => get(u).catch((err) => { console.error(err); return null; }); // each view works without the others' data
-  const [p, areas, m, land] = await Promise.all([get('data/planner.json'), optional('data/areas.json'), optional('data/monitor.json'), optional('data/land.json')]);
+  const [p, areas, m, land, content, bench] = await Promise.all([get('data/planner.json'), optional('data/areas.json'), optional('data/monitor.json'), optional('data/land.json'), optional('data/private/pressure.json'), optional('data/benchmarks.json')]);
   planner = p; monitor = m;
   calendar.init(planner, areas, () => { if (view() === 'calendar') { $('headline').textContent = calendar.head.title; $('summary').textContent = calendar.head.sub; } });
+  if (content) check.init(content, bench, () => {});
   if (monitor) {
     world.init(monitor, land ?? { path: '' });
     if (world.late()) { $('old').hidden = false; $('old').textContent = `The disruption data is ${world.age()} old, so an update was missed. Check the sources for the current situation.`; }

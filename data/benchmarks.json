@@ -1,0 +1,242 @@
+{
+ "built": "2026-12-27",
+ "year": 2025,
+ "regions": {
+  "residents": 244,
+  "land": 244,
+  "season": 244,
+  "growth": 237
+ },
+ "destinations": {
+  "athens": {
+   "residents": {
+    "value": 3.399,
+    "pct": 30
+   },
+   "land": {
+    "value": 3377.71,
+    "pct": 86
+   },
+   "season": {
+    "value": 0.3749,
+    "pct": 45
+   },
+   "growth": {
+    "value": 0.1624,
+    "pct": 81
+   }
+  },
+  "south-aegean": {
+   "residents": {
+    "value": 127.9242,
+    "pct": 100
+   },
+   "land": {
+    "value": 7997.67,
+    "pct": 94
+   },
+   "season": {
+    "value": 0.587,
+    "pct": 92
+   },
+   "growth": {
+    "value": 0.0686,
+    "pct": 55
+   }
+  },
+  "crete": {
+   "residents": {
+    "value": 56.6705,
+    "pct": 98
+   },
+   "land": {
+    "value": 4238.32,
+    "pct": 89
+   },
+   "season": {
+    "value": 0.5513,
+    "pct": 88
+   },
+   "growth": {
+    "value": 0.0476,
+    "pct": 41
+   }
+  },
+  "thessaloniki": {
+   "residents": {
+    "value": 10.5588,
+    "pct": 82
+   },
+   "land": {
+    "value": 1011.54,
+    "pct": 61
+   },
+   "season": {
+    "value": 0.6139,
+    "pct": 94
+   },
+   "growth": {
+    "value": 0.0813,
+    "pct": 62
+   }
+  },
+  "amsterdam": {
+   "residents": {
+    "value": 13.5881,
+    "pct": 90
+   },
+   "land": {
+    "value": 14800.05,
+    "pct": 97
+   },
+   "season": {
+    "value": 0.3208,
+    "pct": 18
+   },
+   "growth": {
+    "value": 0.1595,
+    "pct": 79
+   }
+  },
+  "barcelona": {
+   "residents": {
+    "value": 11.0488,
+    "pct": 84
+   },
+   "land": {
+    "value": 2808.21,
+    "pct": 83
+   },
+   "season": {
+    "value": 0.4587,
+    "pct": 73
+   },
+   "growth": {
+    "value": 0.0668,
+    "pct": 54
+   }
+  },
+  "copenhagen": {
+   "residents": {
+    "value": 8.1737,
+    "pct": 72
+   },
+   "land": {
+    "value": 6481.21,
+    "pct": 92
+   },
+   "season": {
+    "value": 0.3506,
+    "pct": 34
+   },
+   "growth": {
+    "value": 0.2688,
+    "pct": 90
+   }
+  },
+  "dubrovnik": {
+   "residents": {
+    "value": 67.5943,
+    "pct": 99
+   },
+   "land": {
+    "value": 3646.43,
+    "pct": 87
+   },
+   "season": {
+    "value": 0.717,
+    "pct": 99
+   },
+   "growth": {
+    "value": 0.0368,
+    "pct": 35
+   }
+  },
+  "lisbon": {
+   "residents": {
+    "value": 9.2866,
+    "pct": 76
+   },
+   "land": {
+    "value": 15149.43,
+    "pct": 97
+   },
+   "season": {
+    "value": 0.3029,
+    "pct": 11
+   }
+  },
+  "paris": {
+   "residents": {
+    "value": 7.2014,
+    "pct": 67
+   },
+   "land": {
+    "value": 7561.29,
+    "pct": 94
+   },
+   "season": {
+    "value": 0.2787,
+    "pct": 1
+   },
+   "growth": {
+    "value": 0.0674,
+    "pct": 54
+   }
+  },
+  "rome": {
+   "residents": {
+    "value": 10.7779,
+    "pct": 83
+   },
+   "land": {
+    "value": 3628.53,
+    "pct": 87
+   },
+   "season": {
+    "value": 0.2948,
+    "pct": 7
+   },
+   "growth": {
+    "value": 0.5766,
+    "pct": 100
+   }
+  },
+  "venice": {
+   "residents": {
+    "value": 15.2792,
+    "pct": 92
+   },
+   "land": {
+    "value": 4274.68,
+    "pct": 90
+   },
+   "season": {
+    "value": 0.517,
+    "pct": 84
+   },
+   "growth": {
+    "value": 0.041,
+    "pct": 37
+   }
+  },
+  "vienna": {
+   "residents": {
+    "value": 9.6142,
+    "pct": 78
+   },
+   "land": {
+    "value": 49243.57,
+    "pct": 100
+   },
+   "season": {
+    "value": 0.2974,
+    "pct": 9
+   },
+   "growth": {
+    "value": 0.1595,
+    "pct": 80
+   }
+  }
+ }
+}

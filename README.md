@@ -1,8 +1,9 @@
 # Destination Overview
 
-A static web app for tourism authorities. People pick the cities or countries they look after and get three views:
+A static web app for tourism authorities. People pick the cities or countries they look after and get four views:
 
 - **Overview**: current alerts there and in the visitor markets, what other governments say about travelling there, and the next 8 weeks of crowds, busy areas, events and school holidays.
+- **Pressure check**: scores exposure (open data) and preparedness (15 answers), recommends actions and includes a toolkit.
 - **Crowd calendar**: which days of 2027 are likely to be crowded in 13 European destinations, and where.
 - **Disruptions**: the worldwide list and map.
 
@@ -49,6 +50,12 @@ The forecast has not been compared with real daily visitor counts.
 ## Parts of the city
 
 `npm run areas` writes `data/areas.json`: up to 12 walkable areas per destination, ranked half by well-known sights (Wikidata) and half by short-term rental reviews in the last 12 months (Inside Airbnb, CC BY 4.0, credit required). Hotels, shopping and nightlife are missing. The planner works without the file. On a given day, places with the user's own events come first, then places with a `mass` event or a known attendance of 10,000 or more, then the usual order.
+
+## Assessments
+
+`assess.js` scores and ranks, `check.js` shows it. The questions, actions and toolkit are data in `data/private/`, which is git-ignored because this repository is public. The live copy is kept with the private app. Without it, the page still works and says the content is missing.
+
+`npm run benchmarks` writes `data/benchmarks.json`: each destination's region compared with every EU region that reports to Eurostat, on nights per resident, nights per square km, share in the three busiest months, and growth since 2019. Exposure is the plain average of those four percentiles.
 
 ## Disruption data
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Destination Overview</title>
-<meta name="claude:search" content="A destination overview for tourism authorities. Pick cities or countries to see current alerts there and in their visitor markets, what governments say about travelling there, and expected crowds over the next weeks. A crowd calendar covers 13 European destinations in 2027, with maps of the busiest areas. A world map lists outbreaks, disasters, outages and other disruption. Also known as a tourism dashboard, crowd calendar or risk monitor.">
+<meta name="claude:search" content="A destination overview for tourism authorities. Pick cities or countries to see current alerts there and in their visitor markets, what governments say about travelling there, and expected crowds over the next weeks. A visitor pressure check scores exposure and preparedness, recommends actions and includes a playbook and checklists. A crowd calendar covers 13 European destinations in 2027, with maps of the busiest areas. A world map lists outbreaks, disasters, outages and other disruption.">
 <meta name="description" content="Crowds and disruption for the cities and countries you look after.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,7 +13,7 @@
   <div class="wrap">
     <div class="bar">
       <p class="brand">Destination Overview</p>
-      <nav aria-label="Views"><a href="#overview">Overview</a><a href="#calendar">Crowd calendar</a><a href="#world">Disruptions</a></nav>
+      <nav aria-label="Views"><a href="#overview">Overview</a><a href="#pressure">Pressure check</a><a href="#calendar">Crowd calendar</a><a href="#world">Disruptions</a></nav>
     </div>
     <div id="places" hidden><ul id="chips" aria-label="Your places"></ul><label class="sr" for="add">Add a city or country</label><select id="add"></select></div>
     <h1 id="headline" tabindex="-1">Loading data…</h1>
@@ -24,6 +24,7 @@
 <main class="wrap">
   <p id="old" hidden></p>
   <div id="v-overview" hidden></div>
+  <div id="v-pressure" hidden></div>
   <div id="v-calendar" hidden>
     <p id="nocalendar" hidden></p>
     <div id="caldests" class="choices" hidden></div>

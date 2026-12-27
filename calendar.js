@@ -1,6 +1,6 @@
 import { drawsCrowd, placeEvents, rankAreas, smooth, busyPeriods, addDays, forecast, extremeWeek, levelOf, LEVELS, DEFAULTS, weekday, cleanEvent, parseEvents, toCsv, parse } from './model.js';
 
-import { $, el, link, plural, store } from './dom.js';
+import { $, download as saveFile, el, link, plural, store } from './dom.js';
 
 // The crowd calendar for one destination. The shell calls init once, then pick for each destination.
 const fmt = (d, o) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...o }).format(parse(d));
@@ -389,19 +389,7 @@ export function pick(id) {
   update();
 }
 
-async function download(name, text) {
-  if (window.claude?.use) { // hosted as a Claude artifact, where ordinary downloads are blocked
-    try {
-      const downloads = await window.claude.use('downloads');
-      if (!downloads) throw new Error('unavailable');
-      await downloads.save({ filename: name, data: text });
-    } catch (err) { console.warn('Download not saved', err); $('dlmsg').textContent = 'The file was not saved.'; }
-    return;
-  }
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
-  el('a', { href: url, download: name }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
+const download = async (name, text) => { $('dlmsg').textContent = await saveFile(name, text) ? '' : 'The file was not saved.'; };
 
 $('eventform').onsubmit = (e) => {
   e.preventDefault();
