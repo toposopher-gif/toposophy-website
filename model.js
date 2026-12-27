@@ -74,7 +74,7 @@ export function forecast({ year, destination, holidays, events = [], settings = 
     const todays = events.filter((e) => e.start <= d.date && d.date <= e.end);
     const extra = todays.reduce((s, e) => s + e.people, 0);
     const index = ((nights + extra) / peak) * 100;
-    return { ...d, nights, extra, events: todays, index, level: levelOf(index) };
+    return { ...d, nights, extra, events: todays, index, level: levelOf(Math.round(index)) };
   });
 }
 
