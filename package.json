@@ -5,7 +5,8 @@
     "test": "node --test",
     "data": "node scripts/build-data.mjs",
     "start": "python3 -m http.server 8000",
-    "tickets": "node scripts/ticketmaster.mjs"
+    "tickets": "node scripts/ticketmaster.mjs",
+    "monitor": "NODE_USE_ENV_PROXY=1 node monitor/collect.mjs"
   },
   "repository": {
     "type": "git",

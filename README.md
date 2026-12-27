@@ -39,3 +39,12 @@ The holiday (+20%) and weekend (+15%) uplifts are judgements. Two checks were ru
 - **Venice's 72 access-fee days for 2027.** The planner ranks a fee day above another day in the same month 87% of the time. Chance would give 50%. Most fee days are weekends, so this mainly tests the weekend pattern.
 
 The forecast has not been compared with real daily visitor counts.
+
+# Global Disruption Monitor
+
+A separate tool in `monitor/`. It collects public feeds on natural hazards, software flaws used in attacks, internet outages and cloud incidents, and shows which reports are independently confirmed.
+
+- `npm run monitor` reads all 13 sources once and writes `monitor/data/monitor.json`. Nothing refreshes it automatically yet.
+- `monitor/rules.js` holds the matching and grading rules, tested in `test/monitor.test.js`.
+- Serve the repository root and open `/monitor/`.
+- Check each source's reuse terms before publishing or selling this.
