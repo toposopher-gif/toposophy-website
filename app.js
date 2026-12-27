@@ -1,4 +1,4 @@
-import { smooth, busyPeriods, addDays, forecast, extremeWeek, levelOf, LEVELS, DEFAULTS, weekday, cleanEvent, parseEvents, toCsv, parse } from './model.js';
+import { rankAreas, smooth, busyPeriods, addDays, forecast, extremeWeek, levelOf, LEVELS, DEFAULTS, weekday, cleanEvent, parseEvents, toCsv, parse } from './model.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -89,7 +89,7 @@ function openTab(name, open = true) {
 function choose(date, scroll) {
   selected = date;
   tip.hidden = true;
-  mark(); renderDetail(); drawChart(); openTab('day');
+  mark(); renderDetail(); renderAreas(); drawChart(); openTab('day');
   const b = document.querySelector(`[data-date="${date}"]`);
   const sheetTop = matchMedia('(max-width:960px)').matches ? $('panel').getBoundingClientRect().top : innerHeight;
   const r = b.getBoundingClientRect();
@@ -136,6 +136,8 @@ function renderDetail() {
     el('h3', { textContent: 'What makes up the score' }), parts,
   ];
   if (p.holiday < 0 || p.weekend < 0) kids.push(el('p', { className: 'muted', textContent: 'A minus means quieter than the average day that month.' }));
+  const spots = rankAreas(dest.areas?.list, d).slice(0, 3);
+  if (spots.length) kids.push(el('h3', { textContent: 'Most pressure likely around' }), el('p', {}, `${spots.map((a) => a.name).join('; ')}. `, el('a', { href: '#where', textContent: 'See the map' })));
   const pub = publishedOn(d.date), busy = dest.busyDays?.dates.includes(d.date);
   if (pub.length || d.events.length || busy) {
     kids.push(el('h3', { textContent: 'On this day' }), el('ul', { className: 'list' },
@@ -149,6 +151,54 @@ function renderDetail() {
   else kids.push(el('details', {}, el('summary', { textContent: `${d.off.length} of ${dest.markets.length} main markets on holiday` }),
     el('ul', { className: 'list' }, ...d.off.map((o) => el('li', {}, el('span', {}, o.name, el('small', { textContent: `${o.reason}${o.part < 1 ? `, ${Math.round(o.part * 100)}% of regions` : ''}` })))))));
   $('p-day').replaceChildren(...kids);
+}
+
+// Parts of the city, strongest first, for the selected day.
+function renderAreas() {
+  const d = days.find((x) => x.date === selected), { list: found = [], cells = [], stays } = dest.areas ?? {};
+  const list = rankAreas(found, d);
+  $('where').hidden = !list.length;
+  if (!list.length) return;
+  const towns = [...new Set(list.map((a) => a.town))];
+  $('wheretitle').textContent = `Where pressure is highest in ${towns.length > 1 ? `${towns.slice(0, -1).join(', ')} and ${towns.at(-1)}` : towns[0]}`;
+  const level = d.level.id >= 3 ? 'Expect the most pressure in these areas, strongest first.' : 'Any crowding is most likely in these areas, strongest first.';
+  $('wherenote').textContent = `${long(d.date)} is ${d.level.name.toLowerCase()} overall (${Math.round(d.index)}). ${level} ${list.some((a) => a.extra) ? 'Areas with your events that day come first.' : 'The order only changes by day if you place an event in an area.'}`;
+  $('maps').replaceChildren(...towns.map((t) => el('figure', {}, areaMap(list, cells, t), towns.length > 1 ? el('figcaption', { textContent: t }) : '')));
+  $('mapkey').textContent = stays ? 'Stronger colour means more guest stays in short-term rentals. Numbers match the list.' : 'Numbers match the list. No guest stay data is available here, so the order uses sights only.';
+  const top = Math.max(...list.flatMap((a) => [a.sights, a.stays ?? 0]));
+  const bar = (label, v) => { const i = el('i'); i.style.width = `${v / top * 100}%`; return [el('dt', { textContent: label }), el('div', { className: 'track', ariaHidden: 'true' }, i), el('dd', { textContent: `${v < 1 ? v : Math.round(v)}%` })]; };
+  $('areas').replaceChildren(...list.map((a) => {
+    const known = a.places.filter((p) => p.visitors).slice(0, 2).map((p) => `${p.name}: ${num(p.visitors)} visitors in ${p.year}`);
+    const others = a.places.map((p) => p.name).filter((n) => !a.name.includes(n)).slice(0, 3);
+    return el('li', {},
+      el('div', {},
+        el('h3', {}, link(a.name, `https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=16/${a.lat}/${a.lon}`), towns.length > 1 ? `, ${a.town}` : ''),
+        others.length ? el('p', { textContent: `Also ${others.join(', ')}` }) : '',
+        a.extra ? el('p', { className: 'extra', textContent: a.events.map((e) => `${e.name}: +${num(e.people)}`).join('; ') }) : '',
+        known.length ? el('p', { className: 'sum', textContent: `${known.join('. ')}.` }) : ''),
+      el('dl', { className: 'parts' }, ...bar('Sights', a.sights), ...(a.stays === null ? [] : bar('Stays', a.stays))));
+  }));
+}
+
+// A town drawn from its guest stays, with the numbered areas on top.
+function areaMap(list, cells, town) {
+  const mine = list.filter((a) => a.town === town), k = Math.cos(mine[0].lat * Math.PI / 180);
+  const X = (lon) => lon * k * 1000, Y = (lat) => -lat * 1000, pad = 9;
+  const xs = mine.map((a) => X(a.lon)), ys = mine.map((a) => Y(a.lat));
+  // Every map is at least 28 units wide (about 3 km), and close to 4:3.
+  let x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+  const w = Math.max(28, x1 - x0, (y1 - y0) * 4 / 3), h = w * 3 / 4, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  x0 = cx - w / 2; y0 = cy - h / 2;
+  const root = svg('svg', { viewBox: `${x0} ${y0} ${w} ${h}`, role: 'img', 'aria-label': `Map of ${town}: ${mine.map((a) => `${list.indexOf(a) + 1}, ${a.name}`).join('; ')}` });
+  const seen = cells.filter(([lon, lat]) => X(lon) > x0 - 2 && X(lon) < x0 + w + 2 && Y(lat) > y0 - 2 && Y(lat) < y0 + h + 2);
+  const max = Math.max(...seen.map((c) => c[2]));
+  root.append(...seen.map(([lon, lat, v]) => svg('rect', { class: 'cell', x: X(lon) - 1, y: Y(lat) - 1, width: 1.92, height: 1.92, opacity: (0.1 + 0.8 * Math.sqrt(v / max)).toFixed(2) })));
+  for (const a of [...mine].reverse()) {
+    const g = svg('g', { class: 'pin' }), r = w / 38;
+    g.append(svg('circle', { cx: X(a.lon), cy: Y(a.lat), r }), svg('text', { x: X(a.lon), y: Y(a.lat), 'font-size': r * 1.25, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, list.indexOf(a) + 1));
+    root.append(g);
+  }
+  return root;
 }
 
 function periodTitle(p) {
@@ -295,7 +345,7 @@ function renderEvents() {
     const b = el('button', { type: 'button', textContent: 'Remove' });
     b.setAttribute('aria-label', `Remove ${e.name}`);
     b.onclick = () => { events.splice(i, 1); saveEvents(); };
-    return el('li', {}, el('span', { textContent: `${e.name} (${e.type}), ${when(e)}, +${num(e.people)} a day` }), b);
+    return el('li', {}, el('span', { textContent: `${e.name} (${e.type}), ${when(e)}, +${num(e.people)} a day${e.area ? `, ${e.area}` : ''}` }), b);
   }));
   $('export').disabled = !events.length;
 }
@@ -319,7 +369,7 @@ function update() {
   $('hout').textContent = `+${Math.round(settings.holidayUplift * 100)}%`;
   $('wout').textContent = `+${Math.round(settings.weekendUplift * 100)}%`;
   const periods = busyPeriods(days);
-  renderHeadline(periods); renderCalendar(); renderDetail(); renderPeriods(periods); renderEvents(); renderPublished(); drawChart();
+  renderHeadline(periods); renderCalendar(); renderDetail(); renderAreas(); renderPeriods(periods); renderEvents(); renderPublished(); drawChart();
 }
 
 function pick(id) {
@@ -328,6 +378,8 @@ function pick(id) {
   store.set('vpp:destination', dest.id);
   events = store.get(`vpp:events:${dest.id}`, []);
   selected = null;
+  $('ev-area').replaceChildren(el('option', { value: '', textContent: 'Not set' }), ...(dest.areas?.list ?? []).map((a) => el('option', { value: a.name, textContent: a.name })));
+  $('wherecheck').textContent = dest.areaCheck;
   $('curvetitle').textContent = `${dest.name} through ${data.year}`;
   $('notes').replaceChildren(...[...dest.notes, ...data.notes].map((t) => el('li', { textContent: t })));
   update();
@@ -385,6 +437,13 @@ try {
   const res = await fetch('data/planner.json');
   if (!res.ok) throw new Error(res.status);
   data = await res.json();
+  const extra = await fetch('data/areas.json').then((r) => (r.ok ? r.json() : null)).catch(() => null); // optional: the rest works without it
+  for (const d of data.destinations) {
+    d.areas = extra?.areas[d.id];
+    const c = extra?.check.find((x) => x.dest === d.id);
+    d.areaCheck = `Sights and stays count for half each. “Sights” is an area's share of well-known places. “Stays” is its share of short-term rental reviews in the last 12 months, so hotels are missing. ${c ? `For ${c.places} sights here with official visitor counts, ranking by fame matches ranking by visitors ${c.correlation >= 0.6 ? 'well' : c.correlation >= 0.35 ? 'only partly' : 'poorly, so check the order locally'} (correlation ${c.correlation}).` : 'Too few official visitor counts exist here to test this.'} Shopping, nightlife, stations and cruise terminals are under-represented, and a big sight that stands alone can rank too low or be missing.`;
+  }
+  if (extra) data.sources.push({ name: 'Wikidata', url: 'https://www.wikidata.org/', detail: 'Sights, coordinates and visitor counts' }, { name: 'Inside Airbnb', url: 'https://insideairbnb.com/get-the-data/', detail: 'Short-term rental reviews by location, September 2026, CC BY 4.0' });
   $('destination').append(...data.destinations.map((d) => el('option', { value: d.id, textContent: d.name })));
   $('sources').append(...data.sources.map((s) => el('li', {}, el('a', { href: s.url, textContent: s.name }), ` ${s.detail}`)));
   $('app').hidden = false; $('status').hidden = true;

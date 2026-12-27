@@ -40,11 +40,15 @@ The holiday (+20%) and weekend (+15%) uplifts are judgements. Two checks were ru
 
 The forecast has not been compared with real daily visitor counts.
 
+## Parts of the city
+
+`npm run areas` writes `data/areas.json`: up to 12 walkable areas per destination, ranked half by well-known sights (Wikidata) and half by short-term rental reviews in the last 12 months (Inside Airbnb, CC BY 4.0, credit required). Hotels, shopping and nightlife are missing. The planner works without the file.
+
 # Global Disruption Monitor
 
-A separate tool in `monitor/`. It collects public feeds on natural hazards, software flaws used in attacks, internet outages and cloud incidents, and shows which reports are independently confirmed.
+A separate tool in `monitor/`. It collects public feeds on travel advice, disease outbreaks, European weather, US airports, natural hazards, software flaws used in attacks, internet outages and cloud incidents, and shows which reports are independently confirmed.
 
-- `npm run monitor` reads all 13 sources once and writes `monitor/data/monitor.json`. A scheduled Claude task runs this every 6 hours and updates the private preview. It does not commit the data, so the copy in this repository goes out of date.
-- `monitor/rules.js` holds the matching and grading rules, tested in `test/monitor.test.js`.
+- `npm run monitor` reads all 22 sources once and writes `monitor/data/monitor.json`. A scheduled Claude task runs this every 6 hours and updates the private preview. It does not commit the data, so the copy in this repository goes out of date.
+- `monitor/rules.js` and `monitor/travel-rules.js` hold the matching and grading rules, tested in `test/`.
 - Serve the repository root and open `/monitor/`.
 - Check each source's reuse terms before publishing or selling this.

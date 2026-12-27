@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Global Disruption Monitor</title>
-<meta name="claude:search" content="A global disruption monitor. A world map and filterable list show recent earthquakes, storms, fires, floods, software flaws used in attacks, internet outages and cloud service incidents. Each entry shows which public sources report it and whether they are independent. Also known as a risk dashboard or threat monitor.">
+<meta name="claude:search" content="A global disruption monitor. A world map and filterable list show travel advice, disease outbreaks, weather warnings, earthquakes, storms, fires, floods, software flaws used in attacks, internet outages and cloud service incidents. Each entry shows which public sources report it and whether they are independent. Also known as a risk dashboard or threat monitor.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -37,7 +37,7 @@
     <div>
       <h2>How entries are checked</h2>
       <dl>
-        <dt>Confirmed</dt><dd>At least two independent organisations report it. A feed that repeats another agency's reading doesn't count twice.</dd>
+        <dt>Confirmed</dt><dd>At least two independent organisations report it. A feed that repeats another agency's reading doesn't count twice. For travel advice, two governments must advise against travel to the whole country. Sources that are out of date don't count.</dd>
         <dt>Single source</dt><dd>One organisation reports it, or several repeat the same original report.</dd>
         <dt>Sources differ</dt><dd>It is confirmed, but magnitudes differ by more than 0.5. Both are shown.</dd>
       </dl>
@@ -45,8 +45,8 @@
     <div>
       <h2>How levels are set</h2>
       <dl>
-        <dt>Severe</dt><dd>A red GDACS alert, a flaw scored 9 or more or used in ransomware, or an ongoing critical cloud incident.</dd>
-        <dt>Serious</dt><dd>An orange GDACS alert, a quake of magnitude 7 or more, any other flaw used in attacks, or an outage seen in two or more signals.</dd>
+        <dt>Severe</dt><dd>A red GDACS or weather alert, two governments saying avoid all travel, a health notice at the highest US level, a flaw scored 9 or more or used in ransomware, or an ongoing critical cloud incident.</dd>
+        <dt>Serious</dt><dd>An orange GDACS or weather alert, two governments advising against non-essential travel or one against all travel, a US airport stop or closure, a quake of magnitude 7 or more, any other flaw used in attacks, or an outage seen in two or more signals.</dd>
         <dt>Minor</dt><dd>Everything else, including resolved incidents.</dd>
       </dl>
     </div>

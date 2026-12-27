@@ -1,6 +1,7 @@
 // Reads every source once and writes data/monitor.json. Run: npm run monitor
 import { writeFile } from 'node:fs/promises';
 import { DAY, km, originOf, status, mergeQuakes, outages, flaw, health } from './rules.js';
+import { advice, airports, codeOf, outbreaks, plain, rss, weather } from './travel-rules.js';
 
 const now = Date.now();
 const iso = (ms) => new Date(ms).toISOString().slice(0, 19);
@@ -19,6 +20,14 @@ const SOURCES = {
   ioda: { name: 'IODA', about: 'Internet outages by country', page: 'https://ioda.inetintel.cc.gatech.edu/', url: `https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?entityType=country&from=${Math.floor(now / 1000) - 172800}&until=${Math.floor(now / 1000)}&limit=2000`, asOf: (d) => utc(d.metadata.responseTime), maxHours: 1 },
   cloudflare: { name: 'Cloudflare', about: 'Own service status', page: 'https://www.cloudflarestatus.com/', url: 'https://www.cloudflarestatus.com/api/v2/incidents.json' },
   github: { name: 'GitHub', about: 'Own service status', page: 'https://www.githubstatus.com/', url: 'https://www.githubstatus.com/api/v2/incidents.json' },
+  uk: { name: 'UK Foreign Office', about: 'Travel advice', page: 'https://www.gov.uk/foreign-travel-advice', maxHours: 24 * 7, url: 'https://www.gov.uk/api/content/foreign-travel-advice', asOf: (d) => Math.max(...d.links.children.map((c) => utc(c.public_updated_at))) },
+  us: { name: 'US State Department', about: 'Travel advice', page: 'https://travel.state.gov/', maxHours: 24 * 21, url: 'https://cadataapi.state.gov/api/TravelAdvisories', asOf: (d) => Math.max(...d.map((c) => utc(c.Updated))) },
+  canada: { name: 'Global Affairs Canada', about: 'Travel advice', page: 'https://travel.gc.ca/travelling/advisories', maxHours: 24 * 4, url: 'https://data.international.gc.ca/travel-voyage/index-updated.json', asOf: (d) => d.metadata.generated.timestamp * 1000 },
+  germany: { name: 'German Foreign Office', about: 'Travel advice', page: 'https://www.auswaertiges-amt.de/de/reiseundsicherheit', maxHours: 24 * 14, url: 'https://www.auswaertiges-amt.de/opendata/travelwarning', asOf: (d) => Math.max(...Object.values(d.response).map((c) => c?.lastModified ?? 0)) * 1000 },
+  who: { name: 'WHO', about: 'Disease outbreaks', page: 'https://www.who.int/emergencies/disease-outbreak-news', maxHours: 24 * 30, url: 'https://www.who.int/api/news/diseaseoutbreaknews?$orderby=PublicationDateAndTime%20desc&$top=30&$select=Title,OverrideTitle,UrlName,PublicationDateAndTime', asOf: (d) => Math.max(...d.value.map((v) => utc(v.PublicationDateAndTime))) },
+  ecdc: { name: 'ECDC', about: 'Disease outbreaks, from Europe', page: 'https://www.ecdc.europa.eu/', text: true, maxHours: 24 * 45, url: 'https://www.ecdc.europa.eu/en/taxonomy/term/1310/feed', asOf: (d) => Math.max(...rss(d).map((i) => i.time)) },
+  cdc: { name: 'US CDC', about: 'Travel health notices', page: 'https://wwwnc.cdc.gov/travel/notices', text: true, maxHours: 24 * 45, url: 'https://wwwnc.cdc.gov/travel/rss/notices.xml', asOf: (d) => Math.max(...rss(d).map((i) => i.time)) },
+  faa: { name: 'US FAA', about: 'Delays at US airports', page: 'https://nasstatus.faa.gov/', text: true, maxHours: 1, url: 'https://nasstatus.faa.gov/api/airport-status-information', asOf: (d) => Date.parse(d.match(/<Update_Time>(.*?)</)[1]) },
   google: { name: 'Google Cloud', about: 'Own service status', page: 'https://status.cloud.google.com/', url: 'https://status.cloud.google.com/incidents.json' },
 };
 
@@ -34,6 +43,23 @@ async function read(s) {
   } catch (e) { s.error = e.name === 'TimeoutError' ? 'no answer in 40 seconds' : String(e.message).slice(0, 80); delete s.asOf; return null; }
 }
 const raw = Object.fromEntries(await Promise.all(Object.entries(SOURCES).map(async ([k, s]) => [k, await read(s)])));
+
+// Sources that need one request per country. A few gaps are fine; mostly failing is a failure.
+async function each(list, n, fn) {
+  const queue = [...list], out = [];
+  await Promise.all(Array.from({ length: n }, async () => { for (let x; (x = queue.shift());) { try { out.push(await fn(x)); } catch { out.push(null); } } }));
+  return out.filter(Boolean);
+}
+const page = async (url) => { const r = await fetch(url, { signal: AbortSignal.timeout(20e3), headers: { 'User-Agent': 'disruption-monitor/0.1' } }); if (!r.ok) throw new Error(r.status); return r; };
+const LANDS = 'austria belgium bosnia-herzegovina bulgaria croatia cyprus czechia denmark estonia finland france germany greece hungary iceland ireland italy latvia lithuania luxembourg malta moldova montenegro netherlands norway poland portugal republic-of-north-macedonia romania serbia slovakia slovenia spain sweden switzerland ukraine united-kingdom'.split(' ');
+SOURCES.meteo = { name: 'MeteoAlarm', about: 'Weather warnings in Europe', page: 'https://meteoalarm.org/', maxHours: 24 };
+const [ukPages, feeds] = await Promise.all([
+  each(raw.uk?.links.children ?? [], 6, async (c) => (await page(c.api_url)).json()),
+  each(LANDS, 6, async (slug) => ({ slug, xml: await (await page(`https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-${slug}`)).text() })),
+]);
+if (raw.uk && ukPages.length < raw.uk.links.children.length * 0.9) SOURCES.uk.error = `only ${ukPages.length} of ${raw.uk.links.children.length} country pages answered`;
+if (feeds.length < LANDS.length * 0.9) SOURCES.meteo.error = `only ${feeds.length} of ${LANDS.length} countries answered`;
+else SOURCES.meteo.asOf = Math.max(...feeds.map((f) => Date.parse(f.xml.match(/<updated>(.*?)</)?.[1]) || 0));
 
 const recentKev = (raw.kev?.vulnerabilities ?? []).filter((v) => utc(`${v.dateAdded}T00:00:00`) >= now - 14 * DAY);
 SOURCES.epss = { name: 'FIRST EPSS', about: 'Predicted attacks on software flaws', page: 'https://www.first.org/epss/', maxHours: 72, url: `https://api.first.org/data/v1/epss?limit=1000&cve=${recentKev.slice(0, 100).map((v) => v.cveID).join(',')}`, asOf: (d) => utc(`${d.data[0].date}T00:00:00`) };
@@ -71,6 +97,36 @@ for (const s of raw.nhc?.activeStorms ?? []) {
 }
 if (planned) notes.push(`${planned} planned burns in NASA's feed were left out, because they are not disasters.`);
 
+// Travel advice. An out-of-date list is not used, so it can't confirm anything.
+const fresh = (k) => raw[k] && health(SOURCES[k], now) === 'ok';
+const reports = [], unknown = [];
+const report = (code, name, r) => { if (code) reports.push({ code, ...r }); else unknown.push(name); };
+if (fresh('uk')) for (const p of ukPages) {
+  const s = p.details.alert_status ?? [], name = p.details.country.name;
+  const rank = s.includes('avoid_all_travel_to_whole_country') ? 3 : s.includes('avoid_all_but_essential_travel_to_whole_country') ? 2 : 0;
+  report(codeOf(name), name, { source: 'UK Foreign Office', rank, says: { 3: 'Avoid all travel', 2: 'Avoid all but essential travel' }[rank] ?? (s.length ? 'Warning for parts of the country only' : 'No warning against travel'), url: `https://www.gov.uk${p.base_path}`, time: utc(p.public_updated_at) });
+}
+if (fresh('us')) for (const c of raw.us) {
+  const [, name, l] = c.Title.trim().match(/^(.*?)\s*(?:Travel Advisory)?\s*-\s*Level (\d)/) ?? [];
+  if (l) report(codeOf(name), name, { source: 'US State Department', rank: { 4: 3, 3: 2 }[l] ?? 0, says: { 4: 'Level 4: do not travel', 3: 'Level 3: reconsider travel', 2: 'Level 2: take more care' }[l] ?? 'Level 1: normal precautions', url: https(c.Link), time: utc(c.Updated) });
+}
+if (fresh('canada')) for (const c of Object.values(raw.canada.data)) report(c['country-iso'], '', { source: 'Global Affairs Canada', rank: c['advisory-state'] >= 2 ? c['advisory-state'] : 0, says: c.eng['advisory-text'], url: `https://travel.gc.ca/destinations/${c.eng['url-slug']}`, time: c['date-published'].timestamp * 1000 });
+if (fresh('germany')) for (const c of Object.values(raw.germany.response)) if (c?.countryCode) report(c.countryCode, '', { source: 'German Foreign Office', rank: c.warning ? 3 : 0, says: c.warning ? 'Travel warning' : c.partialWarning ? 'Warning for parts of the country only' : 'No travel warning', url: 'https://www.auswaertiges-amt.de/de/reiseundsicherheit', time: c.lastModified * 1000 });
+items.push(...advice(reports));
+for (const k of ['uk', 'us', 'canada', 'germany']) if (raw[k] && !fresh(k)) notes.push(`${SOURCES[k].name}'s travel advice was left out, because its published file was last updated on ${new Date(SOURCES[k].asOf).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}.`);
+
+const month = (r) => r.time >= now - 60 * DAY;
+items.push(...outbreaks([
+  ...(raw.who?.value ?? []).map((v) => ({ source: 'WHO', title: plain(v.OverrideTitle || v.Title), text: '', time: utc(v.PublicationDateAndTime), url: `https://www.who.int/emergencies/disease-outbreak-news/item/${v.UrlName}` })).filter(month),
+  ...rss(raw.ecdc ?? '').map((i) => ({ source: 'ECDC', ...i })).filter(month),
+  ...rss(raw.cdc ?? '').map((i) => ({ source: 'US CDC', ...i, rank: +(i.title.match(/^Level (\d)/)?.[1] ?? 0), title: i.title.replace(/^Level \d\s*-\s*/, '') })).filter((i) => month(i) || i.rank >= 3),
+]));
+
+const us = airports(raw.faa ?? '', SOURCES.faa.asOf ?? now);
+items.push(...us.items);
+if (us.ignored) notes.push(`${us.ignored} US airport "closures" were left out, because they only stop private or military aircraft.`);
+items.push(...weather(feeds, now));
+
 const nvd = new Map((raw.nvd?.vulnerabilities ?? []).map((v) => [v.cve.id, v.cve]));
 const epss = new Map((raw.epss?.data ?? []).map((e) => [e.cve, +e.epss]));
 items.push(...recentKev.map((v) => flaw(v, nvd.get(v.cveID), epss.get(v.cveID))));
@@ -101,3 +157,4 @@ const tally = (f) => JSON.stringify(items.reduce((o, i) => ({ ...o, [f(i)]: (o[f
 console.log(`${items.length} items`, tally((i) => i.topic), tally((i) => `${i.topic}/${i.status}`), tally((i) => `level ${i.level}`));
 console.log(sources.map((s) => `${s.name}: ${s.health}${s.error ? ` (${s.error})` : ''}`).join('; '));
 notes.forEach((n) => console.log(n));
+if (unknown.length) console.log('Country names not recognised:', unknown.join(', '));

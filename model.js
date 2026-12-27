@@ -137,6 +137,14 @@ export function busyPeriods(days) {
   }).sort((a, b) => b.avg - a.avg);
 }
 
+// The areas in order for one day. Usual pull ranks them; an area where the user has placed
+// an event that day comes first, because that is a known extra crowd in a known spot.
+export function rankAreas(areas = [], day) {
+  const here = (a) => day.events.filter((e) => e.area === a.name);
+  return areas.map((a) => ({ ...a, events: here(a), extra: here(a).reduce((s, e) => s + e.people, 0) }))
+    .sort((a, b) => b.extra - a.extra || b.share - a.share);
+}
+
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = (s) => DATE.test(s ?? '') && !Number.isNaN(parse(s)) && iso(parse(s)) === s;
 
@@ -149,10 +157,10 @@ export function cleanEvent(e) {
   if (end < start) return { error: 'the end date is before the start date' };
   if (!name) return { error: 'the name is missing' };
   if (!Number.isFinite(people) || people <= 0) return { error: 'people per day must be a number above 0' };
-  return { event: { start, end, name, type: (e.type ?? '').trim() || 'Event', people } };
+  return { event: { start, end, name, type: (e.type ?? '').trim() || 'Event', people, ...((e.area ?? '').trim() ? { area: e.area.trim() } : {}) } };
 }
 
-function csvRows(text) {
+export function csvRows(text) {
   const rows = [];
   let row = [], cell = '', quoted = false;
   for (let i = 0; i < text.length; i++) {
@@ -170,7 +178,7 @@ function csvRows(text) {
   return rows.filter((r) => r.some((c) => c.trim()));
 }
 
-export const CSV_COLUMNS = ['start', 'end', 'name', 'type', 'people'];
+export const CSV_COLUMNS = ['start', 'end', 'name', 'type', 'people', 'area'];
 
 export function parseEvents(text) {
   const [head = [], ...rows] = csvRows(text.replace(/^\uFEFF/, ''));
@@ -187,5 +195,5 @@ export function parseEvents(text) {
 
 export function toCsv(events) {
   const q = (v) => (/[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""')}"` : String(v));
-  return [CSV_COLUMNS.join(','), ...events.map((e) => CSV_COLUMNS.map((c) => q(e[c])).join(','))].join('\n') + '\n';
+  return [CSV_COLUMNS.join(','), ...events.map((e) => CSV_COLUMNS.map((c) => q(e[c] ?? '')).join(','))].join('\n') + '\n';
 }

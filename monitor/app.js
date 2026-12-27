@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k != null)); return n; };
 const link = (text, href) => (/^https:\/\//.test(href ?? '') ? el('a', { href, textContent: text, target: '_blank', rel: 'noopener' }) : text);
-const TOPICS = { quake: 'Earthquakes', hazard: 'Storms, fires and floods', cyber: 'Software flaws', net: 'Internet outages', cloud: 'Cloud services' };
+const TOPICS = { travel: 'Travel advice', health: 'Disease outbreaks', weather: 'Weather in Europe', air: 'US airports', quake: 'Earthquakes', hazard: 'Storms, fires and floods', cyber: 'Software flaws', net: 'Internet outages', cloud: 'Cloud services' };
 const LEVELS = { 3: 'Severe', 2: 'Serious', 1: 'Minor' };
 const STATUS = { confirmed: ['✓ Confirmed', 'Independent sources agree'], single: ['○ Single source', 'Not independently confirmed'], differ: ['≠ Sources differ', 'Magnitudes don’t match'] };
 const time = (ms, dateOnly) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', ...(dateOnly ? {} : { hour: '2-digit', minute: '2-digit' }) }).format(ms) + (dateOnly ? '' : ' UTC');
@@ -31,7 +31,7 @@ const claims = (i) => i.claims.map((c) => ({ ...c, origin: c.source === c.origin
 
 function render() {
   // Levels don't compare across topics, so serious entries are ordered by topic, with the long flaw list last.
-  const order = ['quake', 'hazard', 'net', 'cloud', 'cyber'];
+  const order = ['quake', 'hazard', 'health', 'weather', 'air', 'net', 'cloud', 'travel', 'cyber'];
   const all = data.items.filter(matches).sort((a, b) => (b.level > 1) - (a.level > 1) || order.indexOf(a.topic) - order.indexOf(b.topic) || b.level - a.level || b.time - a.time);
   const list = all.filter((i) => $('minor').checked || i.level > 1);
   const hidden = all.length - list.length;
@@ -61,16 +61,17 @@ function drawMap(land) {
     c.addEventListener('click', () => show(i.id));
     return c;
   }));
-  $('mapnote').textContent = `${dots.length} earthquakes, storms, fires, floods and droughts. Grey is minor, orange is serious, red is severe. Select a dot for details. Software flaws and outages are only in the list.`;
+  $('mapnote').textContent = `${dots.length} earthquakes, storms, fires, floods and droughts. Grey is minor, orange is serious, red is severe. Select a dot for details. Everything else is only in the list.`;
 }
 
 function headline() {
   const n = (t) => data.items.filter((i) => i.topic === t && i.level > 1).length;
-  const flaws = n('cyber'), alerts = n('quake') + n('hazard'), net = n('net') + n('cloud');
-  $('headline').textContent = [flaws ? `${plural(flaws, 'software flaw')} under attack` : '', alerts ? plural(alerts, 'serious natural disaster alert') : 'no serious natural disaster alerts', net ? plural(net, 'serious outage') : ''].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase());
+  const avoid = data.items.filter((i) => i.topic === 'travel' && i.level === 3).length;
+  const alerts = n('quake') + n('hazard'), outages = n('net') + n('cloud');
+  $('headline').textContent = [`${plural(avoid, 'country', 'countries')} with severe travel warnings`, n('health') ? plural(n('health'), 'serious outbreak') : '', alerts ? plural(alerts, 'disaster alert') : '', n('weather') ? plural(n('weather'), 'European weather alert') : '', outages ? plural(outages, 'serious outage') : ''].filter(Boolean).join(', ');
   const ok = data.sources.filter((s) => s.health === 'ok').length;
   const hours = Math.floor((Date.now() - data.built) / 36e5);
-  $('asof').textContent = `Data collected ${time(data.built)}, ${hours < 1 ? 'less than an hour' : hours < 48 ? plural(hours, 'hour') : plural(Math.floor(hours / 24), 'day')} ago. ${ok} of ${data.sources.length} sources working. Quakes cover 7 days, flaws 14 days.`;
+  $('asof').textContent = `Data collected ${time(data.built)}, ${hours < 1 ? 'less than an hour' : hours < 48 ? plural(hours, 'hour') : plural(Math.floor(hours / 24), 'day')} ago. ${ok} of ${data.sources.length} sources working. ${plural(n('cyber'), 'software flaw')} under attack. Quakes cover 7 days, flaws 14, outbreaks 60.`;
   // Updates are due every 6 hours, so older than 8 means one was missed.
   if (hours >= 8) { $('old').hidden = false; $('old').textContent = `This data is ${hours >= 48 ? `${Math.floor(hours / 24)} days` : `${hours} hours`} old, so an update was missed. Check the sources for the current situation.`; }
 }
