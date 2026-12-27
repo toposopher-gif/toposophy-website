@@ -1,0 +1,142 @@
+// Visitor pressure model. Pure functions, no DOM, shared by the page and the tests.
+//
+// Index 100 = an average day in the destination's busiest month.
+// Official monthly nights set each month's level. Weekends and source-market
+// holidays only move visitors between days inside a month, so every month still
+// averages to the official figure. The user's own events are added on top.
+
+export const DEFAULTS = { holidayUplift: 0.4, weekendUplift: 0.15 };
+
+export const LEVELS = [
+  { id: 1, name: 'Quiet', min: 0 },
+  { id: 2, name: 'Moderate', min: 50 },
+  { id: 3, name: 'Busy', min: 75 },
+  { id: 4, name: 'Very busy', min: 100 },
+];
+
+export const levelOf = (index) => LEVELS.findLast((l) => index >= l.min) ?? LEVELS[0];
+
+const DAY = 86400000;
+export const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+export const parse = (s) => Date.parse(s + 'T00:00:00Z');
+export const addDays = (s, n) => iso(parse(s) + n * DAY);
+export const weekday = (s) => (new Date(parse(s)).getUTCDay() + 6) % 7; // Monday = 0
+
+export function daysOfYear(year) {
+  const out = [];
+  for (let t = Date.UTC(year, 0, 1); t < Date.UTC(year + 1, 0, 1); t += DAY) out.push(iso(t));
+  return out;
+}
+
+// Is this a day off because of a public holiday? A Friday or Monday holiday
+// extends the weekend, so those two days count as well. A holiday that simply
+// falls on a weekend gives nobody extra time off, so it doesn't count.
+export function publicHoliday(date, holidays = {}) {
+  const wd = weekday(date);
+  if (wd < 5) return holidays[date] ?? null;
+  const friday = addDays(date, 4 - wd);
+  const monday = addDays(date, 7 - wd);
+  const name = holidays[friday] ?? holidays[monday];
+  return name ? (holidays[date] ?? `${name} weekend`) : null;
+}
+
+// Which source markets are off on a date, and how much of the demand they represent.
+export function marketsOff(date, markets, holidays) {
+  const off = [];
+  for (const m of markets) {
+    const h = holidays[m.code] ?? {};
+    const pub = publicHoliday(date, h.public);
+    const school = (h.school ?? [])
+      .filter((s) => s.start <= date && date <= s.end)
+      .sort((a, b) => b.share - a.share)[0];
+    const part = pub ? 1 : school ? school.share : 0;
+    if (part > 0) off.push({ code: m.code, name: m.name, reason: pub ?? school.name, part, weight: m.share * part });
+  }
+  off.sort((a, b) => b.weight - a.weight);
+  return { off, share: Math.min(1, off.reduce((s, o) => s + o.weight, 0)) };
+}
+
+// season: 12 values, average nights per day in each month.
+export function forecast({ year, destination, holidays, events = [], settings = DEFAULTS }) {
+  const peak = Math.max(...destination.season);
+  const days = daysOfYear(year).map((date) => {
+    const { off, share } = marketsOff(date, destination.markets, holidays);
+    const wd = weekday(date);
+    const weekend = wd === 4 || wd === 5; // Friday and Saturday nights
+    const factor = (1 + settings.holidayUplift * share) * (weekend ? 1 + settings.weekendUplift : 1);
+    return { date, month: +date.slice(5, 7) - 1, off, share, weekend, factor };
+  });
+  const sums = Array.from({ length: 12 }, () => [0, 0]);
+  for (const d of days) { sums[d.month][0] += d.factor; sums[d.month][1]++; }
+  return days.map((d) => {
+    const [sum, n] = sums[d.month];
+    const nights = destination.season[d.month] * (d.factor / (sum / n));
+    const todays = events.filter((e) => e.start <= d.date && d.date <= e.end);
+    const extra = todays.reduce((s, e) => s + e.people, 0);
+    const index = ((nights + extra) / peak) * 100;
+    return { ...d, nights, extra, events: todays, index, level: levelOf(index) };
+  });
+}
+
+// Seven-day window with the highest (or lowest) average index.
+export function extremeWeek(days, sign = 1) {
+  let best = null;
+  for (let i = 0; i + 7 <= days.length; i++) {
+    const avg = days.slice(i, i + 7).reduce((s, d) => s + d.index, 0) / 7;
+    if (!best || sign * avg > sign * best.avg) best = { start: days[i].date, end: days[i + 6].date, avg };
+  }
+  return best;
+}
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const validDate = (s) => DATE.test(s ?? '') && !Number.isNaN(parse(s)) && iso(parse(s)) === s;
+
+export function cleanEvent(e) {
+  const start = (e.start ?? '').trim();
+  const end = (e.end ?? '').trim() || start;
+  const name = (e.name ?? '').trim();
+  const people = Number(String(e.people ?? '').trim() || NaN);
+  if (!validDate(start) || !validDate(end)) return { error: 'dates must look like 2027-05-14' };
+  if (end < start) return { error: 'the end date is before the start date' };
+  if (!name) return { error: 'the name is missing' };
+  if (!Number.isFinite(people) || people <= 0) return { error: 'people per day must be a number above 0' };
+  return { event: { start, end, name, type: (e.type ?? '').trim() || 'Event', people } };
+}
+
+function csvRows(text) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else if (c !== '\r') cell += c;
+  }
+  row.push(cell); rows.push(row);
+  return rows.filter((r) => r.some((c) => c.trim()));
+}
+
+export const CSV_COLUMNS = ['start', 'end', 'name', 'type', 'people'];
+
+export function parseEvents(text) {
+  const [head = [], ...rows] = csvRows(text.replace(/^\uFEFF/, ''));
+  const cols = head.map((h) => h.trim().toLowerCase());
+  const missing = ['start', 'name', 'people'].filter((c) => !cols.includes(c));
+  if (missing.length) return { events: [], errors: [`Missing column: ${missing.join(', ')}`] };
+  const events = [], errors = [];
+  rows.forEach((r, i) => {
+    const res = cleanEvent(Object.fromEntries(cols.map((c, j) => [c, r[j]])));
+    if (res.error) errors.push(`Row ${i + 2}: ${res.error}`); else events.push(res.event);
+  });
+  return { events, errors };
+}
+
+export function toCsv(events) {
+  const q = (v) => (/[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""')}"` : String(v));
+  return [CSV_COLUMNS.join(','), ...events.map((e) => CSV_COLUMNS.map((c) => q(e[c])).join(','))].join('\n') + '\n';
+}

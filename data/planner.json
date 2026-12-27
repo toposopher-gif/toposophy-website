@@ -1,0 +1,2875 @@
+{
+ "year": 2027,
+ "built": "2026-12-27",
+ "destinations": [
+  {
+   "id": "athens",
+   "name": "Athens",
+   "nuts": "EL30",
+   "country": "EL",
+   "area": "the Attica region",
+   "season": [
+    18205,
+    21508,
+    26976,
+    32364,
+    37842,
+    48068,
+    52167,
+    53711,
+    47171,
+    33000,
+    21764,
+    21934
+   ],
+   "markets": [
+    {
+     "code": "GR",
+     "name": "Greece",
+     "share": 0.2463
+    },
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.1462
+    },
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.1207
+    },
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.0428
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0356
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.035
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0348
+    },
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.033
+    },
+    {
+     "code": "RO",
+     "name": "Romania",
+     "share": 0.0281
+    },
+    {
+     "code": "SE",
+     "name": "Sweden",
+     "share": 0.0227
+    },
+    {
+     "code": "DK",
+     "name": "Denmark",
+     "share": 0.0159
+    },
+    {
+     "code": "NO",
+     "name": "Norway",
+     "share": 0.0149
+    },
+    {
+     "code": "CZ",
+     "name": "Czechia",
+     "share": 0.0148
+    }
+   ],
+   "notes": [
+    "The figures cover the Attica region, not the city or resort alone.",
+    "The source markets listed cover 79% of overnight stays.",
+    "No 2027 school holiday dates were available for Greece, United Kingdom, United States, Italy, Romania, Sweden, Denmark, Norway (54% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for France, Poland stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "south-aegean",
+   "name": "South Aegean islands",
+   "nuts": "EL42",
+   "country": "EL",
+   "area": "the South Aegean region",
+   "season": [
+    3482,
+    3555,
+    10089,
+    53496,
+    149552,
+    225106,
+    269673,
+    278102,
+    211527,
+    104837,
+    9054,
+    6503
+   ],
+   "markets": [
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.1785
+    },
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.1473
+    },
+    {
+     "code": "GR",
+     "name": "Greece",
+     "share": 0.0801
+    },
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.0522
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0435
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.0428
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0425
+    },
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.0403
+    },
+    {
+     "code": "RO",
+     "name": "Romania",
+     "share": 0.0343
+    },
+    {
+     "code": "SE",
+     "name": "Sweden",
+     "share": 0.0278
+    },
+    {
+     "code": "DK",
+     "name": "Denmark",
+     "share": 0.0194
+    },
+    {
+     "code": "NO",
+     "name": "Norway",
+     "share": 0.0182
+    },
+    {
+     "code": "CZ",
+     "name": "Czechia",
+     "share": 0.0181
+    }
+   ],
+   "notes": [
+    "The figures cover the South Aegean region, not the city or resort alone.",
+    "The source markets listed cover 75% of overnight stays.",
+    "No 2027 school holiday dates were available for United Kingdom, Greece, United States, Italy, Romania, Sweden, Denmark, Norway (44% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for France, Poland stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "nuts": "EL43",
+   "country": "EL",
+   "area": "Crete",
+   "season": [
+    2736,
+    4516,
+    8086,
+    55041,
+    126495,
+    182890,
+    216223,
+    230689,
+    184513,
+    106656,
+    11073,
+    4600
+   ],
+   "markets": [
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.1836
+    },
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.1515
+    },
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.0537
+    },
+    {
+     "code": "GR",
+     "name": "Greece",
+     "share": 0.0537
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0447
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.044
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0437
+    },
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.0414
+    },
+    {
+     "code": "RO",
+     "name": "Romania",
+     "share": 0.0352
+    },
+    {
+     "code": "SE",
+     "name": "Sweden",
+     "share": 0.0286
+    },
+    {
+     "code": "DK",
+     "name": "Denmark",
+     "share": 0.02
+    },
+    {
+     "code": "NO",
+     "name": "Norway",
+     "share": 0.0187
+    },
+    {
+     "code": "CZ",
+     "name": "Czechia",
+     "share": 0.0186
+    }
+   ],
+   "notes": [
+    "The figures cover Crete, not the city or resort alone.",
+    "The source markets listed cover 74% of overnight stays.",
+    "No 2027 school holiday dates were available for United Kingdom, Greece, United States, Italy, Romania, Sweden, Denmark, Norway (42% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for France, Poland stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "thessaloniki",
+   "name": "Thessaloniki and Halkidiki",
+   "nuts": "EL52",
+   "country": "EL",
+   "area": "the Central Macedonia region",
+   "season": [
+    7961,
+    9046,
+    10568,
+    20774,
+    39919,
+    88495,
+    128391,
+    142948,
+    88448,
+    27707,
+    11207,
+    11893
+   ],
+   "markets": [
+    {
+     "code": "GR",
+     "name": "Greece",
+     "share": 0.2137
+    },
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.1525
+    },
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.1259
+    },
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.0446
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0371
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.0366
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0363
+    },
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.0344
+    },
+    {
+     "code": "RO",
+     "name": "Romania",
+     "share": 0.0293
+    },
+    {
+     "code": "SE",
+     "name": "Sweden",
+     "share": 0.0237
+    },
+    {
+     "code": "DK",
+     "name": "Denmark",
+     "share": 0.0166
+    },
+    {
+     "code": "NO",
+     "name": "Norway",
+     "share": 0.0155
+    },
+    {
+     "code": "CZ",
+     "name": "Czechia",
+     "share": 0.0155
+    }
+   ],
+   "notes": [
+    "The figures cover the Central Macedonia region, not the city or resort alone.",
+    "The source markets listed cover 78% of overnight stays.",
+    "No 2027 school holiday dates were available for Greece, United Kingdom, United States, Italy, Romania, Sweden, Denmark, Norway (52% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for France, Poland stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "nuts": "NL32",
+   "country": "NL",
+   "area": "the North Holland region",
+   "season": [
+    73401,
+    80081,
+    90800,
+    122421,
+    122329,
+    126373,
+    141114,
+    149773,
+    116687,
+    112648,
+    86433,
+    79890
+   ],
+   "markets": [
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.3069
+    },
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.3031
+    },
+    {
+     "code": "BE",
+     "name": "Belgium",
+     "share": 0.0703
+    },
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.0561
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0428
+    },
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.0273
+    },
+    {
+     "code": "ES",
+     "name": "Spain",
+     "share": 0.0217
+    },
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.0178
+    },
+    {
+     "code": "CH",
+     "name": "Switzerland",
+     "share": 0.01
+    },
+    {
+     "code": "IE",
+     "name": "Ireland",
+     "share": 0.0083
+    },
+    {
+     "code": "CA",
+     "name": "Canada",
+     "share": 0.0068
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.0067
+    },
+    {
+     "code": "TR",
+     "name": "Türkiye",
+     "share": 0.0065
+    }
+   ],
+   "notes": [
+    "The figures cover the North Holland region, not the city or resort alone.",
+    "The source markets listed cover 88% of overnight stays.",
+    "No 2027 school holiday dates were available for United Kingdom, United States, Spain, Italy, Ireland, Canada, Türkiye (16% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for France, Poland stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "barcelona",
+   "name": "Barcelona and Catalonia",
+   "nuts": "ES51",
+   "country": "ES",
+   "area": "Catalonia",
+   "season": [
+    86276,
+    108455,
+    136516,
+    222622,
+    267482,
+    343984,
+    450763,
+    514076,
+    325929,
+    216998,
+    108077,
+    99851
+   ],
+   "markets": [
+    {
+     "code": "ES",
+     "name": "Spain",
+     "share": 0.3418
+    },
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.1668
+    },
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.1065
+    },
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.0579
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0402
+    },
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.028
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.025
+    },
+    {
+     "code": "IE",
+     "name": "Ireland",
+     "share": 0.0241
+    },
+    {
+     "code": "BE",
+     "name": "Belgium",
+     "share": 0.0183
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.0176
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "share": 0.0153
+    },
+    {
+     "code": "SE",
+     "name": "Sweden",
+     "share": 0.0128
+    },
+    {
+     "code": "NO",
+     "name": "Norway",
+     "share": 0.0119
+    }
+   ],
+   "notes": [
+    "The figures cover Catalonia, not the city or resort alone.",
+    "The source markets listed cover 87% of overnight stays.",
+    "No 2027 school holiday dates were available for Spain, United Kingdom, Italy, United States, Ireland, Sweden, Norway (61% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for France, Poland stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "copenhagen",
+   "name": "Copenhagen",
+   "nuts": "DK01",
+   "country": "DK",
+   "area": "the Capital Region of Denmark",
+   "season": [
+    23079,
+    26877,
+    31415,
+    39571,
+    45466,
+    50684,
+    63588,
+    61741,
+    46468,
+    39625,
+    34835,
+    33868
+   ],
+   "markets": [
+    {
+     "code": "DK",
+     "name": "Denmark",
+     "share": 0.4323
+    },
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.1798
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0417
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0411
+    },
+    {
+     "code": "SE",
+     "name": "Sweden",
+     "share": 0.0407
+    },
+    {
+     "code": "NO",
+     "name": "Norway",
+     "share": 0.0386
+    },
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.037
+    },
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.0171
+    },
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.016
+    },
+    {
+     "code": "CH",
+     "name": "Switzerland",
+     "share": 0.0144
+    },
+    {
+     "code": "ES",
+     "name": "Spain",
+     "share": 0.0133
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.0128
+    },
+    {
+     "code": "BE",
+     "name": "Belgium",
+     "share": 0.0096
+    }
+   ],
+   "notes": [
+    "The figures cover the Capital Region of Denmark, not the city or resort alone.",
+    "The source markets listed cover 89% of overnight stays.",
+    "No 2027 school holiday dates were available for Denmark, United States, Sweden, Norway, United Kingdom, Italy, Spain (62% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for France, Poland stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "dubrovnik",
+   "name": "Croatian Adriatic coast",
+   "nuts": "HR03",
+   "country": "HR",
+   "area": "the Adriatic Croatia region",
+   "season": [
+    11477,
+    15373,
+    25949,
+    87471,
+    181744,
+    428301,
+    787888,
+    844728,
+    367492,
+    94993,
+    19191,
+    16263
+   ],
+   "markets": [
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.225
+    },
+    {
+     "code": "SI",
+     "name": "Slovenia",
+     "share": 0.0859
+    },
+    {
+     "code": "HR",
+     "name": "Croatia",
+     "share": 0.0839
+    },
+    {
+     "code": "AT",
+     "name": "Austria",
+     "share": 0.0805
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.0752
+    },
+    {
+     "code": "CZ",
+     "name": "Czechia",
+     "share": 0.0477
+    },
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.0412
+    },
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.0392
+    },
+    {
+     "code": "HU",
+     "name": "Hungary",
+     "share": 0.0375
+    },
+    {
+     "code": "SK",
+     "name": "Slovakia",
+     "share": 0.0322
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0297
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0222
+    },
+    {
+     "code": "UA",
+     "name": "Ukraine",
+     "share": 0.0201
+    }
+   ],
+   "notes": [
+    "The figures cover the Adriatic Croatia region, not the city or resort alone.",
+    "The source markets listed cover 82% of overnight stays.",
+    "No 2027 school holiday dates were available for Slovenia, Croatia, United Kingdom, Italy, Hungary, United States, Ukraine (33% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for Poland stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "nuts": "PT1A",
+   "country": "PT",
+   "area": "the Greater Lisbon region",
+   "season": [
+    34326,
+    42526,
+    50602,
+    57755,
+    60933,
+    59214,
+    62234,
+    67145,
+    63313,
+    60996,
+    48083,
+    39197
+   ],
+   "markets": [
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "share": 0.1918
+    },
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.1397
+    },
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.0955
+    },
+    {
+     "code": "ES",
+     "name": "Spain",
+     "share": 0.0761
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0738
+    },
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.0644
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0391
+    },
+    {
+     "code": "BR",
+     "name": "Brazil",
+     "share": 0.0329
+    },
+    {
+     "code": "IE",
+     "name": "Ireland",
+     "share": 0.0315
+    },
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.0276
+    },
+    {
+     "code": "CA",
+     "name": "Canada",
+     "share": 0.0248
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.0213
+    },
+    {
+     "code": "BE",
+     "name": "Belgium",
+     "share": 0.0169
+    }
+   ],
+   "notes": [
+    "The figures cover the Greater Lisbon region, not the city or resort alone.",
+    "The source markets listed cover 84% of overnight stays.",
+    "No 2027 school holiday dates were available for United Kingdom, Spain, United States, Brazil, Ireland, Italy, Canada (41% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for France, Poland stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "nuts": "FR10",
+   "country": "FR",
+   "area": "the Île-de-France region",
+   "season": [
+    192375,
+    200528,
+    220400,
+    251396,
+    252838,
+    263871,
+    257791,
+    248530,
+    246836,
+    251992,
+    220992,
+    228748
+   ],
+   "markets": [
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.4583
+    },
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.0833
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0713
+    },
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.0658
+    },
+    {
+     "code": "BE",
+     "name": "Belgium",
+     "share": 0.0491
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0472
+    },
+    {
+     "code": "ES",
+     "name": "Spain",
+     "share": 0.0314
+    },
+    {
+     "code": "CH",
+     "name": "Switzerland",
+     "share": 0.029
+    },
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.0263
+    },
+    {
+     "code": "CA",
+     "name": "Canada",
+     "share": 0.0076
+    },
+    {
+     "code": "CN",
+     "name": "China",
+     "share": 0.0072
+    },
+    {
+     "code": "IE",
+     "name": "Ireland",
+     "share": 0.0069
+    },
+    {
+     "code": "BR",
+     "name": "Brazil",
+     "share": 0.0064
+    }
+   ],
+   "notes": [
+    "The figures cover the Île-de-France region, not the city or resort alone.",
+    "The source markets listed cover 89% of overnight stays.",
+    "No 2027 school holiday dates were available for United Kingdom, United States, Spain, Italy, Canada, China, Ireland, Brazil (20% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for France stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "nuts": "ITI4",
+   "country": "IT",
+   "area": "the Lazio region",
+   "season": [
+    95770,
+    112759,
+    129993,
+    155845,
+    161852,
+    173138,
+    185986,
+    164405,
+    161973,
+    158119,
+    124574,
+    114999
+   ],
+   "markets": [
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.2838
+    },
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.1687
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0683
+    },
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.0461
+    },
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.0412
+    },
+    {
+     "code": "CH",
+     "name": "Switzerland",
+     "share": 0.0321
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0312
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.0309
+    },
+    {
+     "code": "AT",
+     "name": "Austria",
+     "share": 0.0269
+    },
+    {
+     "code": "ES",
+     "name": "Spain",
+     "share": 0.0217
+    },
+    {
+     "code": "BE",
+     "name": "Belgium",
+     "share": 0.0145
+    },
+    {
+     "code": "CZ",
+     "name": "Czechia",
+     "share": 0.0138
+    },
+    {
+     "code": "RO",
+     "name": "Romania",
+     "share": 0.0122
+    }
+   ],
+   "notes": [
+    "The figures cover the Lazio region, not the city or resort alone.",
+    "The source markets listed cover 79% of overnight stays.",
+    "No 2027 school holiday dates were available for Italy, United States, United Kingdom, Spain, Romania (43% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for France, Poland stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "nuts": "ITH3",
+   "country": "IT",
+   "area": "the Veneto region",
+   "season": [
+    65695,
+    78354,
+    89712,
+    154162,
+    213836,
+    333572,
+    430049,
+    459015,
+    284811,
+    138308,
+    74330,
+    72697
+   ],
+   "markets": [
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.2932
+    },
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.1665
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0674
+    },
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.0455
+    },
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.0406
+    },
+    {
+     "code": "CH",
+     "name": "Switzerland",
+     "share": 0.0317
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0308
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.0305
+    },
+    {
+     "code": "AT",
+     "name": "Austria",
+     "share": 0.0266
+    },
+    {
+     "code": "ES",
+     "name": "Spain",
+     "share": 0.0214
+    },
+    {
+     "code": "BE",
+     "name": "Belgium",
+     "share": 0.0143
+    },
+    {
+     "code": "CZ",
+     "name": "Czechia",
+     "share": 0.0136
+    },
+    {
+     "code": "RO",
+     "name": "Romania",
+     "share": 0.0121
+    }
+   ],
+   "notes": [
+    "The figures cover the Veneto region, not the city or resort alone.",
+    "The source markets listed cover 79% of overnight stays.",
+    "No 2027 school holiday dates were available for Italy, United States, United Kingdom, Spain, Romania (43% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for France, Poland stop before autumn 2027."
+   ]
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "nuts": "AT13",
+   "country": "AT",
+   "area": "Vienna",
+   "season": [
+    31663,
+    34225,
+    39984,
+    51835,
+    51550,
+    52134,
+    55169,
+    57706,
+    52591,
+    53151,
+    49801,
+    62059
+   ],
+   "markets": [
+    {
+     "code": "DE",
+     "name": "Germany",
+     "share": 0.4069
+    },
+    {
+     "code": "AT",
+     "name": "Austria",
+     "share": 0.1717
+    },
+    {
+     "code": "NL",
+     "name": "Netherlands",
+     "share": 0.0733
+    },
+    {
+     "code": "CH",
+     "name": "Switzerland",
+     "share": 0.0342
+    },
+    {
+     "code": "GB",
+     "name": "United Kingdom",
+     "share": 0.0274
+    },
+    {
+     "code": "CZ",
+     "name": "Czechia",
+     "share": 0.0253
+    },
+    {
+     "code": "BE",
+     "name": "Belgium",
+     "share": 0.0214
+    },
+    {
+     "code": "IT",
+     "name": "Italy",
+     "share": 0.0213
+    },
+    {
+     "code": "US",
+     "name": "United States",
+     "share": 0.0206
+    },
+    {
+     "code": "PL",
+     "name": "Poland",
+     "share": 0.0179
+    },
+    {
+     "code": "HU",
+     "name": "Hungary",
+     "share": 0.0149
+    },
+    {
+     "code": "FR",
+     "name": "France",
+     "share": 0.0126
+    },
+    {
+     "code": "DK",
+     "name": "Denmark",
+     "share": 0.0115
+    }
+   ],
+   "notes": [
+    "The figures cover Vienna, not the city or resort alone.",
+    "The source markets listed cover 86% of overnight stays.",
+    "No 2027 school holiday dates were available for United Kingdom, Italy, United States, Hungary, Denmark (10% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for Poland, France stop before autumn 2027."
+   ]
+  }
+ ],
+ "holidays": {
+  "AT": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-01-06": "Epiphany",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Staatsfeiertag",
+    "2027-05-06": "Ascension Day",
+    "2027-05-17": "Whit Monday",
+    "2027-05-27": "Corpus Christi",
+    "2027-08-15": "Assumption",
+    "2027-10-26": "National Holiday",
+    "2027-11-01": "All Saints’ Day",
+    "2027-12-08": "Immaculate Conception",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-06",
+     "name": "Christmas school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-01-30",
+     "end": "2027-02-05",
+     "name": "Semester school holidays",
+     "share": 0.222
+    },
+    {
+     "start": "2027-02-06",
+     "end": "2027-02-07",
+     "name": "Semester school holidays",
+     "share": 0.778
+    },
+    {
+     "start": "2027-02-08",
+     "end": "2027-02-12",
+     "name": "Semester school holidays",
+     "share": 0.556
+    },
+    {
+     "start": "2027-02-13",
+     "end": "2027-02-14",
+     "name": "Semester school holidays",
+     "share": 0.778
+    },
+    {
+     "start": "2027-02-15",
+     "end": "2027-02-21",
+     "name": "Semester school holidays",
+     "share": 0.222
+    },
+    {
+     "start": "2027-03-19",
+     "end": "2027-03-19",
+     "name": "Saint joseph's day school holidays",
+     "share": 0.444
+    },
+    {
+     "start": "2027-03-20",
+     "end": "2027-03-29",
+     "name": "Easter school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-05-04",
+     "end": "2027-05-04",
+     "name": "Saint florian's day school holidays",
+     "share": 0.111
+    },
+    {
+     "start": "2027-05-15",
+     "end": "2027-05-17",
+     "name": "Pentecost school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-07-03",
+     "end": "2027-07-09",
+     "name": "Summer school holidays",
+     "share": 0.333
+    },
+    {
+     "start": "2027-07-10",
+     "end": "2027-09-05",
+     "name": "Summer school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-09-06",
+     "end": "2027-09-12",
+     "name": "Summer school holidays",
+     "share": 0.667
+    },
+    {
+     "start": "2027-09-24",
+     "end": "2027-09-26",
+     "name": "Saint rupert's day school holidays",
+     "share": 0.111
+    },
+    {
+     "start": "2027-10-27",
+     "end": "2027-10-31",
+     "name": "Autumn school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-11-02",
+     "end": "2027-11-02",
+     "name": "All souls' day school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-11-11",
+     "end": "2027-11-11",
+     "name": "Saint martin's day school holidays",
+     "share": 0.111
+    },
+    {
+     "start": "2027-11-13",
+     "end": "2027-11-15",
+     "name": "Saint leopold's day school holidays",
+     "share": 0.222
+    },
+    {
+     "start": "2027-12-24",
+     "end": "2027-12-31",
+     "name": "Christmas school holidays",
+     "share": 1
+    }
+   ]
+  },
+  "BE": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Labour Day",
+    "2027-05-06": "Ascension Day",
+    "2027-05-17": "Whit Monday",
+    "2027-07-21": "National Holiday",
+    "2027-08-15": "Assumption",
+    "2027-11-01": "All Saints’ Day",
+    "2027-11-11": "Armistice Day",
+    "2027-12-25": "Christmas Day"
+   },
+   "school": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-03",
+     "name": "Winter school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-02-06",
+     "end": "2027-02-14",
+     "name": "Carnival school holidays",
+     "share": 0.5
+    },
+    {
+     "start": "2027-02-20",
+     "end": "2027-03-07",
+     "name": "Carnival school holidays",
+     "share": 0.5
+    },
+    {
+     "start": "2027-03-27",
+     "end": "2027-04-11",
+     "name": "Spring school holidays",
+     "share": 0.5
+    },
+    {
+     "start": "2027-04-24",
+     "end": "2027-05-09",
+     "name": "Spring school holidays",
+     "share": 0.5
+    },
+    {
+     "start": "2027-07-01",
+     "end": "2027-07-02",
+     "name": "Summer school holidays",
+     "share": 0.5
+    },
+    {
+     "start": "2027-07-03",
+     "end": "2027-08-31",
+     "name": "Summer school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-10-30",
+     "end": "2027-11-07",
+     "name": "All saints school holidays",
+     "share": 0.5
+    },
+    {
+     "start": "2027-12-25",
+     "end": "2027-12-31",
+     "name": "Winter school holidays",
+     "share": 0.5
+    }
+   ]
+  },
+  "BR": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-26": "Good Friday",
+    "2027-04-21": "Tiradentes’ Day",
+    "2027-05-01": "Labour Day",
+    "2027-09-07": "Independence Day",
+    "2027-10-12": "Our Lady of Aparecida",
+    "2027-11-02": "All Souls’ Day",
+    "2027-11-15": "Republic Day",
+    "2027-11-20": "Black Awareness Day",
+    "2027-12-25": "Christmas Day"
+   },
+   "school": []
+  },
+  "CA": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-26": "Good Friday",
+    "2027-07-01": "Canada Day",
+    "2027-09-06": "Labour Day",
+    "2027-12-25": "Christmas Day"
+   },
+   "school": []
+  },
+  "CH": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-26": "Good Friday",
+    "2027-03-28": "Easter Sunday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-06": "Ascension Day",
+    "2027-05-16": "Pentecost",
+    "2027-05-17": "Whit Monday",
+    "2027-08-01": "Bundesfeiertag",
+    "2027-09-19": "Federal Day of Thanksgiving, Repentance and Prayer",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-03",
+     "name": "Christmas school holidays",
+     "share": 0.962
+    },
+    {
+     "start": "2027-01-04",
+     "end": "2027-01-06",
+     "name": "Christmas school holidays",
+     "share": 0.423
+    },
+    {
+     "start": "2027-01-07",
+     "end": "2027-01-10",
+     "name": "Christmas school holidays",
+     "share": 0.269
+    },
+    {
+     "start": "2027-01-30",
+     "end": "2027-02-05",
+     "name": "Sports school holidays",
+     "share": 0.077
+    },
+    {
+     "start": "2027-02-06",
+     "end": "2027-02-12",
+     "name": "Carnival school holidays",
+     "share": 0.269
+    },
+    {
+     "start": "2027-02-13",
+     "end": "2027-02-14",
+     "name": "Carnival school holidays",
+     "share": 0.346
+    },
+    {
+     "start": "2027-02-15",
+     "end": "2027-02-21",
+     "name": "Carnival school holidays",
+     "share": 0.231
+    },
+    {
+     "start": "2027-03-20",
+     "end": "2027-03-25",
+     "name": "Spring school holidays",
+     "share": 0.077
+    },
+    {
+     "start": "2027-03-26",
+     "end": "2027-03-29",
+     "name": "Spring school holidays",
+     "share": 0.269
+    },
+    {
+     "start": "2027-03-30",
+     "end": "2027-04-01",
+     "name": "Spring school holidays",
+     "share": 0.231
+    },
+    {
+     "start": "2027-04-02",
+     "end": "2027-04-04",
+     "name": "Spring school holidays",
+     "share": 0.269
+    },
+    {
+     "start": "2027-04-05",
+     "end": "2027-04-09",
+     "name": "Spring school holidays",
+     "share": 0.192
+    },
+    {
+     "start": "2027-04-10",
+     "end": "2027-04-11",
+     "name": "Spring school holidays",
+     "share": 0.346
+    },
+    {
+     "start": "2027-04-12",
+     "end": "2027-04-16",
+     "name": "Spring school holidays",
+     "share": 0.231
+    },
+    {
+     "start": "2027-04-17",
+     "end": "2027-04-23",
+     "name": "Spring school holidays",
+     "share": 0.269
+    },
+    {
+     "start": "2027-04-24",
+     "end": "2027-04-25",
+     "name": "Spring school holidays",
+     "share": 0.308
+    },
+    {
+     "start": "2027-04-26",
+     "end": "2027-05-02",
+     "name": "Spring school holidays",
+     "share": 0.077
+    },
+    {
+     "start": "2027-05-03",
+     "end": "2027-05-05",
+     "name": "Spring school holidays",
+     "share": 0.038
+    },
+    {
+     "start": "2027-05-06",
+     "end": "2027-05-06",
+     "name": "Ascension bridge school holidays",
+     "share": 0.154
+    },
+    {
+     "start": "2027-05-07",
+     "end": "2027-05-09",
+     "name": "Ascension bridge school holidays",
+     "share": 0.231
+    },
+    {
+     "start": "2027-07-03",
+     "end": "2027-07-09",
+     "name": "Summer school holidays",
+     "share": 0.308
+    },
+    {
+     "start": "2027-07-10",
+     "end": "2027-07-16",
+     "name": "Summer school holidays",
+     "share": 0.423
+    },
+    {
+     "start": "2027-07-17",
+     "end": "2027-08-08",
+     "name": "Summer school holidays",
+     "share": 0.5
+    },
+    {
+     "start": "2027-08-09",
+     "end": "2027-08-15",
+     "name": "Summer school holidays",
+     "share": 0.462
+    },
+    {
+     "start": "2027-08-16",
+     "end": "2027-08-22",
+     "name": "Summer school holidays",
+     "share": 0.077
+    },
+    {
+     "start": "2027-08-23",
+     "end": "2027-08-25",
+     "name": "Summer school holidays",
+     "share": 0.038
+    },
+    {
+     "start": "2027-09-25",
+     "end": "2027-10-01",
+     "name": "Autumn school holidays",
+     "share": 0.077
+    },
+    {
+     "start": "2027-10-02",
+     "end": "2027-10-08",
+     "name": "Autumn school holidays",
+     "share": 0.346
+    },
+    {
+     "start": "2027-10-09",
+     "end": "2027-10-10",
+     "name": "Autumn school holidays",
+     "share": 0.5
+    },
+    {
+     "start": "2027-10-11",
+     "end": "2027-10-17",
+     "name": "Autumn school holidays",
+     "share": 0.462
+    },
+    {
+     "start": "2027-10-18",
+     "end": "2027-10-18",
+     "name": "Autumn school holidays",
+     "share": 0.308
+    },
+    {
+     "start": "2027-10-19",
+     "end": "2027-10-22",
+     "name": "Autumn school holidays",
+     "share": 0.269
+    },
+    {
+     "start": "2027-10-23",
+     "end": "2027-10-24",
+     "name": "Autumn school holidays",
+     "share": 0.308
+    },
+    {
+     "start": "2027-10-25",
+     "end": "2027-10-31",
+     "name": "Autumn school holidays",
+     "share": 0.038
+    },
+    {
+     "start": "2027-12-18",
+     "end": "2027-12-22",
+     "name": "Christmas school holidays",
+     "share": 0.308
+    },
+    {
+     "start": "2027-12-23",
+     "end": "2027-12-23",
+     "name": "Christmas school holidays",
+     "share": 0.346
+    },
+    {
+     "start": "2027-12-24",
+     "end": "2027-12-24",
+     "name": "Christmas school holidays",
+     "share": 0.462
+    },
+    {
+     "start": "2027-12-25",
+     "end": "2027-12-31",
+     "name": "Christmas school holidays",
+     "share": 0.538
+    }
+   ]
+  },
+  "CN": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-02-05": "Chinese New Year's Eve",
+    "2027-02-06": "Spring Festival",
+    "2027-02-07": "Spring Festival",
+    "2027-02-08": "Spring Festival",
+    "2027-03-08": "International Women’s Day",
+    "2027-04-05": "Qingming Festival",
+    "2027-05-01": "Labour Day",
+    "2027-05-02": "Labour Day",
+    "2027-05-04": "Youth Day",
+    "2027-06-01": "Children’s Day",
+    "2027-06-09": "Dragon Boat Festival",
+    "2027-08-01": "Army Day",
+    "2027-09-15": "Mid-Autumn Festival",
+    "2027-10-01": "National Day",
+    "2027-10-02": "National Day",
+    "2027-10-03": "National Day"
+   },
+   "school": []
+  },
+  "CZ": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-26": "Good Friday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Labour Day",
+    "2027-05-08": "Liberation Day",
+    "2027-07-05": "Saints Cyril and Methodius Day",
+    "2027-07-06": "Jan Hus Day",
+    "2027-09-28": "St. Wenceslas Day (Czech Statehood Day)",
+    "2027-10-28": "Independent Czechoslovak State Day",
+    "2027-11-17": "Struggle for Freedom and Democracy Day",
+    "2027-12-24": "Christmas Eve",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-03",
+     "name": "Christmas school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-01-29",
+     "end": "2027-01-31",
+     "name": "Half-term school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-02-01",
+     "end": "2027-02-05",
+     "name": "Spring school holidays",
+     "share": 0.195
+    },
+    {
+     "start": "2027-02-06",
+     "end": "2027-02-07",
+     "name": "Spring school holidays",
+     "share": 0.377
+    },
+    {
+     "start": "2027-02-08",
+     "end": "2027-02-12",
+     "name": "Spring school holidays",
+     "share": 0.182
+    },
+    {
+     "start": "2027-02-13",
+     "end": "2027-02-14",
+     "name": "Spring school holidays",
+     "share": 0.351
+    },
+    {
+     "start": "2027-02-15",
+     "end": "2027-02-19",
+     "name": "Spring school holidays",
+     "share": 0.169
+    },
+    {
+     "start": "2027-02-20",
+     "end": "2027-02-21",
+     "name": "Spring school holidays",
+     "share": 0.325
+    },
+    {
+     "start": "2027-02-22",
+     "end": "2027-02-26",
+     "name": "Spring school holidays",
+     "share": 0.156
+    },
+    {
+     "start": "2027-02-27",
+     "end": "2027-02-28",
+     "name": "Spring school holidays",
+     "share": 0.273
+    },
+    {
+     "start": "2027-03-01",
+     "end": "2027-03-05",
+     "name": "Spring school holidays",
+     "share": 0.13
+    },
+    {
+     "start": "2027-03-06",
+     "end": "2027-03-07",
+     "name": "Spring school holidays",
+     "share": 0.312
+    },
+    {
+     "start": "2027-03-08",
+     "end": "2027-03-14",
+     "name": "Spring school holidays",
+     "share": 0.182
+    },
+    {
+     "start": "2027-03-25",
+     "end": "2027-03-25",
+     "name": "Easter school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-07-01",
+     "end": "2027-08-31",
+     "name": "Summer school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-10-27",
+     "end": "2027-10-31",
+     "name": "Autumn school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-12-23",
+     "end": "2027-12-31",
+     "name": "Christmas school holidays",
+     "share": 1
+    }
+   ]
+  },
+  "DE": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-26": "Good Friday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Labour Day",
+    "2027-05-06": "Ascension Day",
+    "2027-05-17": "Whit Monday",
+    "2027-10-03": "National Holiday",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-03",
+     "name": "Christmas school holidays",
+     "share": 0.988
+    },
+    {
+     "start": "2027-01-04",
+     "end": "2027-01-06",
+     "name": "Christmas school holidays",
+     "share": 0.773
+    },
+    {
+     "start": "2027-01-07",
+     "end": "2027-01-10",
+     "name": "Christmas school holidays",
+     "share": 0.522
+    },
+    {
+     "start": "2027-01-11",
+     "end": "2027-01-12",
+     "name": "Christmas school holidays",
+     "share": 0.075
+    },
+    {
+     "start": "2027-01-29",
+     "end": "2027-01-29",
+     "name": "Mid-year break school holidays",
+     "share": 0.022
+    },
+    {
+     "start": "2027-01-30",
+     "end": "2027-01-31",
+     "name": "Mid-year school holidays",
+     "share": 0.252
+    },
+    {
+     "start": "2027-02-01",
+     "end": "2027-02-02",
+     "name": "Mid-year school holidays",
+     "share": 0.23
+    },
+    {
+     "start": "2027-02-03",
+     "end": "2027-02-05",
+     "name": "Winter school holidays",
+     "share": 0.125
+    },
+    {
+     "start": "2027-02-06",
+     "end": "2027-02-07",
+     "name": "Spring school holidays",
+     "share": 0.363
+    },
+    {
+     "start": "2027-02-08",
+     "end": "2027-02-14",
+     "name": "Spring school holidays",
+     "share": 0.238
+    },
+    {
+     "start": "2027-02-15",
+     "end": "2027-02-21",
+     "name": "Winter school holidays",
+     "share": 0.067
+    },
+    {
+     "start": "2027-02-27",
+     "end": "2027-03-14",
+     "name": "Spring school holidays",
+     "share": 0.022
+    },
+    {
+     "start": "2027-03-20",
+     "end": "2027-03-24",
+     "name": "Easter school holidays",
+     "share": 0.747
+    },
+    {
+     "start": "2027-03-25",
+     "end": "2027-03-25",
+     "name": "Easter school holidays",
+     "share": 0.882
+    },
+    {
+     "start": "2027-03-26",
+     "end": "2027-03-28",
+     "name": "Easter school holidays",
+     "share": 0.796
+    },
+    {
+     "start": "2027-03-29",
+     "end": "2027-03-29",
+     "name": "Easter school holidays",
+     "share": 0.77
+    },
+    {
+     "start": "2027-03-30",
+     "end": "2027-04-04",
+     "name": "Easter school holidays",
+     "share": 0.952
+    },
+    {
+     "start": "2027-04-05",
+     "end": "2027-04-11",
+     "name": "Easter school holidays",
+     "share": 0.048
+    },
+    {
+     "start": "2027-05-07",
+     "end": "2027-05-09",
+     "name": "Day after ascension school holidays",
+     "share": 0.329
+    },
+    {
+     "start": "2027-05-10",
+     "end": "2027-05-13",
+     "name": "Pentecost school holidays",
+     "share": 0.022
+    },
+    {
+     "start": "2027-05-14",
+     "end": "2027-05-14",
+     "name": "Pentecost school holidays",
+     "share": 0.041
+    },
+    {
+     "start": "2027-05-15",
+     "end": "2027-05-16",
+     "name": "Pentecost school holidays",
+     "share": 0.115
+    },
+    {
+     "start": "2027-05-17",
+     "end": "2027-05-17",
+     "name": "Pentecost school holidays",
+     "share": 0.093
+    },
+    {
+     "start": "2027-05-18",
+     "end": "2027-05-18",
+     "name": "Pentecost school holidays",
+     "share": 0.781
+    },
+    {
+     "start": "2027-05-19",
+     "end": "2027-05-19",
+     "name": "Pentecost school holidays",
+     "share": 0.363
+    },
+    {
+     "start": "2027-05-20",
+     "end": "2027-05-23",
+     "name": "Pentecost school holidays",
+     "share": 0.319
+    },
+    {
+     "start": "2027-05-24",
+     "end": "2027-05-30",
+     "name": "Pentecost school holidays",
+     "share": 0.293
+    },
+    {
+     "start": "2027-06-26",
+     "end": "2027-06-30",
+     "name": "Summer school holidays",
+     "share": 0.137
+    },
+    {
+     "start": "2027-07-01",
+     "end": "2027-07-02",
+     "name": "Summer school holidays",
+     "share": 0.234
+    },
+    {
+     "start": "2027-07-03",
+     "end": "2027-07-07",
+     "name": "Summer school holidays",
+     "share": 0.288
+    },
+    {
+     "start": "2027-07-08",
+     "end": "2027-07-09",
+     "name": "Summer school holidays",
+     "share": 0.392
+    },
+    {
+     "start": "2027-07-10",
+     "end": "2027-07-16",
+     "name": "Summer school holidays",
+     "share": 0.491
+    },
+    {
+     "start": "2027-07-17",
+     "end": "2027-07-28",
+     "name": "Summer school holidays",
+     "share": 0.707
+    },
+    {
+     "start": "2027-07-29",
+     "end": "2027-07-30",
+     "name": "Summer school holidays",
+     "share": 0.841
+    },
+    {
+     "start": "2027-07-31",
+     "end": "2027-08-08",
+     "name": "Summer school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-08-09",
+     "end": "2027-08-11",
+     "name": "Summer school holidays",
+     "share": 0.863
+    },
+    {
+     "start": "2027-08-12",
+     "end": "2027-08-15",
+     "name": "Summer school holidays",
+     "share": 0.841
+    },
+    {
+     "start": "2027-08-16",
+     "end": "2027-08-18",
+     "name": "Summer school holidays",
+     "share": 0.731
+    },
+    {
+     "start": "2027-08-19",
+     "end": "2027-08-22",
+     "name": "Summer school holidays",
+     "share": 0.627
+    },
+    {
+     "start": "2027-08-23",
+     "end": "2027-08-29",
+     "name": "Summer school holidays",
+     "share": 0.528
+    },
+    {
+     "start": "2027-08-30",
+     "end": "2027-08-31",
+     "name": "Summer school holidays",
+     "share": 0.509
+    },
+    {
+     "start": "2027-09-01",
+     "end": "2027-09-12",
+     "name": "Summer school holidays",
+     "share": 0.293
+    },
+    {
+     "start": "2027-09-13",
+     "end": "2027-09-13",
+     "name": "Summer school holidays",
+     "share": 0.159
+    },
+    {
+     "start": "2027-10-02",
+     "end": "2027-10-08",
+     "name": "Autumn school holidays",
+     "share": 0.172
+    },
+    {
+     "start": "2027-10-09",
+     "end": "2027-10-13",
+     "name": "Autumn school holidays",
+     "share": 0.343
+    },
+    {
+     "start": "2027-10-14",
+     "end": "2027-10-15",
+     "name": "Autumn school holidays",
+     "share": 0.361
+    },
+    {
+     "start": "2027-10-16",
+     "end": "2027-10-17",
+     "name": "Autumn school holidays",
+     "share": 0.491
+    },
+    {
+     "start": "2027-10-18",
+     "end": "2027-10-22",
+     "name": "Autumn school holidays",
+     "share": 0.354
+    },
+    {
+     "start": "2027-10-23",
+     "end": "2027-10-24",
+     "name": "Autumn school holidays",
+     "share": 0.57
+    },
+    {
+     "start": "2027-10-25",
+     "end": "2027-10-31",
+     "name": "Autumn school holidays",
+     "share": 0.32
+    },
+    {
+     "start": "2027-11-01",
+     "end": "2027-11-01",
+     "name": "Autumn school holidays",
+     "share": 0.216
+    },
+    {
+     "start": "2027-11-02",
+     "end": "2027-11-07",
+     "name": "Autumn school holidays",
+     "share": 0.509
+    },
+    {
+     "start": "2027-11-17",
+     "end": "2027-11-17",
+     "name": "Repentance day school holidays",
+     "share": 0.159
+    },
+    {
+     "start": "2027-11-25",
+     "end": "2027-11-28",
+     "name": "Additional school holidays",
+     "share": 0.019
+    },
+    {
+     "start": "2027-12-18",
+     "end": "2027-12-21",
+     "name": "Christmas school holidays",
+     "share": 0.06
+    },
+    {
+     "start": "2027-12-22",
+     "end": "2027-12-22",
+     "name": "Christmas school holidays",
+     "share": 0.123
+    },
+    {
+     "start": "2027-12-23",
+     "end": "2027-12-23",
+     "name": "Christmas school holidays",
+     "share": 0.626
+    },
+    {
+     "start": "2027-12-24",
+     "end": "2027-12-31",
+     "name": "Christmas school holidays",
+     "share": 1
+    }
+   ]
+  },
+  "DK": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-25": "Maundy Thursday",
+    "2027-03-26": "Good Friday",
+    "2027-03-28": "Easter Sunday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-06": "Ascension Day",
+    "2027-05-16": "Pentecost",
+    "2027-05-17": "Whit Monday",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": []
+  },
+  "ES": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-01-06": "Epiphany",
+    "2027-03-26": "Good Friday",
+    "2027-05-01": "Labour Day",
+    "2027-08-15": "Assumption",
+    "2027-10-12": "Fiesta Nacional de España",
+    "2027-11-01": "All Saints’ Day",
+    "2027-12-06": "Día de la Constitución Española",
+    "2027-12-08": "Immaculate Conception",
+    "2027-12-25": "Christmas Day"
+   },
+   "school": []
+  },
+  "FR": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Labour Day",
+    "2027-05-06": "Ascension Day",
+    "2027-05-08": "Victory Day",
+    "2027-05-17": "Whit Monday",
+    "2027-07-14": "Bastille Day",
+    "2027-08-15": "Assumption",
+    "2027-11-01": "All Saints’ Day",
+    "2027-11-11": "Armistice Day",
+    "2027-12-25": "Christmas Day"
+   },
+   "school": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-03",
+     "name": "Christmas school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-02-06",
+     "end": "2027-02-12",
+     "name": "Winter school holidays",
+     "share": 0.333
+    },
+    {
+     "start": "2027-02-13",
+     "end": "2027-02-19",
+     "name": "Winter school holidays",
+     "share": 0.667
+    },
+    {
+     "start": "2027-02-20",
+     "end": "2027-02-21",
+     "name": "Winter school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-02-22",
+     "end": "2027-02-28",
+     "name": "Winter school holidays",
+     "share": 0.667
+    },
+    {
+     "start": "2027-03-01",
+     "end": "2027-03-07",
+     "name": "Winter school holidays",
+     "share": 0.333
+    },
+    {
+     "start": "2027-04-03",
+     "end": "2027-04-09",
+     "name": "Spring school holidays",
+     "share": 0.333
+    },
+    {
+     "start": "2027-04-10",
+     "end": "2027-04-16",
+     "name": "Spring school holidays",
+     "share": 0.667
+    },
+    {
+     "start": "2027-04-17",
+     "end": "2027-04-18",
+     "name": "Spring school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-04-19",
+     "end": "2027-04-25",
+     "name": "Spring school holidays",
+     "share": 0.667
+    },
+    {
+     "start": "2027-04-26",
+     "end": "2027-05-02",
+     "name": "Spring school holidays",
+     "share": 0.333
+    },
+    {
+     "start": "2027-05-06",
+     "end": "2027-05-09",
+     "name": "Ascension bridge school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-07-03",
+     "end": "2027-08-31",
+     "name": "Summer school holidays",
+     "share": 1
+    }
+   ]
+  },
+  "GB": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-26": "Good Friday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-03": "Early May bank holiday",
+    "2027-05-31": "Spring bank holiday",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day",
+    "2027-12-27": "Christmas Day",
+    "2027-12-28": "Boxing Day"
+   },
+   "school": []
+  },
+  "GR": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-01-06": "Epiphany",
+    "2027-03-15": "Clean Monday",
+    "2027-03-25": "Annunciation, Anniversary of 1821 Revolution",
+    "2027-04-30": "Good Friday",
+    "2027-05-01": "Labour Day",
+    "2027-05-02": "Easter Sunday",
+    "2027-05-03": "Easter Monday",
+    "2027-06-20": "Pentecost",
+    "2027-06-21": "Whit Monday",
+    "2027-08-15": "Assumption",
+    "2027-10-28": "Ohi Day",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": []
+  },
+  "HR": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-01-06": "Epiphany",
+    "2027-03-28": "Easter Sunday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Labour Day",
+    "2027-05-27": "Corpus Christi",
+    "2027-05-30": "National Day",
+    "2027-06-22": "Anti-Fascist Struggle Day",
+    "2027-08-05": "Victory and Homeland Thanksgiving Day and the Day of Croatian defenders",
+    "2027-08-15": "Assumption",
+    "2027-11-01": "All Saints’ Day",
+    "2027-11-18": "Remembrance Day",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": []
+  },
+  "HU": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-15": "National Day",
+    "2027-03-26": "Good Friday",
+    "2027-03-28": "Easter Sunday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Labour Day",
+    "2027-05-16": "Pentecost",
+    "2027-05-17": "Whit Monday",
+    "2027-08-20": "Saint Stephen’s Day",
+    "2027-10-23": "National Day",
+    "2027-11-01": "All Saints’ Day",
+    "2027-12-24": "Christmas Eve",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": []
+  },
+  "IE": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-02-01": "St. Brigid’s Day",
+    "2027-03-17": "St. Patrick’s Day",
+    "2027-03-29": "Easter Monday",
+    "2027-05-03": "First Monday in May",
+    "2027-06-07": "First Monday in June",
+    "2027-08-02": "First Monday in August",
+    "2027-10-25": "Last Monday in October",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "St. Stephen’s Day"
+   },
+   "school": []
+  },
+  "IT": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-01-06": "Epiphany",
+    "2027-03-28": "Easter Sunday",
+    "2027-03-29": "Easter Monday",
+    "2027-04-25": "Liberation from Nazi-Fascism (1945)",
+    "2027-05-01": "Labour Day",
+    "2027-06-02": "Republic Day",
+    "2027-08-15": "Assumption",
+    "2027-10-04": "National Day of Saint Francis of Assisi",
+    "2027-11-01": "All Saints’ Day",
+    "2027-12-08": "Immaculate Conception",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": []
+  },
+  "NL": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-28": "Easter Sunday",
+    "2027-03-29": "Easter Monday",
+    "2027-04-27": "King’s Day",
+    "2027-05-06": "Ascension Day",
+    "2027-05-16": "Pentecost",
+    "2027-05-17": "Whit Monday",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-03",
+     "name": "Christmas school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-02-13",
+     "end": "2027-02-19",
+     "name": "Spring school holidays",
+     "share": 0.333
+    },
+    {
+     "start": "2027-02-20",
+     "end": "2027-02-21",
+     "name": "Spring school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-02-22",
+     "end": "2027-02-28",
+     "name": "Spring school holidays",
+     "share": 0.667
+    },
+    {
+     "start": "2027-04-24",
+     "end": "2027-05-02",
+     "name": "May school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-07-10",
+     "end": "2027-07-16",
+     "name": "Summer school holidays",
+     "share": 0.333
+    },
+    {
+     "start": "2027-07-17",
+     "end": "2027-07-23",
+     "name": "Summer school holidays",
+     "share": 0.667
+    },
+    {
+     "start": "2027-07-24",
+     "end": "2027-08-22",
+     "name": "Summer school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-08-23",
+     "end": "2027-08-29",
+     "name": "Summer school holidays",
+     "share": 0.667
+    },
+    {
+     "start": "2027-08-30",
+     "end": "2027-09-05",
+     "name": "Summer school holidays",
+     "share": 0.333
+    },
+    {
+     "start": "2027-10-16",
+     "end": "2027-10-22",
+     "name": "Autumn school holidays",
+     "share": 0.667
+    },
+    {
+     "start": "2027-10-23",
+     "end": "2027-10-24",
+     "name": "Autumn school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-10-25",
+     "end": "2027-10-31",
+     "name": "Autumn school holidays",
+     "share": 0.333
+    },
+    {
+     "start": "2027-12-25",
+     "end": "2027-12-31",
+     "name": "Christmas school holidays",
+     "share": 1
+    }
+   ]
+  },
+  "NO": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-25": "Maundy Thursday",
+    "2027-03-26": "Good Friday",
+    "2027-03-28": "Easter Sunday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Labour Day",
+    "2027-05-06": "Ascension Day",
+    "2027-05-16": "Pentecost",
+    "2027-05-17": "Constitution Day",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": []
+  },
+  "PL": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-01-06": "Epiphany",
+    "2027-03-28": "Easter Sunday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Labour Day",
+    "2027-05-03": "Constitution Day",
+    "2027-05-16": "Pentecost",
+    "2027-05-27": "Corpus Christi",
+    "2027-08-15": "Assumption",
+    "2027-11-01": "All Saints’ Day",
+    "2027-11-11": "Independence Day",
+    "2027-12-24": "Christmas Eve",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": [
+    {
+     "start": "2027-01-16",
+     "end": "2027-01-29",
+     "name": "Winter school holidays",
+     "share": 0.4
+    },
+    {
+     "start": "2027-01-30",
+     "end": "2027-01-31",
+     "name": "Winter school holidays",
+     "share": 0.667
+    },
+    {
+     "start": "2027-02-01",
+     "end": "2027-02-12",
+     "name": "Winter school holidays",
+     "share": 0.267
+    },
+    {
+     "start": "2027-02-13",
+     "end": "2027-02-14",
+     "name": "Winter school holidays",
+     "share": 0.6
+    },
+    {
+     "start": "2027-02-15",
+     "end": "2027-02-28",
+     "name": "Winter school holidays",
+     "share": 0.333
+    }
+   ]
+  },
+  "PT": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-26": "Good Friday",
+    "2027-03-28": "Easter Sunday",
+    "2027-04-25": "Liberty Day",
+    "2027-05-01": "Labour Day",
+    "2027-05-27": "Corpus Christi",
+    "2027-06-10": "Portugal Day",
+    "2027-08-15": "Assumption",
+    "2027-10-05": "Implantação da República",
+    "2027-11-01": "All Saints’ Day",
+    "2027-12-01": "Restauração da Independência",
+    "2027-12-08": "Immaculate Conception",
+    "2027-12-25": "Christmas Day"
+   },
+   "school": [
+    {
+     "start": "2027-02-06",
+     "end": "2027-02-10",
+     "name": "Carnival school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-03-20",
+     "end": "2027-04-04",
+     "name": "Easter school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-06-05",
+     "end": "2027-09-12",
+     "name": "Summer school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-12-18",
+     "end": "2027-12-31",
+     "name": "Christmas school holidays",
+     "share": 1
+    }
+   ]
+  },
+  "RO": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-01-02": "New Year’s Day",
+    "2027-01-06": "Epiphany",
+    "2027-01-07": "Saint John the Baptist",
+    "2027-01-24": "Day of the Unification of the Romanian Principalities",
+    "2027-04-30": "Good Friday",
+    "2027-05-01": "Labour Day",
+    "2027-05-02": "Easter Sunday",
+    "2027-05-03": "Easter Monday",
+    "2027-06-01": "Children’s Day",
+    "2027-06-20": "Pentecost",
+    "2027-06-21": "Whit Monday",
+    "2027-08-15": "Assumption",
+    "2027-11-30": "St Andrew’s Day",
+    "2027-12-01": "National holiday",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": []
+  },
+  "SE": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-01-06": "Epiphany",
+    "2027-03-26": "Good Friday",
+    "2027-03-28": "Easter Sunday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Labour Day",
+    "2027-05-06": "Ascension Day",
+    "2027-05-16": "Pentecost",
+    "2027-06-06": "National Day",
+    "2027-06-26": "Midsummer Day",
+    "2027-11-06": "All Saints’ Day",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": []
+  },
+  "SI": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-01-02": "New Year’s Day",
+    "2027-02-08": "Prešeren Day, the Slovenian Cultural Holiday",
+    "2027-03-28": "Easter Sunday",
+    "2027-03-29": "Easter Monday",
+    "2027-04-27": "Day of Uprising Against Occupation",
+    "2027-05-01": "Labour Day",
+    "2027-05-02": "Labour Day",
+    "2027-05-16": "Pentecost",
+    "2027-06-25": "Statehood Day",
+    "2027-08-15": "Assumption",
+    "2027-10-31": "Reformation Day",
+    "2027-11-01": "Day of Remembrance for the Dead",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Independence and Unity Day"
+   },
+   "school": []
+  },
+  "SK": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-01-06": "Epiphany",
+    "2027-03-26": "Good Friday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Labour Day",
+    "2027-07-05": "Saints Cyril and Methodius Day",
+    "2027-08-29": "Slovak National Uprising anniversary",
+    "2027-11-01": "All Saints’ Day",
+    "2027-12-24": "Christmas Eve",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day"
+   },
+   "school": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-07",
+     "name": "Christmas school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-02-13",
+     "end": "2027-02-19",
+     "name": "Spring school holidays",
+     "share": 0.375
+    },
+    {
+     "start": "2027-02-20",
+     "end": "2027-02-21",
+     "name": "Spring school holidays",
+     "share": 0.625
+    },
+    {
+     "start": "2027-02-22",
+     "end": "2027-02-26",
+     "name": "Spring school holidays",
+     "share": 0.25
+    },
+    {
+     "start": "2027-02-27",
+     "end": "2027-02-28",
+     "name": "Spring school holidays",
+     "share": 0.625
+    },
+    {
+     "start": "2027-03-01",
+     "end": "2027-03-07",
+     "name": "Spring school holidays",
+     "share": 0.375
+    },
+    {
+     "start": "2027-03-25",
+     "end": "2027-03-30",
+     "name": "Easter school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-07-01",
+     "end": "2027-08-31",
+     "name": "Summer school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-10-28",
+     "end": "2027-10-31",
+     "name": "Autumn school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-12-23",
+     "end": "2027-12-31",
+     "name": "Christmas school holidays",
+     "share": 1
+    }
+   ]
+  },
+  "TR": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-03-09": "End of Ramadan (Eid al-Fitr)",
+    "2027-03-10": "End of Ramadan (Eid al-Fitr)",
+    "2027-03-11": "End of Ramadan (Eid al-Fitr)",
+    "2027-04-23": "National Sovereignty and Children’s Day",
+    "2027-05-01": "Labour and Solidarity Day",
+    "2027-05-16": "Feast of the Sacrifice (Eid al-Adha)",
+    "2027-05-17": "Feast of the Sacrifice (Eid al-Adha)",
+    "2027-05-18": "Feast of the Sacrifice (Eid al-Adha)",
+    "2027-05-19": "Feast of the Sacrifice (Eid al-Adha)",
+    "2027-07-15": "Democracy and National Unity Day",
+    "2027-08-30": "Victory Day",
+    "2027-10-28": "Republic Day",
+    "2027-10-29": "Republic Day"
+   },
+   "school": []
+  },
+  "UA": {
+   "public": {
+    "2027-01-01": "New Year",
+    "2027-01-02": "New Year",
+    "2027-01-04": "New Year",
+    "2027-03-08": "International Women’s Day",
+    "2027-05-01": "Labour Day",
+    "2027-05-02": "Orthodox Easter",
+    "2027-05-03": "Orthodox Easter",
+    "2027-05-04": "Labour Day",
+    "2027-05-09": "Victory Day",
+    "2027-05-10": "Victory Day",
+    "2027-06-20": "Pentecost",
+    "2027-06-21": "Pentecost",
+    "2027-06-28": "Constitution Day",
+    "2027-07-15": "Statehood Day",
+    "2027-08-24": "Independence Day",
+    "2027-10-01": "Defenders of Ukraine Day",
+    "2027-12-25": "Christmas Day",
+    "2027-12-27": "Christmas Day"
+   },
+   "school": []
+  },
+  "US": {
+   "public": {
+    "2027-01-01": "New Year’s Day",
+    "2027-01-18": "Martin Luther King Jr. Day",
+    "2027-02-15": "Washington’s Birthday",
+    "2027-05-31": "Memorial Day",
+    "2027-06-18": "Juneteenth",
+    "2027-06-19": "Juneteenth",
+    "2027-07-04": "Independence Day",
+    "2027-07-05": "Independence Day",
+    "2027-09-06": "Labour Day",
+    "2027-10-11": "Columbus Day",
+    "2027-11-11": "Veterans Day",
+    "2027-11-25": "Thanksgiving Day",
+    "2027-12-24": "Christmas Day",
+    "2027-12-25": "Christmas Day",
+    "2027-12-31": "New Year’s Day"
+   },
+   "school": []
+  }
+ },
+ "notes": [
+  "Each month's level is the average for 2023–2025. Easter moves each year, so check March and April with care.",
+  "The mix of foreign visitors is the national one, because Eurostat does not publish it by region. The split between domestic and foreign visitors is regional.",
+  "Published school dates can be incomplete, and regions count equally except in Germany, where states are weighted by population. Regional public holidays are not included.",
+  "Summer dates for France and French-speaking Belgium are assumed to run to 31 August, because the source gives only the last day of school.",
+  "The source lists a five-week spring break for the southern Netherlands. It has been shortened to one week.",
+  "There is no open feed of future cruise calls or flights, so add the ones you know about."
+ ],
+ "sources": [
+  {
+   "name": "Eurostat, nights by month and region",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table",
+   "detail": "(2023–2025)"
+  },
+  {
+   "name": "Eurostat, nights by country of origin",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_ninraw/default/table",
+   "detail": "(2025)"
+  },
+  {
+   "name": "OpenHolidays API",
+   "url": "https://www.openholidaysapi.org/",
+   "detail": "(2027 school holidays)"
+  },
+  {
+   "name": "date-holidays",
+   "url": "https://github.com/commenthol/date-holidays",
+   "detail": "(2027 public holidays)"
+  }
+ ]
+}

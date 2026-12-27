@@ -1,0 +1,22 @@
+{
+  "name": "visitor-pressure-planner",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test",
+    "data": "node scripts/build-data.mjs",
+    "start": "python3 -m http.server 8000"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toposopher-gif/toposophy-website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/toposopher-gif/toposophy-website/issues"
+  },
+  "homepage": "https://github.com/toposopher-gif/toposophy-website#readme",
+  "devDependencies": {
+    "date-holidays": "^3.40.1"
+  },
+  "type": "module",
+  "private": true
+}
