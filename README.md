@@ -25,4 +25,13 @@ This rewrites `data/planner.json`. For another year, use `npm run data -- 2028`.
 - `app.js`, `index.html`, `style.css`: the page.
 - `scripts/build-data.mjs`: fetches and combines the open data.
 
-The holiday (+40%) and weekend (+15%) uplifts are starting guesses, not measured values. The forecast has not been compared with real daily visitor counts.
+- `data/events.json`: published events, with a source for each date. `data/school-extra.json`: school breaks that the open sources lack. Both were collected by hand for 2027 and need redoing each year.
+
+## How far to trust it
+
+The holiday (+20%) and weekend (+15%) uplifts are judgements. Two checks were run in December 2026:
+
+- **Daily airport arrivals, 2023–2025 (Eurocontrol), 12 destinations.** The holiday effect ranged from about 0% to 20%, and was negative for Copenhagen and Vienna. There was no clear weekend effect. Flight counts miss road, rail and how full planes are. The flight data is not included here because Eurocontrol's website terms restrict redistribution.
+- **Venice's 72 access-fee days for 2027.** The planner ranks a fee day above another day in the same month 87% of the time. Chance would give 50%. Most fee days are weekends, so this mainly tests the weekend pattern.
+
+The forecast has not been compared with real daily visitor counts.

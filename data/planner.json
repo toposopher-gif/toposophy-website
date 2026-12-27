@@ -92,8 +92,25 @@
    "notes": [
     "The figures cover the Attica region, not the city or resort alone.",
     "The source markets listed cover 79% of overnight stays.",
-    "No 2027 school holiday dates were available for Greece, United Kingdom, United States, Italy, Romania, Sweden, Denmark, Norway (54% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for France, Poland stop before autumn 2027."
+    "No 2027 school holiday dates were available for United States, Romania, Sweden, Norway (10% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for Greece, United Kingdom, Italy, Denmark are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
+    "School dates for Poland stop before autumn 2027."
+   ],
+   "published": [
+    {
+     "name": "Athens Half Marathon",
+     "start": "2027-03-07",
+     "end": "2027-03-07",
+     "url": "https://www.finishers.com/da/e/halvmaraton-i-athen",
+     "tentative": true
+    },
+    {
+     "name": "Athens Marathon",
+     "start": "2027-11-14",
+     "end": "2027-11-14",
+     "url": "https://www.thisisathens.org/activities/sports-outdoors/athens-marathon-guide",
+     "tentative": true
+    }
    ]
   },
   {
@@ -186,8 +203,23 @@
    "notes": [
     "The figures cover the South Aegean region, not the city or resort alone.",
     "The source markets listed cover 75% of overnight stays.",
-    "No 2027 school holiday dates were available for United Kingdom, Greece, United States, Italy, Romania, Sweden, Denmark, Norway (44% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for France, Poland stop before autumn 2027."
+    "No 2027 school holiday dates were available for United States, Romania, Sweden, Norway (12% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for United Kingdom, Greece, Italy, Denmark are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
+    "School dates for Poland stop before autumn 2027."
+   ],
+   "published": [
+    {
+     "name": "Gyzi Megaron Festival, Santorini",
+     "start": "2027-08-02",
+     "end": "2027-08-12",
+     "url": "https://www.festivalfinder.eu/festivals/gyzi-megaron-festival-2027"
+    },
+    {
+     "name": "Rhodes International Jazz Festival",
+     "start": "2027-10-21",
+     "end": "2027-10-24",
+     "url": "https://www.festivalfinder.eu/festivals/rhodes-south-aegean-international-jazz-festival-2027"
+    }
    ]
   },
   {
@@ -280,9 +312,11 @@
    "notes": [
     "The figures cover Crete, not the city or resort alone.",
     "The source markets listed cover 74% of overnight stays.",
-    "No 2027 school holiday dates were available for United Kingdom, Greece, United States, Italy, Romania, Sweden, Denmark, Norway (42% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for France, Poland stop before autumn 2027."
-   ]
+    "No 2027 school holiday dates were available for United States, Romania, Sweden, Norway (13% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for United Kingdom, Greece, Italy, Denmark are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
+    "School dates for Poland stop before autumn 2027."
+   ],
+   "published": []
   },
   {
    "id": "thessaloniki",
@@ -374,8 +408,18 @@
    "notes": [
     "The figures cover the Central Macedonia region, not the city or resort alone.",
     "The source markets listed cover 78% of overnight stays.",
-    "No 2027 school holiday dates were available for Greece, United Kingdom, United States, Italy, Romania, Sweden, Denmark, Norway (52% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for France, Poland stop before autumn 2027."
+    "No 2027 school holiday dates were available for United States, Romania, Sweden, Norway (10% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for Greece, United Kingdom, Italy, Denmark are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
+    "School dates for Poland stop before autumn 2027."
+   ],
+   "published": [
+    {
+     "name": "Thessaloniki International Fair",
+     "start": "2027-09-11",
+     "end": "2027-09-19",
+     "url": "https://grandpl.com/en/greece/fair/thessaloniki-international-fair-tif-100-years-of-history/",
+     "tentative": true
+    }
    ]
   },
   {
@@ -468,8 +512,77 @@
    "notes": [
     "The figures cover the North Holland region, not the city or resort alone.",
     "The source markets listed cover 88% of overnight stays.",
-    "No 2027 school holiday dates were available for United Kingdom, United States, Spain, Italy, Ireland, Canada, Türkiye (16% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for France, Poland stop before autumn 2027."
+    "No 2027 school holiday dates were available for United States, Ireland, Canada, Türkiye (6% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for United Kingdom, Spain, Italy are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
+    "School dates for Poland stop before autumn 2027."
+   ],
+   "published": [
+    {
+     "name": "DGTL Festival",
+     "start": "2027-03-26",
+     "end": "2027-03-28",
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+    },
+    {
+     "name": "Flower parade (Bloemencorso)",
+     "start": "2027-04-17",
+     "end": "2027-04-17",
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+    },
+    {
+     "name": "King's Night and King's Day",
+     "start": "2027-04-26",
+     "end": "2027-04-27",
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+    },
+    {
+     "name": "Liberation Day",
+     "start": "2027-05-05",
+     "end": "2027-05-05",
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+    },
+    {
+     "name": "Amsterdam Pride",
+     "start": "2027-07-31",
+     "end": "2027-08-08",
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+    },
+    {
+     "name": "Pride Canal Parade",
+     "start": "2027-08-07",
+     "end": "2027-08-07",
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+    },
+    {
+     "name": "Grachtenfestival",
+     "start": "2027-08-13",
+     "end": "2027-08-22",
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+    },
+    {
+     "name": "IBC trade show",
+     "start": "2027-09-10",
+     "end": "2027-09-13",
+     "url": "https://www.tvtechnology.com/events/ibc2026-attracted-41-225-attendees-from-170-countries"
+    },
+    {
+     "name": "Dam tot Damloop",
+     "start": "2027-09-18",
+     "end": "2027-09-19",
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+    },
+    {
+     "name": "Amsterdam Dance Event",
+     "start": "2027-10-20",
+     "end": "2027-10-24",
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+    },
+    {
+     "name": "Amsterdam Marathon weekend",
+     "start": "2027-10-30",
+     "end": "2027-10-31",
+     "url": "https://running.life/races/amsterdam-marathon-guide"
+    }
    ]
   },
   {
@@ -562,8 +675,55 @@
    "notes": [
     "The figures cover Catalonia, not the city or resort alone.",
     "The source markets listed cover 87% of overnight stays.",
-    "No 2027 school holiday dates were available for Spain, United Kingdom, Italy, United States, Ireland, Sweden, Norway (61% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for France, Poland stop before autumn 2027."
+    "No 2027 school holiday dates were available for United States, Ireland, Sweden, Norway (7% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for Spain, United Kingdom, Italy are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
+    "School dates for Poland stop before autumn 2027."
+   ],
+   "published": [
+    {
+     "name": "MWC Barcelona",
+     "start": "2027-03-01",
+     "end": "2027-03-04",
+     "url": "https://www.gsma.com/about-us/regions/europe/gsma_events/mwc27-barcelona/"
+    },
+    {
+     "name": "Barcelona Marathon",
+     "start": "2027-03-14",
+     "end": "2027-03-14",
+     "url": "https://zurichmaratobarcelona.es/en"
+    },
+    {
+     "name": "Automobile Barcelona",
+     "start": "2027-04-10",
+     "end": "2027-04-18",
+     "url": "https://www.firabarcelona.com/en/",
+     "tentative": true
+    },
+    {
+     "name": "Primavera Sound",
+     "start": "2027-06-02",
+     "end": "2027-06-06",
+     "url": "https://www.theolivepress.es/spain-news/2026/10/06/primavera-sound-barcelona-reveals-2027-line-up/"
+    },
+    {
+     "name": "Sónar",
+     "start": "2027-06-17",
+     "end": "2027-06-19",
+     "url": "https://sonar.es/en/news/preventa-2027"
+    },
+    {
+     "name": "Cruïlla",
+     "start": "2027-07-07",
+     "end": "2027-07-10",
+     "url": "https://ajuntament.barcelona.cat/centrescivics/en/detall/festival-cruilla-bcn_99400209139.html"
+    },
+    {
+     "name": "Smart City Expo",
+     "start": "2027-11-02",
+     "end": "2027-11-04",
+     "url": "https://www.firabarcelona.com/en/",
+     "tentative": true
+    }
    ]
   },
   {
@@ -656,8 +816,53 @@
    "notes": [
     "The figures cover the Capital Region of Denmark, not the city or resort alone.",
     "The source markets listed cover 89% of overnight stays.",
-    "No 2027 school holiday dates were available for Denmark, United States, Sweden, Norway, United Kingdom, Italy, Spain (62% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for France, Poland stop before autumn 2027."
+    "No 2027 school holiday dates were available for United States, Sweden, Norway (12% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for Denmark, United Kingdom, Italy, Spain are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
+    "School dates for Poland stop before autumn 2027."
+   ],
+   "published": [
+    {
+     "name": "Copenhagen Marathon",
+     "start": "2027-05-09",
+     "end": "2027-05-09",
+     "url": "https://www.visitcopenhagen.com/copenhagen/telenor-copenhagen-marathon-gdk474958"
+    },
+    {
+     "name": "Royal Run",
+     "start": "2027-05-17",
+     "end": "2027-05-17",
+     "url": "https://www.visitdenmark.com/denmark/plan-your-trip/royal-run-copenhagen-gdk1130478"
+    },
+    {
+     "name": "Distortion",
+     "start": "2027-06-02",
+     "end": "2027-06-06",
+     "url": "https://www.visitcopenhagen.com/copenhagen/planning/distortion-gdk759015"
+    },
+    {
+     "name": "Roskilde Festival",
+     "start": "2027-06-26",
+     "end": "2027-07-03",
+     "url": "https://www.roskilde-festival.dk/en/press/press-kit"
+    },
+    {
+     "name": "Copenhagen Jazz Festival",
+     "start": "2027-07-02",
+     "end": "2027-07-11",
+     "url": "https://www.visitcopenhagen.com/copenhagen/planning/copenhagen-jazz-festival-gdk474738"
+    },
+    {
+     "name": "Copenhagen Pride",
+     "start": "2027-08-14",
+     "end": "2027-08-22",
+     "url": "https://www.visitdenmark.com/denmark/plan-your-trip/copenhagen-pride-week-gdk474741"
+    },
+    {
+     "name": "Copenhagen Half Marathon",
+     "start": "2027-09-19",
+     "end": "2027-09-19",
+     "url": "https://gorunningtours.com/copenhagen-running-races/"
+    }
    ]
   },
   {
@@ -750,8 +955,23 @@
    "notes": [
     "The figures cover the Adriatic Croatia region, not the city or resort alone.",
     "The source markets listed cover 82% of overnight stays.",
-    "No 2027 school holiday dates were available for Slovenia, Croatia, United Kingdom, Italy, Hungary, United States, Ukraine (33% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "No 2027 school holiday dates were available for Slovenia, Croatia, Hungary, United States, Ukraine (25% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for United Kingdom, Italy are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
     "School dates for Poland stop before autumn 2027."
+   ],
+   "published": [
+    {
+     "name": "Mediterranean Film Festival, Split",
+     "start": "2027-06-10",
+     "end": "2027-06-19",
+     "url": "https://visitsplit.com/en/1344/festivals"
+    },
+    {
+     "name": "Ultra Europe, Split",
+     "start": "2027-07-09",
+     "end": "2027-07-11",
+     "url": "https://events.liveit.io/ultra-europe/ultra-europe-2027/"
+    }
    ]
   },
   {
@@ -844,8 +1064,42 @@
    "notes": [
     "The figures cover the Greater Lisbon region, not the city or resort alone.",
     "The source markets listed cover 84% of overnight stays.",
-    "No 2027 school holiday dates were available for United Kingdom, Spain, United States, Brazil, Ireland, Italy, Canada (41% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for France, Poland stop before autumn 2027."
+    "No 2027 school holiday dates were available for United States, Brazil, Ireland, Canada (16% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for United Kingdom, Spain, Italy are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
+    "School dates for Poland stop before autumn 2027."
+   ],
+   "published": [
+    {
+     "name": "Lisbon Half Marathon",
+     "start": "2027-03-07",
+     "end": "2027-03-07",
+     "url": "https://www.visitlisboa.com/en/events/lisbon-half-marathon-2"
+    },
+    {
+     "name": "IndieLisboa film festival",
+     "start": "2027-04-29",
+     "end": "2027-05-09",
+     "url": "https://www.visitlisboa.com/en/events"
+    },
+    {
+     "name": "NOS Alive",
+     "start": "2027-07-08",
+     "end": "2027-07-10",
+     "url": "https://www.visitlisboa.com/en/events/nos-alive_"
+    },
+    {
+     "name": "Lisbon Marathon",
+     "start": "2027-10-09",
+     "end": "2027-10-09",
+     "url": "https://www.visitlisboa.com/en/events/lisbon-marathon-2"
+    },
+    {
+     "name": "Web Summit",
+     "start": "2027-11-08",
+     "end": "2027-11-11",
+     "url": "https://www.luminik.io/events/web-summit-lisbon-30521f636a79/",
+     "tentative": true
+    }
    ]
   },
   {
@@ -938,8 +1192,40 @@
    "notes": [
     "The figures cover the Île-de-France region, not the city or resort alone.",
     "The source markets listed cover 89% of overnight stays.",
-    "No 2027 school holiday dates were available for United Kingdom, United States, Spain, Italy, Canada, China, Ireland, Brazil (20% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for France stop before autumn 2027."
+    "No 2027 school holiday dates were available for United States, Canada, China, Ireland, Brazil (8% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for United Kingdom, Spain, Italy are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn."
+   ],
+   "published": [
+    {
+     "name": "Paris Half Marathon",
+     "start": "2027-03-07",
+     "end": "2027-03-07",
+     "url": "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/210126-paris-half-marathon-2027-when-it-takes-place-and-how-to-register"
+    },
+    {
+     "name": "Paris Marathon",
+     "start": "2027-04-04",
+     "end": "2027-04-04",
+     "url": "https://www.redbull.com/fr-fr/marathon-paris-2027"
+    },
+    {
+     "name": "Roland-Garros",
+     "start": "2027-05-17",
+     "end": "2027-06-06",
+     "url": "https://parisjetaime.com/eng/convention/article/top-events-paris-a1210"
+    },
+    {
+     "name": "Paris Air Show",
+     "start": "2027-06-14",
+     "end": "2027-06-20",
+     "url": "https://www.siae.fr/en/practical-info"
+    },
+    {
+     "name": "Tour de France finish",
+     "start": "2027-07-25",
+     "end": "2027-07-25",
+     "url": "https://parisjetaime.com/eng/convention/article/top-events-paris-a1210"
+    }
    ]
   },
   {
@@ -1032,8 +1318,23 @@
    "notes": [
     "The figures cover the Lazio region, not the city or resort alone.",
     "The source markets listed cover 79% of overnight stays.",
-    "No 2027 school holiday dates were available for Italy, United States, United Kingdom, Spain, Romania (43% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for France, Poland stop before autumn 2027."
+    "No 2027 school holiday dates were available for United States, Romania (8% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for Italy, United Kingdom, Spain are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
+    "School dates for Poland stop before autumn 2027."
+   ],
+   "published": [
+    {
+     "name": "Rome Marathon",
+     "start": "2027-03-14",
+     "end": "2027-03-14",
+     "url": "https://www.infront.sport/news/run-rome-the-marathon-confirmed-through-2031-with-2027-race-set-for-14-march"
+    },
+    {
+     "name": "Internazionali d'Italia tennis",
+     "start": "2027-05-04",
+     "end": "2027-05-16",
+     "url": "https://turismoroma.it/en/node/175799"
+    }
    ]
   },
   {
@@ -1126,9 +1427,120 @@
    "notes": [
     "The figures cover the Veneto region, not the city or resort alone.",
     "The source markets listed cover 79% of overnight stays.",
-    "No 2027 school holiday dates were available for Italy, United States, United Kingdom, Spain, Romania (43% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for France, Poland stop before autumn 2027."
-   ]
+    "No 2027 school holiday dates were available for United States, Romania (8% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for Italy, United Kingdom, Spain are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
+    "School dates for Poland stop before autumn 2027."
+   ],
+   "published": [
+    {
+     "name": "Venice Carnival",
+     "start": "2027-01-23",
+     "end": "2027-02-09",
+     "url": "https://carnevale.venezia.it/en/"
+    },
+    {
+     "name": "Vinitaly, Verona",
+     "start": "2027-04-11",
+     "end": "2027-04-14",
+     "url": "https://www.vinitaly.com/en"
+    },
+    {
+     "name": "Biennale Architettura opening",
+     "start": "2027-05-06",
+     "end": "2027-05-08",
+     "url": "https://www.labiennale.org/en/architecture/2027/information"
+    },
+    {
+     "name": "Venice Film Festival",
+     "start": "2027-09-01",
+     "end": "2027-09-11",
+     "url": "https://www.labiennale.org/en/cinema/2027"
+    },
+    {
+     "name": "Regata Storica",
+     "start": "2027-09-05",
+     "end": "2027-09-05",
+     "url": "https://www.veneziaunica.it/en/things-to-do-in-venice/events/regata-storica-di-venezia"
+    }
+   ],
+   "busyDays": {
+    "label": "Venice charges its access fee for day visitors",
+    "url": "https://live.comune.venezia.it/it/2026/11/contributo-di-accesso-2027-5-euro-chi-prenota-dieci-giorni-prima",
+    "dates": [
+     "2027-03-26",
+     "2027-03-27",
+     "2027-03-28",
+     "2027-03-29",
+     "2027-04-02",
+     "2027-04-03",
+     "2027-04-04",
+     "2027-04-09",
+     "2027-04-10",
+     "2027-04-11",
+     "2027-04-16",
+     "2027-04-17",
+     "2027-04-18",
+     "2027-04-23",
+     "2027-04-24",
+     "2027-04-25",
+     "2027-04-26",
+     "2027-04-27",
+     "2027-04-28",
+     "2027-04-29",
+     "2027-04-30",
+     "2027-05-01",
+     "2027-05-02",
+     "2027-05-07",
+     "2027-05-08",
+     "2027-05-09",
+     "2027-05-14",
+     "2027-05-15",
+     "2027-05-16",
+     "2027-05-21",
+     "2027-05-22",
+     "2027-05-23",
+     "2027-05-28",
+     "2027-05-29",
+     "2027-05-30",
+     "2027-05-31",
+     "2027-06-01",
+     "2027-06-02",
+     "2027-06-03",
+     "2027-06-04",
+     "2027-06-05",
+     "2027-06-06",
+     "2027-06-11",
+     "2027-06-12",
+     "2027-06-13",
+     "2027-06-18",
+     "2027-06-19",
+     "2027-06-20",
+     "2027-06-25",
+     "2027-06-26",
+     "2027-06-27",
+     "2027-07-02",
+     "2027-07-03",
+     "2027-07-04",
+     "2027-07-09",
+     "2027-07-10",
+     "2027-07-11",
+     "2027-07-16",
+     "2027-07-17",
+     "2027-07-18",
+     "2027-07-23",
+     "2027-07-24",
+     "2027-07-25",
+     "2027-07-30",
+     "2027-07-31",
+     "2027-08-01",
+     "2027-08-06",
+     "2027-08-07",
+     "2027-08-08",
+     "2027-08-13",
+     "2027-08-14",
+     "2027-08-15"
+    ]
+   }
   },
   {
    "id": "vienna",
@@ -1220,8 +1632,53 @@
    "notes": [
     "The figures cover Vienna, not the city or resort alone.",
     "The source markets listed cover 86% of overnight stays.",
-    "No 2027 school holiday dates were available for United Kingdom, Italy, United States, Hungary, Denmark (10% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
-    "School dates for Poland, France stop before autumn 2027."
+    "No 2027 school holiday dates were available for United States, Hungary (4% of overnight stays). Only their public holidays are counted, so their school breaks are missing from the forecast.",
+    "School dates for United Kingdom, Italy, Denmark are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
+    "School dates for Poland stop before autumn 2027."
+   ],
+   "published": [
+    {
+     "name": "Vienna Opera Ball",
+     "start": "2027-02-04",
+     "end": "2027-02-04",
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+    },
+    {
+     "name": "Vienna City Marathon",
+     "start": "2027-04-18",
+     "end": "2027-04-18",
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+    },
+    {
+     "name": "Genuss Festival",
+     "start": "2027-05-07",
+     "end": "2027-05-09",
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+    },
+    {
+     "name": "Summer Night Concert, Schönbrunn",
+     "start": "2027-06-11",
+     "end": "2027-06-11",
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+    },
+    {
+     "name": "Donauinselfest",
+     "start": "2027-06-25",
+     "end": "2027-06-27",
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+    },
+    {
+     "name": "Long Night of Museums",
+     "start": "2027-10-02",
+     "end": "2027-10-02",
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+    },
+    {
+     "name": "New Year's Eve Trail",
+     "start": "2027-12-31",
+     "end": "2027-12-31",
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+    }
    ]
   }
  ],
@@ -2218,7 +2675,26 @@
     "2027-12-25": "Christmas Day",
     "2027-12-26": "Boxing Day"
    },
-   "school": []
+   "school": [
+    {
+     "start": "2027-02-13",
+     "end": "2027-02-21",
+     "name": "Winter school holidays (typical dates)",
+     "share": 1
+    },
+    {
+     "start": "2027-03-20",
+     "end": "2027-03-29",
+     "name": "Easter school holidays (typical dates)",
+     "share": 1
+    },
+    {
+     "start": "2027-06-26",
+     "end": "2027-08-08",
+     "name": "Summer school holidays (typical dates)",
+     "share": 1
+    }
+   ]
   },
   "ES": {
    "public": {
@@ -2233,7 +2709,20 @@
     "2027-12-08": "Immaculate Conception",
     "2027-12-25": "Christmas Day"
    },
-   "school": []
+   "school": [
+    {
+     "start": "2027-03-20",
+     "end": "2027-03-29",
+     "name": "Easter school holidays (typical dates)",
+     "share": 1
+    },
+    {
+     "start": "2027-06-25",
+     "end": "2027-09-05",
+     "name": "Summer school holidays (typical dates)",
+     "share": 1
+    }
+   ]
   },
   "FR": {
    "public": {
@@ -2317,15 +2806,27 @@
      "share": 0.333
     },
     {
-     "start": "2027-05-06",
+     "start": "2027-05-07",
      "end": "2027-05-09",
-     "name": "Ascension bridge school holidays",
+     "name": "Ascension school holidays",
      "share": 1
     },
     {
      "start": "2027-07-03",
-     "end": "2027-08-31",
+     "end": "2027-09-01",
      "name": "Summer school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-10-23",
+     "end": "2027-11-07",
+     "name": "Autumn school holidays",
+     "share": 1
+    },
+    {
+     "start": "2027-12-18",
+     "end": "2027-12-31",
+     "name": "Christmas school holidays",
      "share": 1
     }
    ]
@@ -2342,7 +2843,26 @@
     "2027-12-27": "Christmas Day",
     "2027-12-28": "Boxing Day"
    },
-   "school": []
+   "school": [
+    {
+     "start": "2027-03-26",
+     "end": "2027-04-11",
+     "name": "Easter school holidays (typical dates)",
+     "share": 1
+    },
+    {
+     "start": "2027-05-29",
+     "end": "2027-06-06",
+     "name": "Half-term school holidays (typical dates)",
+     "share": 1
+    },
+    {
+     "start": "2027-07-23",
+     "end": "2027-08-31",
+     "name": "Summer school holidays (typical dates)",
+     "share": 1
+    }
+   ]
   },
   "GR": {
    "public": {
@@ -2361,7 +2881,26 @@
     "2027-12-25": "Christmas Day",
     "2027-12-26": "Boxing Day"
    },
-   "school": []
+   "school": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-07",
+     "name": "Christmas school holidays (typical dates)",
+     "share": 1
+    },
+    {
+     "start": "2027-04-24",
+     "end": "2027-05-09",
+     "name": "Easter school holidays (typical dates)",
+     "share": 1
+    },
+    {
+     "start": "2027-06-16",
+     "end": "2027-09-10",
+     "name": "Summer school holidays (typical dates)",
+     "share": 1
+    }
+   ]
   },
   "HR": {
    "public": {
@@ -2432,7 +2971,20 @@
     "2027-12-25": "Christmas Day",
     "2027-12-26": "Boxing Day"
    },
-   "school": []
+   "school": [
+    {
+     "start": "2027-03-25",
+     "end": "2027-03-30",
+     "name": "Easter school holidays (typical dates)",
+     "share": 1
+    },
+    {
+     "start": "2027-06-11",
+     "end": "2027-09-07",
+     "name": "Summer school holidays (typical dates)",
+     "share": 1
+    }
+   ]
   },
   "NL": {
    "public": {
@@ -2846,9 +3398,10 @@
   "Each month's level is the average for 2023–2025. Easter moves each year, so check March and April with care.",
   "The mix of foreign visitors is the national one, because Eurostat does not publish it by region. The split between domestic and foreign visitors is regional.",
   "Published school dates can be incomplete, and regions count equally except in Germany, where states are weighted by population. Regional public holidays are not included.",
-  "Summer dates for France and French-speaking Belgium are assumed to run to 31 August, because the source gives only the last day of school.",
+  "Summer dates for French-speaking Belgium are assumed to run to 31 August, because the source gives only the last day of school.",
   "The source lists a five-week spring break for the southern Netherlands. It has been shortened to one week.",
-  "There is no open feed of future cruise calls or flights, so add the ones you know about."
+  "There is no open feed of future cruise calls or flights, so add the ones you know about.",
+  "Published events were checked on 2026-12-27. The list is not complete, and dates can change."
  ],
  "sources": [
   {
@@ -2865,6 +3418,36 @@
    "name": "OpenHolidays API",
    "url": "https://www.openholidaysapi.org/",
    "detail": "(2027 school holidays)"
+  },
+  {
+   "name": "French Ministry of Education",
+   "url": "https://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/",
+   "detail": "(2027 school holidays)"
+  },
+  {
+   "name": "School dates, Denmark",
+   "url": "https://www.thelocal.dk/20261105/key-dates-all-the-school-holiday-dates-in-denmark-for-2026-and-2027",
+   "detail": "(Copenhagen dates)"
+  },
+  {
+   "name": "School dates, Spain",
+   "url": "https://talent24h.okdiario.com/calendario-escolar-2026-2027-por-comunidades-con-las-fechas-de-navidad-semana-santa-y-final-de-las-clases/",
+   "detail": "(dates used by many regions)"
+  },
+  {
+   "name": "School dates, United Kingdom",
+   "url": "https://www.buckinghamshire.gov.uk/schools-and-learning/schools-index/school-term-dates/",
+   "detail": "(typical English council dates)"
+  },
+  {
+   "name": "School dates, Greece",
+   "url": "https://www.alfavita.gr/ekpaideysi/554895_sholiko-etos-2026-2027-imerologio-me-argies-triimera-kai-diakopes-oi-allages-me",
+   "detail": "(press reports of the national calendar)"
+  },
+  {
+   "name": "School dates, Italy",
+   "url": "https://tg24.sky.it/cronaca/2026/04/20/calendario-scolastico-2026-2027-date-festivita",
+   "detail": "(dates used by most regions)"
   },
   {
    "name": "date-holidays",

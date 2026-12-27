@@ -1,0 +1,13 @@
+{
+ "note": "2027 school breaks for markets the OpenHolidays API does not cover. Typical dates from published council, city and regional calendars; schools can differ. Dates marked assumed were not published in the source.",
+ "GB": {"source": "https://www.buckinghamshire.gov.uk/schools-and-learning/schools-index/school-term-dates/", "basis": "typical English council dates",
+  "breaks": [["2027-03-26", "2027-04-11", "Easter"], ["2027-05-29", "2027-06-06", "Half-term"], ["2027-07-23", "2027-08-31", "Summer", "end assumed"]]},
+ "GR": {"source": "https://www.alfavita.gr/ekpaideysi/554895_sholiko-etos-2026-2027-imerologio-me-argies-triimera-kai-diakopes-oi-allages-me", "basis": "press reports of the national calendar",
+  "breaks": [["2027-01-01", "2027-01-07", "Christmas"], ["2027-04-24", "2027-05-09", "Easter"], ["2027-06-16", "2027-09-10", "Summer", "primary schools; end assumed"]]},
+ "IT": {"source": "https://tg24.sky.it/cronaca/2026/04/20/calendario-scolastico-2026-2027-date-festivita", "basis": "dates used by most regions",
+  "breaks": [["2027-03-25", "2027-03-30", "Easter"], ["2027-06-11", "2027-09-07", "Summer", "end assumed"]]},
+ "ES": {"source": "https://talent24h.okdiario.com/calendario-escolar-2026-2027-por-comunidades-con-las-fechas-de-navidad-semana-santa-y-final-de-las-clases/", "basis": "dates used by many regions",
+  "breaks": [["2027-03-20", "2027-03-29", "Easter"], ["2027-06-25", "2027-09-05", "Summer", "end assumed"]]},
+ "DK": {"source": "https://www.thelocal.dk/20261105/key-dates-all-the-school-holiday-dates-in-denmark-for-2026-and-2027", "basis": "Copenhagen dates",
+  "breaks": [["2027-02-13", "2027-02-21", "Winter"], ["2027-03-20", "2027-03-29", "Easter"], ["2027-06-26", "2027-08-08", "Summer"]]}
+}

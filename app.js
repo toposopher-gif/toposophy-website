@@ -12,19 +12,24 @@ const store = {
 };
 
 let data, dest, days, selected, events = [];
-let settings = { ...DEFAULTS, ...store.get('vpp:settings', {}) };
+let settings = { ...DEFAULTS, ...store.get('vpp:settings:2', {}) };
 const tip = el('div', { id: 'tip', hidden: true });
 document.body.append(tip);
 
+const publishedOn = (date) => dest.published.filter((e) => e.start <= date && date <= e.end);
+const when = (e) => (e.start === e.end ? short(e.start) : `${short(e.start)} – ${short(e.end)}`);
+const link = (text, href) => el('a', { href, textContent: text, target: '_blank', rel: 'noopener' });
+
 function reasons(d) {
   const out = d.events.map((e) => `${e.name} (+${num(e.people)})`);
+  out.push(...publishedOn(d.date).map((e) => e.name));
   if (d.off.length) out.push(`${d.off.slice(0, 3).map((o) => `${o.name}: ${o.reason}`).join('; ')}${d.off.length > 3 ? `; and ${d.off.length - 3} more` : ''}`);
   if (d.weekend) out.push('Weekend');
   return out;
 }
 
 function showTip(d, node) {
-  tip.replaceChildren(el('b', { textContent: `${Math.round(d.index)} · ${d.level.name}` }), long(d.date));
+  tip.replaceChildren(el('b', { textContent: `${Math.round(d.index)} · ${d.level.name}` }), long(d.date), ...publishedOn(d.date).map((e) => el('div', { textContent: e.name })));
   tip.hidden = false;
   const r = node.getBoundingClientRect(), t = tip.getBoundingClientRect();
   tip.style.left = `${Math.max(8, Math.min(innerWidth - t.width - 8, r.left + r.width / 2 - t.width / 2))}px`;
@@ -37,10 +42,10 @@ function renderCalendar() {
   $('calendar').replaceChildren(...months.map((list) => {
     const grid = el('div', { className: 'grid' }, ...['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((t) => el('span', { textContent: t, ariaHidden: 'true' })));
     list.forEach((d, i) => {
-      const b = el('button', { type: 'button', className: `day b${d.level.id}${d.events.length ? ' has' : ''}`, textContent: i + 1 });
+      const b = el('button', { type: 'button', className: `day b${d.level.id}${d.events.length ? ' has' : publishedOn(d.date).length ? ' pub' : ''}`, textContent: i + 1 });
       b.dataset.date = d.date;
       if (i === 0) b.style.gridColumnStart = weekday(d.date) + 1;
-      b.setAttribute('aria-label', `${long(d.date)}, index ${Math.round(d.index)}, ${d.level.name}${d.events.length ? ', has events' : ''}`);
+      b.setAttribute('aria-label', `${long(d.date)}, index ${Math.round(d.index)}, ${d.level.name}${d.events.length || publishedOn(d.date).length ? ', has events' : ''}`);
       b.setAttribute('aria-pressed', d.date === selected);
       b.onclick = () => { selected = d.date; mark(); renderDetail(); };
       b.onpointerenter = b.onfocus = () => showTip(d, b);
@@ -64,7 +69,9 @@ function renderDetail() {
   $('detail').replaceChildren(
     el('h2', { textContent: long(d.date) }),
     el('strong', { className: 'big', textContent: Math.round(d.index) }), ` ${d.level.name}`,
-    el('ul', {}, ...items.map((t) => el('li', { textContent: t }))));
+    el('ul', {}, ...publishedOn(d.date).map((e) => el('li', {}, link(e.name, e.url), e.tentative ? ' (date to be confirmed)' : '')),
+      ...(dest.busyDays?.dates.includes(d.date) ? [el('li', {}, link(dest.busyDays.label, dest.busyDays.url))] : []),
+      ...items.map((t) => el('li', { textContent: t }))));
 }
 
 function renderStats() {
@@ -91,10 +98,24 @@ function renderEvents() {
     const b = el('button', { type: 'button', textContent: 'Remove' });
     b.setAttribute('aria-label', `Remove ${e.name}`);
     b.onclick = () => { events.splice(i, 1); saveEvents(); };
-    const when = e.start === e.end ? short(e.start) : `${short(e.start)} – ${short(e.end)}`;
-    return el('li', {}, el('span', { textContent: `${e.name} (${e.type}), ${when}, +${num(e.people)} a day` }), b);
+    return el('li', {}, el('span', { textContent: `${e.name} (${e.type}), ${when(e)}, +${num(e.people)} a day` }), b);
   }));
   $('export').disabled = !events.length;
+}
+
+function renderPublished() {
+  $('nopublished').hidden = dest.published.length > 0;
+  $('published').replaceChildren(...dest.published.map((e) => {
+    const b = el('button', { type: 'button', textContent: 'Add visitors' });
+    b.setAttribute('aria-label', `Add visitor numbers for ${e.name}`);
+    b.onclick = () => {
+      const f = $('eventform').elements;
+      f.name.value = e.name; f.type.value = 'Event'; f.start.value = e.start; f.end.value = e.end;
+      $('eventmsg').textContent = `Enter the extra visitors per day for ${e.name}, then choose Add.`;
+      f.people.focus();
+    };
+    return el('li', {}, el('span', {}, link(e.name, e.url), `, ${when(e)}${e.tentative ? ' (to be confirmed)' : ''}`), b);
+  }));
 }
 
 function saveEvents() {
@@ -119,6 +140,7 @@ function pick(id) {
   selected = null;
   $('caltitle').textContent = `${dest.name}, ${data.year}`;
   $('notes').replaceChildren(...[...dest.notes, ...data.notes].map((t) => el('li', { textContent: t })));
+  renderPublished();
   update();
 }
 
@@ -152,9 +174,9 @@ $('exportdays').onclick = () => {
 };
 for (const k of ['holidayUplift', 'weekendUplift']) {
   $(k).value = settings[k];
-  $(k).oninput = (e) => { settings[k] = +e.target.value; store.set('vpp:settings', settings); update(); };
+  $(k).oninput = (e) => { settings[k] = +e.target.value; store.set('vpp:settings:2', settings); update(); };
 }
-$('legend').append(...LEVELS.map((l, i) => el('li', {}, el('i', { className: `b${l.id}` }), `${l.name} ${LEVELS[i + 1] ? `${l.min}–${LEVELS[i + 1].min - 1}` : `${l.min}+`}`)), el('li', {}, el('i', { className: 'dot' }), 'Your event'));
+$('legend').append(...LEVELS.map((l, i) => el('li', {}, el('i', { className: `b${l.id}` }), `${l.name} ${LEVELS[i + 1] ? `${l.min}–${LEVELS[i + 1].min - 1}` : `${l.min}+`}`)), el('li', {}, el('i', { className: 'dot' }), 'Your event'), el('li', {}, el('i', { className: 'ring' }), 'Published event'));
 
 try {
   const res = await fetch('data/planner.json');

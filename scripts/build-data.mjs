@@ -1,12 +1,11 @@
 // Builds data/planner.json from open data. Run: npm run data [-- 2027]
-import { writeFile } from 'node:fs/promises';
-import Holidays from 'date-holidays';
-import { addDays, daysOfYear, weekday } from '../model.js';
+import { readFile, writeFile } from 'node:fs/promises';
+import { cleanEvent } from '../model.js';
+import { DE_NUTS, getJson, publicHolidays, schoolHolidays } from './holidays.mjs';
 
 const YEAR = Number(process.argv[2] ?? 2027);
 const SEASON_FROM = 2023; // first year after the pandemic slump
 const EUROSTAT = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data';
-const OPENHOLIDAYS = 'https://openholidaysapi.org';
 
 // id, display name, NUTS 2 region, Eurostat country code, area described
 const DESTINATIONS = [
@@ -27,18 +26,6 @@ const DESTINATIONS = [
 
 // Eurostat code -> ISO code, where they differ
 const ISO = { EL: 'GR', UK: 'GB', CH_LI: 'CH' };
-// German states differ hugely in size, so weight them by population.
-const DE_NUTS = { BW: 'DE1', BY: 'DE2', BE: 'DE3', BB: 'DE4', HB: 'DE5', HH: 'DE6', HE: 'DE7', MV: 'DE8', NI: 'DE9', NW: 'DEA', RP: 'DEB', SL: 'DEC', SN: 'DED', ST: 'DEE', SH: 'DEF', TH: 'DEG' };
-
-async function getJson(url) {
-  for (let i = 0; ; i++) {
-    const res = await fetch(url, { signal: AbortSignal.timeout(60000) }).catch((e) => ({ ok: false, status: e.message }));
-    if (res.ok) return res.json();
-    if (i === 3) throw new Error(`${url}: ${res.status}`);
-    await new Promise((r) => setTimeout(r, 1000 * 2 ** i));
-  }
-}
-
 async function eurostat(dataset, params) {
   const j = await getJson(`${EUROSTAT}/${dataset}?${new URLSearchParams(params)}`);
   const cats = j.id.map((d) => j.dimension[d].category.index);
@@ -101,78 +88,17 @@ const destinations = DESTINATIONS.map((d) => {
 });
 
 const codes = [...new Set(destinations.flatMap((d) => d.markets.map((m) => m.code)))].sort();
-const supported = new Set((await getJson(`${OPENHOLIDAYS}/Countries`)).map((c) => c.isoCode));
-const days = daysOfYear(YEAR);
+const holidays = Object.fromEntries(await Promise.all(codes.map(async (c) => [c, { public: publicHolidays(c, YEAR), school: await schoolHolidays(c, YEAR, pop) }])));
 
-function publicHolidays(code) {
-  const list = new Holidays(code).getHolidays(YEAR, 'en') ?? [];
-  const out = {};
-  for (const h of list.filter((x) => x.type === 'public')) {
-    // An entry can last several days; its end is exclusive local time.
-    const n = Math.max(1, Math.round((h.end - h.start) / 86400000));
-    for (let i = 0, d = h.date.slice(0, 10); i < n; i++, d = addDays(d, 1)) if (d.startsWith(YEAR)) out[d] ??= h.name.replace(' (substitute day)', '');
-  }
-  if (!Object.keys(out).length) throw new Error(`${code}: no public holidays`);
-  return out;
+// Fill gaps with typical dates collected by hand. They apply to one year only.
+const extra = JSON.parse(await readFile(new URL('../data/school-extra.json', import.meta.url)));
+const typical = [];
+for (const c of codes) {
+  const breaks = (extra[c]?.breaks ?? []).filter(([start]) => start.startsWith(YEAR));
+  if (holidays[c].school.length || !breaks.length) continue;
+  holidays[c].school = breaks.map(([start, end, name]) => ({ start, end, name: `${name} school holidays (typical dates)`, share: 1 }));
+  typical.push(c);
 }
-
-// Which parts of a country an entry covers, at one consistent level per country.
-function areas(code, h) {
-  const subs = (h.subdivisions ?? []).map((s) => s.code), groups = (h.groups ?? []).map((g) => g.code);
-  if (h.nationwide) return ['*'];
-  if (code === 'NL' && groups.length) return groups; // three holiday regions, not the towns inside them
-  if (code === 'FR') return subs.filter((s) => /^FR-Z[ABC]$/.test(s)); // the three mainland zones
-  if (code === 'CH') return [...new Set([...subs, ...groups].map((s) => s.split('-').slice(0, 2).join('-')))]; // cantons
-  return subs.length ? subs : groups.length ? groups : ['*'];
-}
-
-// Repairs to known problems in the source. Each one is disclosed on the page.
-function repair(code, h) {
-  const name = h.name[0].text;
-  // France and French-speaking Belgium publish only the last day of school.
-  if (/^(end of lessons|start of summer)/i.test(name)) return { ...h, endDate: `${YEAR}-08-31`, name: [{ text: 'Summer holidays' }] };
-  // Listed as five weeks to 21 March; Dutch spring breaks last about one week.
-  if (code === 'NL' && h.startDate === '2027-02-13' && h.endDate === '2027-03-21') return { ...h, endDate: '2027-02-21' };
-  return h;
-}
-
-// Turns overlapping regional entries into date runs with the share of the country that is off.
-async function schoolHolidays(code) {
-  if (!supported.has(code)) return [];
-  const list = (await getJson(`${OPENHOLIDAYS}/SchoolHolidays?countryIsoCode=${code}&validFrom=${YEAR}-01-01&validTo=${YEAR}-12-31&languageIsoCode=EN`))
-    .filter((h) => !/^start of the/i.test(h.name[0].text)).map((h) => repair(code, h)).map((h) => ({ ...h, areas: areas(code, h) }));
-  if (!list.length) return [];
-  const all = [...new Set(list.flatMap((h) => h.areas))].filter((a) => a !== '*');
-  const weight = (a) => (code === 'DE' ? pop.get({ geo: DE_NUTS[a.split('-')[1]] }) : 1);
-  const sum = all.reduce((s, a) => s + weight(a), 0) || 1;
-  const off = new Map(days.map((d) => [d, new Map()]));
-  for (const h of list) {
-    for (const a of h.areas.includes('*') ? (all.length ? all : ['*']) : h.areas) {
-      for (let d = h.startDate; d <= h.endDate; d = addDays(d, 1)) off.get(d)?.set(a, h.name[0].text);
-    }
-  }
-  // Schools list Monday to Friday; the weekends either side are free too.
-  for (const d of days) {
-    if (weekday(d) !== 5) continue;
-    for (const next of [addDays(d, -1), addDays(d, 2)]) for (const [a, n] of off.get(next) ?? []) for (const w of [d, addDays(d, 1)]) if (off.get(w) && !off.get(w).has(a)) off.get(w).set(a, n);
-  }
-  const runs = [];
-  for (const d of days) {
-    const m = off.get(d);
-    if (!m.size) continue;
-    const share = m.has('*') ? 1 : [...m.keys()].reduce((s, a) => s + weight(a), 0) / sum;
-    const tally = {};
-    for (const [a, n] of m) tally[n] = (tally[n] ?? 0) + (a === '*' ? 1 : weight(a));
-    const name = Object.entries(tally).sort((a, b) => b[1] - a[1])[0][0].replace(/ holidays?$/i, '').toLowerCase().replace(/^./, (c) => c.toUpperCase()) + ' school holidays';
-    const last = runs.at(-1);
-    const s = +share.toFixed(3);
-    if (last && last.name === name && last.share === s && addDays(last.end, 1) === d) last.end = d;
-    else runs.push({ start: d, end: d, name, share: s });
-  }
-  return runs;
-}
-
-const holidays = Object.fromEntries(await Promise.all(codes.map(async (c) => [c, { public: publicHolidays(c), school: await schoolHolidays(c) }])));
 
 for (const d of destinations) {
   const known = d.markets.reduce((s, m) => s + m.share, 0);
@@ -183,8 +109,19 @@ for (const d of destinations) {
 }
 
 for (const d of destinations) {
-  const early = d.markets.filter((m) => { const s = holidays[m.code].school; return s.length && s.at(-1).end < `${YEAR}-09-15`; });
+  const rough = d.markets.filter((m) => typical.includes(m.code));
+  if (rough.length) d.notes.push(`School dates for ${rough.map((m) => m.name).join(', ')} are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.`);
+  const early = d.markets.filter((m) => !typical.includes(m.code)).filter((m) => { const s = holidays[m.code].school; return s.length && s.at(-1).end < `${YEAR}-09-15`; });
   if (early.length) d.notes.push(`School dates for ${early.map((m) => m.name).join(', ')} stop before autumn ${YEAR}.`);
+}
+
+// Published events, collected by hand with a source for each date.
+const published = JSON.parse(await readFile(new URL('../data/events.json', import.meta.url)));
+for (const d of destinations) {
+  d.published = (published.events[d.id] ?? []).filter((e) => e.start.startsWith(YEAR));
+  for (const e of d.published) if (cleanEvent({ ...e, people: 1 }).error) throw new Error(`Bad event: ${d.id}, ${e.name}`);
+  const busy = published.officialBusyDays[d.id];
+  if (busy?.dates[0].startsWith(YEAR)) d.busyDays = busy;
 }
 
 const span = `${years[0]}–${years.at(-1)}`;
@@ -194,14 +131,17 @@ await writeFile(new URL('../data/planner.json', import.meta.url), JSON.stringify
     `Each month's level is the average for ${span}. Easter moves each year, so check March and April with care.`,
     'The mix of foreign visitors is the national one, because Eurostat does not publish it by region. The split between domestic and foreign visitors is regional.',
     'Published school dates can be incomplete, and regions count equally except in Germany, where states are weighted by population. Regional public holidays are not included.',
-    'Summer dates for France and French-speaking Belgium are assumed to run to 31 August, because the source gives only the last day of school.',
+    'Summer dates for French-speaking Belgium are assumed to run to 31 August, because the source gives only the last day of school.',
     ...(YEAR === 2027 ? ['The source lists a five-week spring break for the southern Netherlands. It has been shortened to one week.'] : []),
     'There is no open feed of future cruise calls or flights, so add the ones you know about.',
+    `Published events were checked on ${published.checked}. The list is not complete, and dates can change.`,
   ],
   sources: [
     { name: 'Eurostat, nights by month and region', url: 'https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table', detail: `(${span})` },
     { name: 'Eurostat, nights by country of origin', url: 'https://ec.europa.eu/eurostat/databrowser/view/tour_occ_ninraw/default/table', detail: `(${years.at(-1)})` },
     { name: 'OpenHolidays API', url: 'https://www.openholidaysapi.org/', detail: `(${YEAR} school holidays)` },
+    { name: 'French Ministry of Education', url: 'https://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/', detail: `(${YEAR} school holidays)` },
+    ...typical.map((c) => ({ name: `School dates, ${destinations.flatMap((d) => d.markets).find((m) => m.code === c).name}`, url: extra[c].source, detail: `(${extra[c].basis})` })),
     { name: 'date-holidays', url: 'https://github.com/commenthol/date-holidays', detail: `(${YEAR} public holidays)` },
   ],
 }, null, 1) + '\n');

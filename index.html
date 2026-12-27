@@ -41,7 +41,7 @@
             <button class="wide primary">Add</button>
           </form>
           <p id="eventmsg" role="status"></p>
-          <ul id="events"></ul>
+          <ul id="events" class="list"></ul>
           <div class="row">
             <label class="button">Import CSV <input id="import" type="file" accept=".csv,text/csv"></label>
             <button id="export" type="button">Export CSV</button>
@@ -49,8 +49,14 @@
           <p class="muted">CSV columns: start, end, name, type, people.</p>
         </section>
         <section class="card">
+          <h2>Published events</h2>
+          <p class="muted">These are markers only. They change the forecast once you add visitor numbers.</p>
+          <p id="nopublished" class="muted" hidden>No published dates found yet for this destination.</p>
+          <ul id="published" class="list"></ul>
+        </section>
+        <section class="card">
           <h2>Assumptions</h2>
-          <p class="muted">These two are starting guesses, not measured values. Adjust them to match local experience.</p>
+          <p class="muted">These two are judgements. Daily flights for 2023–2025 suggest a holiday effect of roughly 0–20%, depending on the destination. Adjust both to match local experience.</p>
           <label class="slider">Extra demand when every source market is on holiday <output id="hout"></output><input id="holidayUplift" type="range" min="0" max="1" step="0.05"></label>
           <label class="slider">Extra demand on Friday and Saturday <output id="wout"></output><input id="weekendUplift" type="range" min="0" max="0.5" step="0.05"></label>
         </section>

@@ -5,7 +5,7 @@
 // holidays only move visitors between days inside a month, so every month still
 // averages to the official figure. The user's own events are added on top.
 
-export const DEFAULTS = { holidayUplift: 0.4, weekendUplift: 0.15 };
+export const DEFAULTS = { holidayUplift: 0.2, weekendUplift: 0.15 };
 
 export const LEVELS = [
   { id: 1, name: 'Quiet', min: 0 },
