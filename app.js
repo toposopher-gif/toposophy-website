@@ -144,7 +144,15 @@ function pick(id) {
   update();
 }
 
-function download(name, text) {
+async function download(name, text) {
+  if (window.claude?.use) { // hosted as a Claude artifact, where ordinary downloads are blocked
+    try {
+      const downloads = await window.claude.use('downloads');
+      if (!downloads) throw new Error('unavailable');
+      await downloads.save({ filename: name, data: text });
+    } catch (err) { console.warn('Download not saved', err); $('dlmsg').textContent = 'The file was not saved.'; }
+    return;
+  }
   const url = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
   el('a', { href: url, download: name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);

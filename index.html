@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visitor Pressure Planner</title>
+<meta name="claude:search" content="A visitor pressure planner for tourism teams. Pick one of 13 European destinations and see a 2027 calendar shaded from quiet to very busy, with the reasons for each day. Add events or cruise calls and adjust the assumptions. Also known as a crowd calendar or tourism forecast dashboard.">
 <meta name="description" content="See which days a destination is likely to be crowded, using open data.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -33,11 +34,11 @@
           <h2>Your events and arrivals</h2>
           <p class="muted">Add festivals, cruise calls or extra flights. They're saved in this browser only.</p>
           <form id="eventform">
-            <label>Name <input name="name" required></label>
-            <label>Type <select name="type"><option>Event</option><option>Cruise call</option><option>Extra flights</option><option>Other</option></select></label>
-            <label>First day <input name="start" type="date" required></label>
-            <label>Last day <input name="end" type="date"></label>
-            <label class="wide">Extra visitors per day <input name="people" type="number" min="1" step="1" required></label>
+            <label>Name <input id="ev-name" name="name" required></label>
+            <label>Type <select id="ev-type" name="type"><option>Event</option><option>Cruise call</option><option>Extra flights</option><option>Other</option></select></label>
+            <label>First day <input id="ev-start" name="start" type="date" required></label>
+            <label>Last day <input id="ev-end" name="end" type="date"></label>
+            <label class="wide">Extra visitors per day <input id="ev-people" name="people" type="number" min="1" step="1" required></label>
             <button class="wide primary">Add</button>
           </form>
           <p id="eventmsg" role="status"></p>
@@ -66,6 +67,7 @@
       <h2>The 20 busiest days</h2>
       <div class="scroll"><table><thead><tr><th>Date</th><th>Level</th><th class="num">Index</th><th>Why</th></tr></thead><tbody id="top"></tbody></table></div>
       <button id="exportdays" type="button">Download all days as CSV</button>
+      <p id="dlmsg" class="muted" role="status"></p>
     </section>
     <section class="card" id="about">
       <h2>How to read this</h2>
@@ -78,5 +80,6 @@
   </div>
 </main>
 <script type="module" src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
