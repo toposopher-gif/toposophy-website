@@ -69,9 +69,10 @@ function headline() {
   const flaws = n('cyber'), alerts = n('quake') + n('hazard'), net = n('net') + n('cloud');
   $('headline').textContent = [flaws ? `${plural(flaws, 'software flaw')} under attack` : '', alerts ? plural(alerts, 'serious natural disaster alert') : 'no serious natural disaster alerts', net ? plural(net, 'serious outage') : ''].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase());
   const ok = data.sources.filter((s) => s.health === 'ok').length;
-  $('asof').textContent = `Data collected ${time(data.built)}. ${ok} of ${data.sources.length} sources working. Quakes cover 7 days, flaws 14 days.`;
   const hours = Math.floor((Date.now() - data.built) / 36e5);
-  if (hours >= 3) { $('old').hidden = false; $('old').textContent = `This data is ${hours >= 48 ? `${Math.floor(hours / 24)} days` : `${hours} hours`} old. Check the sources for the current situation.`; }
+  $('asof').textContent = `Data collected ${time(data.built)}, ${hours < 1 ? 'less than an hour' : hours < 48 ? plural(hours, 'hour') : plural(Math.floor(hours / 24), 'day')} ago. ${ok} of ${data.sources.length} sources working. Quakes cover 7 days, flaws 14 days.`;
+  // Updates are due every 6 hours, so older than 8 means one was missed.
+  if (hours >= 8) { $('old').hidden = false; $('old').textContent = `This data is ${hours >= 48 ? `${Math.floor(hours / 24)} days` : `${hours} hours`} old, so an update was missed. Check the sources for the current situation.`; }
 }
 
 try {

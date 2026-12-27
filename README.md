@@ -44,7 +44,7 @@ The forecast has not been compared with real daily visitor counts.
 
 A separate tool in `monitor/`. It collects public feeds on natural hazards, software flaws used in attacks, internet outages and cloud incidents, and shows which reports are independently confirmed.
 
-- `npm run monitor` reads all 13 sources once and writes `monitor/data/monitor.json`. Nothing refreshes it automatically yet.
+- `npm run monitor` reads all 13 sources once and writes `monitor/data/monitor.json`. A scheduled Claude task runs this every 6 hours and updates the private preview. It does not commit the data, so the copy in this repository goes out of date.
 - `monitor/rules.js` holds the matching and grading rules, tested in `test/monitor.test.js`.
 - Serve the repository root and open `/monitor/`.
 - Check each source's reuse terms before publishing or selling this.
