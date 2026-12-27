@@ -18,7 +18,7 @@ export const ready = () => !!mod;
 
 // The scores and open actions for one place. Also used by the overview.
 export function result(id) {
-  const s = load(id), exp = exposure(bench?.destinations[id]), prep = preparedness(mod.questions, s.answers);
+  const s = load(id), b = bench?.destinations[id], area = b?.areas.find((a) => a.id === s.area) ?? b?.areas[0], exp = area ? { ...exposure(area, b.context), area } : null, prep = preparedness(mod.questions, s.answers);
   return { exp, prep, actions: recommend(mod, s.answers, exp).map((a) => ({ ...a, status: s.plan[a.id]?.status ?? 0, who: s.plan[a.id]?.owner ?? '' })) };
 }
 function reading({ exp, prep }) {
@@ -26,7 +26,7 @@ function reading({ exp, prep }) {
   const p = band(prep.score), e = exp && band(exp.score);
   if (!exp) return `${READY[p]}. There is no open-data comparison for this place, so only your answers are scored.`;
   return [
-    ['Pressure is lower than in most EU regions, so there is time to build the basics.', 'Pressure is building and few measures are in place. Start with the quick actions.', 'High pressure with few measures in place. This is the most urgent combination.'],
+    ['Pressure is lower than in most EU tourist areas, so there is time to build the basics.', 'Pressure is building and few measures are in place. Start with the quick actions.', 'High pressure with few measures in place. This is the most urgent combination.'],
     ['Lower pressure and a reasonable start. Close the weakest gaps.', 'Pressure and preparation are roughly in step. Close the weakest gaps before peak season.', 'High pressure and only part of the response in place. Finish what has been started.'],
     ['Well prepared for the pressure you have. Keep the plan up to date.', 'Well prepared. Check the plan works on a busy day.', 'High pressure, but well prepared. Test the plan and report results.'],
   ][p][e];
@@ -40,7 +40,7 @@ const meter = (name, score, label, note, range) => {
 export function meters(r) {
   const { exp, prep } = r;
   return el('div', { className: 'meters' },
-    exp ? meter('Exposure', exp.score, EXPOSURE[band(exp.score)], 'From open data. Higher means more pressure than in other EU regions.') : null,
+    exp ? meter('Exposure', exp.score, EXPOSURE[band(exp.score)], `${exp.area.name}. From open data: higher means more pressure than in other EU tourist areas.`) : null,
     meter('Preparedness', prep.score, READY[band(prep.score ?? 0)], prep.known === prep.total ? 'From your answers. Higher is better.' : `From ${prep.known} of ${prep.total} answers. The shaded range, ${prep.low} to ${prep.high}, is where the rest could take it.`, prep.known === prep.total ? null : [prep.low, prep.high]));
 }
 
@@ -79,13 +79,23 @@ function actionItem(a, i, s) {
 const toolName = (ref) => { const t = mod.toolkit.find((x) => x.id === ref.split(':')[ref.startsWith('list:') ? 1 : 0]); return `${t.kind.toLowerCase()}: ${t.name}`; };
 function openTool(ref) { tab = 'toolkit'; draw(); const n = $(`tool-${ref.replace(':', '-')}`); n.scrollIntoView(); n.focus({ preventScroll: true }); }
 
+// Destinations with several local areas let the person choose theirs. The strongest comes first.
+function areaPicker(s) {
+  const list = bench.destinations[place.id].areas;
+  if (list.length < 2) return el('p', {}, el('strong', { textContent: 'Area: ' }), list[0].name);
+  const pick = el('select', { id: 'localarea' }, ...list.map((a) => el('option', { value: a.id, textContent: `${a.name}: ${exposure(a).score}` }))); pick.value = result(place.id).exp.area.id;
+  pick.onchange = () => { s.area = pick.value; save(s); draw(); $('localarea').focus(); };
+  return el('p', {}, el('label', { htmlFor: 'localarea', textContent: 'Your local area ' }), pick);
+}
+
 function results(root, s) {
   const r = result(place.id), { exp, prep, actions } = r, open = actions.filter((a) => a.status < 2), done = actions.length - open.length;
   root.append(meters(r), el('p', { className: 'reading', textContent: reading(r) }));
   if (exp) {
-    root.append(el('h2', { textContent: 'Where the exposure score comes from' }), el('p', { className: 'muted', textContent: `Eurostat figures for ${place.area} in ${bench.year}, compared with ${Math.max(...Object.values(bench.regions))} EU regions. The score is the average of the positions below, equally weighted. A region can hide much stronger pressure in one city or island.${mod.caveats[place.id] ? ` ${mod.caveats[place.id]}` : ''}` }),
-      el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ...['Measure', 'Value', 'Higher than'].map((t) => el('th', { textContent: t })))), el('tbody', {}, ...exp.parts.map((p) => el('tr', {}, el('td', { textContent: mod.measures[p.id].name }), el('td', { textContent: value(p) }), el('td', { textContent: p.pct === 100 ? 'Every other EU region' : `${p.pct}% of EU regions` }))),
-        ...(exp.parts.length < 4 ? [el('tr', {}, el('td', { colSpan: 3, textContent: `Not available here: ${Object.keys(mod.measures).filter((k) => !exp.parts.some((p) => p.id === k)).map((k) => mod.measures[k].name.toLowerCase()).join(', ')}.` }))] : [])))));
+    root.append(el('h2', { textContent: 'Where the exposure score comes from' }), el('p', { className: 'muted', textContent: `Eurostat figures for ${bench.year}, compared with the ${bench.peers} EU areas that have at least 1 million nights a year. The score is the average of the first three positions, equally weighted. Day visitors are not counted, and one street or square can be far busier than the area as a whole.${mod.caveats[place.id] ? ` ${mod.caveats[place.id]}` : ''}` }),
+      areaPicker(s), exp.standout ? el('p', {}, el('strong', { textContent: 'Stands out: ' }), `${mod.measures[exp.standout.id].name.toLowerCase()}, higher than in ${exp.standout.pct === 100 ? 'nearly all' : `${exp.standout.pct}% of`} tourist areas.`) : null,
+      el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ...['Measure', 'Value', 'Higher than'].map((t) => el('th', { textContent: t })))), el('tbody', {}, ...exp.parts.map((p) => el('tr', {}, el('td', { textContent: mod.measures[p.id].name }), el('td', { textContent: value(p) }), el('td', { textContent: `${p.pct === 100 ? 'Nearly all' : `${p.pct}% of`} ${p.scored ? 'tourist areas' : 'EU regions. Not in the score'}` }))),
+        ...(exp.parts.length < Object.keys(mod.measures).length ? [el('tr', {}, el('td', { colSpan: 3, textContent: `Not available here: ${Object.keys(mod.measures).filter((k) => !exp.parts.some((p) => p.id === k)).map((k) => mod.measures[k].name.toLowerCase()).join(', ')}.` }))] : [])))));
   }
   root.append(el('h2', { textContent: 'Preparedness by theme' }), el('div', { className: 'bars' }, ...themes(mod, s.answers).map((t) => { const i = el('i'); i.style.width = `${t.score ?? 0}%`; return el('div', {}, el('span', { textContent: t.name }), el('div', { className: 'track' }, i), el('b', { textContent: t.score === null ? 'Not known' : `${t.score}${t.known < t.total ? ` (${t.known} of ${t.total})` : ''}` })); })));
   root.append(el('h2', { textContent: 'Recommended actions' }));
@@ -100,11 +110,11 @@ function results(root, s) {
     root.append(row);
   }
   root.append(el('h2', { textContent: 'Track progress' }), el('p', { className: 'muted', textContent: 'Save the result now, then repeat the assessment in six months to see what changed.' }));
-  if (s.history.length) root.append(el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ...['Saved', 'Exposure', 'Preparedness', 'Answers'].map((t) => el('th', { textContent: t })))), el('tbody', {}, ...s.history.map((h) => el('tr', {}, ...[niceDate(h.date), h.exposure ?? '–', h.score, `${h.known} of ${mod.questions.length}`].map((t) => el('td', { textContent: t }))))))));
-  const b = btn('Save this result', () => { const date = new Date().toISOString().slice(0, 10); s.history = [...s.history.filter((h) => h.date !== date), { date, exposure: exp?.score ?? null, score: prep.score, known: prep.known }]; save(s); draw(); say('Saved in this browser.'); });
+  if (s.history.length) root.append(el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ...['Saved', 'Exposure', 'Preparedness', 'Answers'].map((t) => el('th', { textContent: t })))), el('tbody', {}, ...s.history.map((h) => el('tr', {}, ...[niceDate(h.date), h.exposure === null ? '–' : `${h.exposure}${h.method === 2 ? '' : ' (old method)'}`, h.score, `${h.known} of ${mod.questions.length}`].map((t) => el('td', { textContent: t }))))))));
+  const b = btn('Save this result', () => { const date = new Date().toISOString().slice(0, 10); s.history = [...s.history.filter((h) => h.date !== date), { date, method: 2, exposure: exp?.score ?? null, score: prep.score, known: prep.known }]; save(s); draw(); say('Saved in this browser.'); });
   b.disabled = prep.score === null; root.append(b);
 }
-const value = (p) => (p.id === 'residents' ? p.value.toFixed(1) : p.id === 'land' ? Math.round(p.value).toLocaleString('en-GB') : `${p.id === 'growth' && p.value > 0 ? '+' : ''}${Math.round(p.value * 100)}%`);
+const value = (p) => (p.id === 'people' || p.id === 'homes' ? p.value.toFixed(1) : p.id === 'land' ? Math.round(p.value).toLocaleString('en-GB') : `${p.id === 'growth' && p.value > 0 ? '+' : ''}${Math.round(p.value * 100)}%`);
 function planCsv(actions) {
   const q = (t) => `"${String(t).replace(/^[=+\-@]/, "'$&").replaceAll('"', '""')}"`;
   return '\ufeff' + [['Priority', 'Action', 'Why', 'First step', 'Timescale', 'Owner', 'Status', 'Tool'], ...actions.map((a, i) => [i + 1, a.title, a.why, fill(a.first, place.facts), a.when, a.who || `${a.owner} (suggested)`, STATUS[a.status], toolName(a.tool)])].map((r) => r.map(q).join(',')).join('\r\n');

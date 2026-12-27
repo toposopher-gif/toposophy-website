@@ -10,9 +10,18 @@ const ans = (o) => Object.fromEntries(Object.entries(o).map(([k, value]) => [k, 
 test('percentile is the share of others below, ties count half', () => {
   assert.equal(percentile(3, [1, 2, 3]), 100); assert.equal(percentile(1, [1, 2, 3]), 0); assert.equal(percentile(2, [1, 2, 2, 3]), 50);
 });
-test('exposure averages what exists, and is absent without figures', () => {
-  assert.equal(exposure({ land: { value: 1, pct: 80 }, season: { value: 1, pct: 40 } }).score, 60);
-  assert.equal(exposure(undefined), null); assert.equal(exposure({}), null);
+test('exposure averages pressure today; season and growth never change it', () => {
+  const area = { parts: { land: { value: 1, pct: 90 }, people: { value: 1, pct: 40 } } };
+  assert.equal(exposure(area).score, 65); assert.equal(exposure(area, { season: { value: 0.25, pct: 1 } }).score, 65);
+  assert.equal(exposure(area).standout.id, 'land');
+  assert.equal(exposure(undefined), null); assert.equal(exposure({ parts: {} }), null);
+});
+test('benchmarks cover every destination, strongest local area first', () => {
+  const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url))), b = read('benchmarks');
+  for (const d of read('planner').destinations) {
+    const scores = b.destinations[d.id].areas.map((a) => exposure(a).score);
+    assert.ok(scores.length && scores.every((x) => x >= 0 && x <= 100)); assert.deepEqual(scores, scores.toSorted((x, y) => y - x));
+  }
 });
 test("unknown answers widen the range and are never scored as zero", () => {
   const p = preparedness(mod.questions, ans({ a: 3, b: 3, c: 'dk' }));
@@ -22,7 +31,7 @@ test("unknown answers widen the range and are never scored as zero", () => {
   assert.equal(themes(mod, ans({ a: 0, b: 3 }))[0].score, 50); assert.equal(themes(mod, {})[0].score, null);
 });
 test('only weak or unknown answers lead to actions; exposure raises them, effort lowers them', () => {
-  const exp = exposure({ land: { value: 1, pct: 90 } });
+  const exp = exposure({ parts: { land: { value: 1, pct: 90 } } });
   const r = recommend(mod, ans({ a: 0, b: 0, c: 0 }), exp);
   assert.deepEqual(r.map((x) => x.id), ['b', 'a', 'c']); assert.equal(r[0].high.length, 1);
   assert.deepEqual(recommend(mod, ans({ a: 3, b: 'dk' })).map((x) => x.id), ['b']);

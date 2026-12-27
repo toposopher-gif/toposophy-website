@@ -1,241 +1,617 @@
 {
  "built": "2026-12-27",
  "year": 2025,
- "regions": {
-  "residents": 244,
-  "land": 244,
-  "season": 244,
-  "growth": 237
- },
+ "peers": 542,
+ "regions": 244,
  "destinations": {
   "athens": {
-   "residents": {
-    "value": 3.399,
-    "pct": 30
-   },
-   "land": {
-    "value": 3377.71,
-    "pct": 86
-   },
-   "season": {
-    "value": 0.3749,
-    "pct": 45
-   },
-   "growth": {
-    "value": 0.1624,
-    "pct": 81
+   "areas": [
+    {
+     "id": "EL303",
+     "name": "Central Athens",
+     "parts": {
+      "people": {
+       "value": 3.4564,
+       "pct": 44
+      },
+      "land": {
+       "value": 88946.65,
+       "pct": 100
+      },
+      "homes": {
+       "value": 7.2148,
+       "pct": 87
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.3749,
+     "pct": 45
+    },
+    "growth": {
+     "value": 0.1624,
+     "pct": 81
+    }
    }
   },
   "south-aegean": {
-   "residents": {
-    "value": 127.9242,
-    "pct": 100
-   },
-   "land": {
-    "value": 7997.67,
-    "pct": 94
-   },
-   "season": {
-    "value": 0.587,
-    "pct": 92
-   },
-   "growth": {
-    "value": 0.0686,
-    "pct": 55
+   "areas": [
+    {
+     "id": "EL421",
+     "name": "Dodecanese (Rhodes, Kos and others)",
+     "parts": {
+      "people": {
+       "value": 97.4633,
+       "pct": 100
+      },
+      "land": {
+       "value": 10914.8,
+       "pct": 91
+      },
+      "homes": {
+       "value": 16.0537,
+       "pct": 96
+      }
+     }
+    },
+    {
+     "id": "EL422",
+     "name": "Cyclades (Santorini, Mykonos and others)",
+     "parts": {
+      "people": {
+       "value": 77.0923,
+       "pct": 99
+      },
+      "land": {
+       "value": 4951.73,
+       "pct": 84
+      },
+      "homes": {
+       "value": 48.7167,
+       "pct": 100
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.587,
+     "pct": 92
+    },
+    "growth": {
+     "value": 0.0686,
+     "pct": 55
+    }
    }
   },
   "crete": {
-   "residents": {
-    "value": 56.6705,
-    "pct": 98
-   },
-   "land": {
-    "value": 4238.32,
-    "pct": 89
-   },
-   "season": {
-    "value": 0.5513,
-    "pct": 88
-   },
-   "growth": {
-    "value": 0.0476,
-    "pct": 41
+   "areas": [
+    {
+     "id": "EL433",
+     "name": "Rethymno",
+     "parts": {
+      "people": {
+       "value": 50.1475,
+       "pct": 97
+      },
+      "land": {
+       "value": 4390.63,
+       "pct": 82
+      },
+      "homes": {
+       "value": 23.5269,
+       "pct": 97
+      }
+     }
+    },
+    {
+     "id": "EL434",
+     "name": "Chania",
+     "parts": {
+      "people": {
+       "value": 42.1489,
+       "pct": 97
+      },
+      "land": {
+       "value": 4252.56,
+       "pct": 81
+      },
+      "homes": {
+       "value": 25.1576,
+       "pct": 97
+      }
+     }
+    },
+    {
+     "id": "EL431",
+     "name": "Heraklion",
+     "parts": {
+      "people": {
+       "value": 31.4793,
+       "pct": 95
+      },
+      "land": {
+       "value": 5491.56,
+       "pct": 85
+      },
+      "homes": {
+       "value": 6.9125,
+       "pct": 87
+      }
+     }
+    },
+    {
+     "id": "EL432",
+     "name": "Lasithi",
+     "parts": {
+      "people": {
+       "value": 35.2115,
+       "pct": 96
+      },
+      "land": {
+       "value": 2277.67,
+       "pct": 67
+      },
+      "homes": {
+       "value": 10.1813,
+       "pct": 92
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.5513,
+     "pct": 88
+    },
+    "growth": {
+     "value": 0.0476,
+     "pct": 41
+    }
    }
   },
   "thessaloniki": {
-   "residents": {
-    "value": 10.5588,
-    "pct": 82
-   },
-   "land": {
-    "value": 1011.54,
-    "pct": 61
-   },
-   "season": {
-    "value": 0.6139,
-    "pct": 94
-   },
-   "growth": {
-    "value": 0.0813,
-    "pct": 62
+   "areas": [
+    {
+     "id": "EL527",
+     "name": "Halkidiki",
+     "parts": {
+      "people": {
+       "value": 81.3882,
+       "pct": 99
+      },
+      "land": {
+       "value": 3529.44,
+       "pct": 78
+      },
+      "homes": {
+       "value": 31.7549,
+       "pct": 98
+      }
+     }
+    },
+    {
+     "id": "EL522",
+     "name": "Thessaloniki",
+     "parts": {
+      "people": {
+       "value": 3.0008,
+       "pct": 40
+      },
+      "land": {
+       "value": 1144.88,
+       "pct": 46
+      },
+      "homes": {
+       "value": 2.4905,
+       "pct": 60
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.6139,
+     "pct": 94
+    },
+    "growth": {
+     "value": 0.0813,
+     "pct": 62
+    }
    }
   },
   "amsterdam": {
-   "residents": {
-    "value": 13.5881,
-    "pct": 90
-   },
-   "land": {
-    "value": 14800.05,
-    "pct": 97
-   },
-   "season": {
-    "value": 0.3208,
-    "pct": 18
-   },
-   "growth": {
-    "value": 0.1595,
-    "pct": 79
+   "areas": [
+    {
+     "id": "NL32B",
+     "name": "Greater Amsterdam",
+     "parts": {
+      "people": {
+       "value": 7.4443,
+       "pct": 72
+      },
+      "land": {
+       "value": 38349.12,
+       "pct": 98
+      },
+      "homes": {
+       "value": 0.913,
+       "pct": 28
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.3208,
+     "pct": 18
+    },
+    "growth": {
+     "value": 0.1595,
+     "pct": 79
+    }
    }
   },
   "barcelona": {
-   "residents": {
-    "value": 11.0488,
-    "pct": 84
-   },
-   "land": {
-    "value": 2808.21,
-    "pct": 83
-   },
-   "season": {
-    "value": 0.4587,
-    "pct": 73
-   },
-   "growth": {
-    "value": 0.0668,
-    "pct": 54
+   "areas": [
+    {
+     "id": "ES511",
+     "name": "Barcelona province",
+     "parts": {
+      "people": {
+       "value": 4.0067,
+       "pct": 49
+      },
+      "land": {
+       "value": 5352.14,
+       "pct": 84
+      },
+      "homes": {
+       "value": 2.5972,
+       "pct": 61
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.4587,
+     "pct": 73
+    },
+    "growth": {
+     "value": 0.0668,
+     "pct": 54
+    }
    }
   },
   "copenhagen": {
-   "residents": {
-    "value": 8.1737,
-    "pct": 72
-   },
-   "land": {
-    "value": 6481.21,
-    "pct": 92
-   },
-   "season": {
-    "value": 0.3506,
-    "pct": 34
-   },
-   "growth": {
-    "value": 0.2688,
-    "pct": 90
+   "areas": [
+    {
+     "id": "DK011",
+     "name": "City of Copenhagen",
+     "parts": {
+      "people": {
+       "value": 6.2995,
+       "pct": 66
+      },
+      "land": {
+       "value": 73454.59,
+       "pct": 100
+      },
+      "homes": {
+       "value": 2.8036,
+       "pct": 63
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.3506,
+     "pct": 34
+    },
+    "growth": {
+     "value": 0.2688,
+     "pct": 90
+    }
    }
   },
   "dubrovnik": {
-   "residents": {
-    "value": 67.5943,
-    "pct": 99
-   },
-   "land": {
-    "value": 3646.43,
-    "pct": 87
-   },
-   "season": {
-    "value": 0.717,
-    "pct": 99
-   },
-   "growth": {
-    "value": 0.0368,
-    "pct": 35
+   "areas": [
+    {
+     "id": "HR036",
+     "name": "Istria",
+     "parts": {
+      "people": {
+       "value": 129.5323,
+       "pct": 100
+      },
+      "land": {
+       "value": 10101.77,
+       "pct": 90
+      },
+      "homes": {
+       "value": 38.8915,
+       "pct": 99
+      }
+     }
+    },
+    {
+     "id": "HR037",
+     "name": "Dubrovnik-Neretva",
+     "parts": {
+      "people": {
+       "value": 67.7148,
+       "pct": 99
+      },
+      "land": {
+       "value": 4788.39,
+       "pct": 83
+      },
+      "homes": {
+       "value": 37.5541,
+       "pct": 99
+      }
+     }
+    },
+    {
+     "id": "HR031",
+     "name": "Primorje-Gorski Kotar (Rijeka, Krk)",
+     "parts": {
+      "people": {
+       "value": 54.5647,
+       "pct": 98
+      },
+      "land": {
+       "value": 4344.57,
+       "pct": 81
+      },
+      "homes": {
+       "value": 21.2962,
+       "pct": 97
+      }
+     }
+    },
+    {
+     "id": "HR035",
+     "name": "Split-Dalmatia",
+     "parts": {
+      "people": {
+       "value": 40.1125,
+       "pct": 97
+      },
+      "land": {
+       "value": 4089.27,
+       "pct": 80
+      },
+      "homes": {
+       "value": 27.0506,
+       "pct": 98
+      }
+     }
+    },
+    {
+     "id": "HR033",
+     "name": "Zadar",
+     "parts": {
+      "people": {
+       "value": 59.961,
+       "pct": 98
+      },
+      "land": {
+       "value": 2948.04,
+       "pct": 73
+      },
+      "homes": {
+       "value": 35.9448,
+       "pct": 99
+      }
+     }
+    },
+    {
+     "id": "HR034",
+     "name": "Šibenik-Knin",
+     "parts": {
+      "people": {
+       "value": 50.5049,
+       "pct": 98
+      },
+      "land": {
+       "value": 1757.32,
+       "pct": 61
+      },
+      "homes": {
+       "value": 24.6924,
+       "pct": 97
+      }
+     }
+    },
+    {
+     "id": "HR032",
+     "name": "Lika-Senj",
+     "parts": {
+      "people": {
+       "value": 64.3335,
+       "pct": 99
+      },
+      "land": {
+       "value": 555.46,
+       "pct": 27
+      },
+      "homes": {
+       "value": 35.2436,
+       "pct": 98
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.717,
+     "pct": 99
+    },
+    "growth": {
+     "value": 0.0368,
+     "pct": 35
+    }
    }
   },
   "lisbon": {
-   "residents": {
-    "value": 9.2866,
-    "pct": 76
-   },
-   "land": {
-    "value": 15149.43,
-    "pct": 97
-   },
-   "season": {
-    "value": 0.3029,
-    "pct": 11
+   "areas": [
+    {
+     "id": "PT1A0",
+     "name": "Greater Lisbon",
+     "parts": {
+      "people": {
+       "value": 3.1994,
+       "pct": 42
+      },
+      "land": {
+       "value": 15149.43,
+       "pct": 93
+      },
+      "homes": {
+       "value": 5.4494,
+       "pct": 82
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.3029,
+     "pct": 11
+    }
    }
   },
   "paris": {
-   "residents": {
-    "value": 7.2014,
-    "pct": 67
-   },
-   "land": {
-    "value": 7561.29,
-    "pct": 94
-   },
-   "season": {
-    "value": 0.2787,
-    "pct": 1
-   },
-   "growth": {
-    "value": 0.0674,
-    "pct": 54
+   "areas": [
+    {
+     "id": "FR101",
+     "name": "City of Paris",
+     "parts": {
+      "people": {
+       "value": 7.0589,
+       "pct": 70
+      },
+      "land": {
+       "value": 458943.49,
+       "pct": 100
+      },
+      "homes": {
+       "value": 8.0617,
+       "pct": 90
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.2787,
+     "pct": 1
+    },
+    "growth": {
+     "value": 0.0674,
+     "pct": 54
+    }
    }
   },
   "rome": {
-   "residents": {
-    "value": 10.7779,
-    "pct": 83
-   },
-   "land": {
-    "value": 3628.53,
-    "pct": 87
-   },
-   "season": {
-    "value": 0.2948,
-    "pct": 7
-   },
-   "growth": {
-    "value": 0.5766,
-    "pct": 100
+   "areas": [
+    {
+     "id": "ITI43",
+     "name": "Rome province",
+     "parts": {
+      "people": {
+       "value": 4.5727,
+       "pct": 55
+      },
+      "land": {
+       "value": 10606.61,
+       "pct": 90
+      },
+      "homes": {
+       "value": 4.7413,
+       "pct": 80
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.2948,
+     "pct": 7
+    },
+    "growth": {
+     "value": 0.5766,
+     "pct": 100
+    }
    }
   },
   "venice": {
-   "residents": {
-    "value": 15.2792,
-    "pct": 92
-   },
-   "land": {
-    "value": 4274.68,
-    "pct": 90
-   },
-   "season": {
-    "value": 0.517,
-    "pct": 84
-   },
-   "growth": {
-    "value": 0.041,
-    "pct": 37
+   "areas": [
+    {
+     "id": "ITH35",
+     "name": "Venice province",
+     "parts": {
+      "people": {
+       "value": 28.5788,
+       "pct": 94
+      },
+      "land": {
+       "value": 19987.55,
+       "pct": 96
+      },
+      "homes": {
+       "value": 7.284,
+       "pct": 88
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.517,
+     "pct": 84
+    },
+    "growth": {
+     "value": 0.041,
+     "pct": 37
+    }
    }
   },
   "vienna": {
-   "residents": {
-    "value": 9.6142,
-    "pct": 78
-   },
-   "land": {
-    "value": 49243.57,
-    "pct": 100
-   },
-   "season": {
-    "value": 0.2974,
-    "pct": 9
-   },
-   "growth": {
-    "value": 0.1595,
-    "pct": 80
+   "areas": [
+    {
+     "id": "AT130",
+     "name": "Vienna",
+     "parts": {
+      "people": {
+       "value": 3.3768,
+       "pct": 43
+      },
+      "land": {
+       "value": 49243.57,
+       "pct": 99
+      },
+      "homes": {
+       "value": 3.1301,
+       "pct": 67
+      }
+     }
+    }
+   ],
+   "context": {
+    "season": {
+     "value": 0.2974,
+     "pct": 9
+    },
+    "growth": {
+     "value": 0.1595,
+     "pct": 80
+    }
    }
   }
  }

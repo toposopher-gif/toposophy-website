@@ -55,7 +55,13 @@ The forecast has not been compared with real daily visitor counts.
 
 `assess.js` scores and ranks, `check.js` shows it. The questions, actions and toolkit are data in `data/private/`, which is git-ignored because this repository is public. The live copy is kept with the private app. Without it, the page still works and says the content is missing.
 
-`npm run benchmarks` writes `data/benchmarks.json`: each destination's region compared with every EU region that reports to Eurostat, on nights per resident, nights per square km, share in the three busiest months, and growth since 2019. Exposure is the plain average of those four percentiles.
+`npm run benchmarks` writes `data/benchmarks.json` from Eurostat. Exposure is the plain average of three percentiles for the destination's local area (NUTS 3), compared with all EU areas that have at least 1 million nights a year:
+
+- overnight visitors per 100 residents in the busiest month. Monthly figures exist only for the wider region, so its seasonal pattern is assumed for the local area
+- nights per square km
+- short-term rental nights per resident. Some of these may also be in the other two, so they are never added together
+
+The regional season and growth since 2019 are shown and shape the advice, but are not in the score. Day visitors are missing.
 
 ## Disruption data
 

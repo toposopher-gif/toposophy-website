@@ -9,10 +9,11 @@ export function percentile(v, all) {
 }
 const mean = (l) => l.reduce((a, b) => a + b, 0) / l.length;
 
-// Equal weight for each measure. No figures means no score, not a low one.
-export function exposure(bench) {
-  const parts = Object.entries(bench ?? {}).map(([id, p]) => ({ id, ...p }));
-  return parts.length ? { score: Math.round(mean(parts.map((p) => p.pct))), parts } : null;
+// Equal weight for each measure of pressure today. Season and growth are context: they shape the
+// advice but not the score, so steady all-year demand can't hide crowding. No figures, no score.
+export function exposure(area, context = {}) {
+  const list = (o, scored) => Object.entries(o ?? {}).map(([id, p]) => ({ id, ...p, scored })), parts = list(area?.parts, true);
+  return parts.length ? { score: Math.round(mean(parts.map((p) => p.pct))), parts: [...parts, ...list(context, false)], standout: parts.filter((p) => p.pct >= 90).sort((a, b) => b.pct - a.pct)[0] ?? null } : null;
 }
 export const band = (score) => (score >= 70 ? 2 : score >= 40 ? 1 : 0);
 
