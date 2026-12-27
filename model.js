@@ -63,18 +63,34 @@ export function forecast({ year, destination, holidays, events = [], settings = 
     const { off, share } = marketsOff(date, destination.markets, holidays);
     const wd = weekday(date);
     const weekend = wd === 4 || wd === 5; // Friday and Saturday nights
-    const factor = (1 + settings.holidayUplift * share) * (weekend ? 1 + settings.weekendUplift : 1);
-    return { date, month: +date.slice(5, 7) - 1, off, share, weekend, factor };
+    const hol = 1 + settings.holidayUplift * share;
+    const wkd = weekend ? 1 + settings.weekendUplift : 1;
+    return { date, month: +date.slice(5, 7) - 1, off, share, weekend, hol, wkd };
   });
-  const sums = Array.from({ length: 12 }, () => [0, 0]);
-  for (const d of days) { sums[d.month][0] += d.factor; sums[d.month][1]++; }
+  const sums = Array.from({ length: 12 }, () => ({ hol: 0, wkd: 0, both: 0, n: 0 }));
+  for (const d of days) {
+    const s = sums[d.month];
+    s.hol += d.hol; s.wkd += d.wkd; s.both += d.hol * d.wkd; s.n++;
+  }
   return days.map((d) => {
-    const [sum, n] = sums[d.month];
-    const nights = destination.season[d.month] * (d.factor / (sum / n));
+    const s = sums[d.month];
+    const season = destination.season[d.month];
+    const onlyHol = season * d.hol / (s.hol / s.n);
+    const onlyWkd = season * d.wkd / (s.wkd / s.n);
+    const nights = season * d.hol * d.wkd / (s.both / s.n);
     const todays = events.filter((e) => e.start <= d.date && d.date <= e.end);
     const extra = todays.reduce((s, e) => s + e.people, 0);
     const index = ((nights + extra) / peak) * 100;
-    return { ...d, nights, extra, events: todays, index, level: levelOf(Math.round(index)) };
+    // Index points each cause adds. Holiday and weekend effects multiply, so each
+    // gets its average contribution over both orders; the four always sum to the index.
+    const pts = (x) => (x / peak) * 100;
+    const parts = {
+      season: pts(season),
+      holiday: pts((onlyHol - season + nights - onlyWkd) / 2),
+      weekend: pts((onlyWkd - season + nights - onlyHol) / 2),
+      events: pts(extra),
+    };
+    return { ...d, nights, extra, events: todays, index, parts, level: levelOf(Math.round(index)) };
   });
 }
 
@@ -86,6 +102,39 @@ export function extremeWeek(days, sign = 1) {
     if (!best || sign * avg > sign * best.avg) best = { start: days[i].date, end: days[i + 6].date, avg };
   }
   return best;
+}
+
+// Seven-day centred average, for a readable year-long curve.
+export function smooth(days) {
+  return days.map((_, i) => {
+    const w = days.slice(Math.max(0, i - 3), i + 4);
+    return w.reduce((s, d) => s + d.index, 0) / w.length;
+  });
+}
+
+// Groups the busiest days into periods a person would name, such as
+// "Fridays and Saturdays in August". Uses every very busy day, or the top 20 if few.
+export function busyPeriods(days) {
+  let pool = days.filter((d) => d.level.id === 4);
+  if (pool.length < 5) pool = [...days].sort((a, b) => b.index - a.index).slice(0, 20).sort((a, b) => a.date.localeCompare(b.date));
+  const groups = new Map();
+  for (const d of pool) {
+    const key = `${d.month}-${d.weekend}`;
+    if (!groups.has(key)) groups.set(key, { month: d.month, weekend: d.weekend, days: [] });
+    groups.get(key).days.push(d);
+  }
+  return [...groups.values()].map((g) => {
+    const n = g.days.length;
+    const runs = [];
+    for (const d of g.days) {
+      const last = runs.at(-1);
+      if (last && addDays(last.end, 1) === d.date) last.end = d.date; else runs.push({ start: d.date, end: d.date });
+    }
+    const seen = new Map();
+    for (const d of g.days) for (const o of d.off) seen.set(o.name, { days: (seen.get(o.name)?.days ?? 0) + 1, weight: (seen.get(o.name)?.weight ?? 0) + o.weight });
+    const markets = [...seen].filter(([, s]) => s.days >= n / 2).sort((a, b) => b[1].weight - a[1].weight).map(([name]) => name);
+    return { ...g, runs, markets, avg: g.days.reduce((s, d) => s + d.index, 0) / n, top: g.days.reduce((a, b) => (b.index > a.index ? b : a)) };
+  }).sort((a, b) => b.avg - a.avg);
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

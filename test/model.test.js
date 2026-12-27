@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { forecast, publicHoliday, marketsOff, parseEvents, toCsv, extremeWeek, levelOf, daysOfYear } from '../model.js';
+import { smooth, busyPeriods, forecast, publicHoliday, marketsOff, parseEvents, toCsv, extremeWeek, levelOf, daysOfYear } from '../model.js';
 
 // Made-up numbers, for testing only.
 const destination = {
@@ -49,6 +49,26 @@ test('events add people on their own days only', () => {
   const a = run(), b = run({ events });
   assert.ok(Math.abs(on(b, '2027-01-12').index - on(a, '2027-01-12').index - 50) < 1e-9);
   assert.equal(on(b, '2027-01-14').index, on(a, '2027-01-14').index);
+});
+
+test('the parts of a score add up to it', () => {
+  const events = [{ start: '2027-05-15', end: '2027-05-16', name: 'Fair', type: 'Event', people: 30 }];
+  for (const d of run({ events })) {
+    const sum = Object.values(d.parts).reduce((a, b) => a + b, 0);
+    assert.ok(Math.abs(sum - d.index) < 1e-9);
+  }
+  const d = on(run({ events }), '2027-05-15');
+  assert.ok(d.parts.holiday > 0 && d.parts.weekend > 0 && d.parts.events === 30);
+});
+
+test('busy periods cover every very busy day once', () => {
+  const days = run();
+  const periods = busyPeriods(days);
+  const listed = periods.flatMap((p) => p.days.map((d) => d.date));
+  assert.equal(new Set(listed).size, listed.length);
+  assert.equal(listed.length, days.filter((d) => d.level.id === 4).length);
+  assert.ok(periods.every((p, i) => !i || periods[i - 1].avg >= p.avg));
+  assert.equal(smooth(days).length, days.length);
 });
 
 test('busiest and quietest weeks', () => {

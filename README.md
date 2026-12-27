@@ -25,7 +25,7 @@ This rewrites `data/planner.json`. For another year, use `npm run data -- 2028`.
 - `app.js`, `index.html`, `style.css`: the page.
 - `scripts/build-data.mjs`: fetches and combines the open data.
 
-- `data/events.json`: published events, with a source for each date. `data/school-extra.json`: school breaks that the open sources lack. Both were collected by hand for 2027 and need redoing each year.
+- `data/events.json`: published events, conferences and exhibitions, with a source for each date. `tentative` means the date comes from a listing site or could not be confirmed. `known` is a published attendance figure, shown as a hint and never added to the score. `data/school-extra.json`: school breaks that the open sources lack. Both were collected by hand for 2027 and need redoing each year.
 
 ## How far to trust it
 

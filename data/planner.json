@@ -98,11 +98,49 @@
    ],
    "published": [
     {
+     "name": "Health Expo Athens",
+     "start": "2027-02-20",
+     "end": "2027-02-21",
+     "url": "https://healthexpo.gr/en/",
+     "kind": "meeting"
+    },
+    {
+     "name": "Athens International Jewellery Show",
+     "start": "2027-02-26",
+     "end": "2027-03-01",
+     "url": "https://www.eventseye.com/fairs/c1_trade-shows_greece.html",
+     "kind": "meeting",
+     "tentative": true
+    },
+    {
      "name": "Athens Half Marathon",
      "start": "2027-03-07",
      "end": "2027-03-07",
      "url": "https://www.finishers.com/da/e/halvmaraton-i-athen",
      "tentative": true
+    },
+    {
+     "name": "Food Expo Greece",
+     "start": "2027-03-20",
+     "end": "2027-03-22",
+     "url": "https://www.expobeds.com/event/food-expo/2027",
+     "kind": "meeting",
+     "tentative": true
+    },
+    {
+     "name": "DEFEA defence exhibition",
+     "start": "2027-05-18",
+     "end": "2027-05-20",
+     "url": "https://militaeraktuell.at/events/defea-2027/",
+     "kind": "meeting",
+     "tentative": true
+    },
+    {
+     "name": "Aquaculture Europe",
+     "start": "2027-10-18",
+     "end": "2027-10-21",
+     "url": "https://www.aquaeas.eu/AE-2027",
+     "kind": "meeting"
     },
     {
      "name": "Athens Marathon",
@@ -208,6 +246,13 @@
     "School dates for Poland stop before autumn 2027."
    ],
    "published": [
+    {
+     "name": "RAP radiation applications conference, Rhodes",
+     "start": "2027-05-31",
+     "end": "2027-06-04",
+     "url": "http://www.rap-conference.org/27/index.php?page=welcome",
+     "kind": "meeting"
+    },
     {
      "name": "Gyzi Megaron Festival, Santorini",
      "start": "2027-08-02",
@@ -316,7 +361,22 @@
     "School dates for United Kingdom, Greece, Italy, Denmark are typical dates from published calendars, not a complete list. They leave out some breaks, such as autumn.",
     "School dates for Poland stop before autumn 2027."
    ],
-   "published": []
+   "published": [
+    {
+     "name": "ASPLOS computing conference, Heraklion",
+     "start": "2027-04-11",
+     "end": "2027-04-15",
+     "url": "https://www.asplos-conference.org/asplos2027/",
+     "kind": "meeting"
+    },
+    {
+     "name": "CARMA conference, Heraklion",
+     "start": "2027-06-28",
+     "end": "2027-06-30",
+     "url": "https://carmaconf.org/",
+     "kind": "meeting"
+    }
+   ]
   },
   {
    "id": "thessaloniki",
@@ -418,7 +478,8 @@
      "start": "2027-09-11",
      "end": "2027-09-19",
      "url": "https://grandpl.com/en/greece/fair/thessaloniki-international-fair-tif-100-years-of-history/",
-     "tentative": true
+     "tentative": true,
+     "kind": "meeting"
     }
    ]
   },
@@ -518,6 +579,18 @@
    ],
    "published": [
     {
+     "name": "EAU urology congress",
+     "start": "2027-03-19",
+     "end": "2027-03-22",
+     "url": "https://congressbookers.com/congresses/eau-2027",
+     "kind": "meeting",
+     "tentative": true,
+     "known": {
+      "people": 10000,
+      "basis": "organiser expects more than this for 2027, per a listing"
+     }
+    },
+    {
      "name": "DGTL Festival",
      "start": "2027-03-26",
      "end": "2027-03-28",
@@ -542,6 +615,13 @@
      "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
     },
     {
+     "name": "HLTH Europe",
+     "start": "2027-06-21",
+     "end": "2027-06-24",
+     "url": "https://hlth.com/events/europe/",
+     "kind": "meeting"
+    },
+    {
      "name": "Amsterdam Pride",
      "start": "2027-07-31",
      "end": "2027-08-08",
@@ -563,13 +643,26 @@
      "name": "IBC trade show",
      "start": "2027-09-10",
      "end": "2027-09-13",
-     "url": "https://www.tvtechnology.com/events/ibc2026-attracted-41-225-attendees-from-170-countries"
+     "url": "https://www.tvtechnology.com/events/ibc2026-attracted-41-225-attendees-from-170-countries",
+     "kind": "meeting",
+     "known": {
+      "people": 41225,
+      "basis": "2026 edition"
+     }
     },
     {
      "name": "Dam tot Damloop",
      "start": "2027-09-18",
      "end": "2027-09-19",
      "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+    },
+    {
+     "name": "EADV dermatology congress",
+     "start": "2027-09-22",
+     "end": "2027-09-25",
+     "url": "https://expertexhibitsgmbh.com/events/eadv-congress/",
+     "kind": "meeting",
+     "tentative": true
     },
     {
      "name": "Amsterdam Dance Event",
@@ -582,6 +675,13 @@
      "start": "2027-10-30",
      "end": "2027-10-31",
      "url": "https://running.life/races/amsterdam-marathon-guide"
+    },
+    {
+     "name": "METSTRADE",
+     "start": "2027-11-16",
+     "end": "2027-11-18",
+     "url": "https://www.metstrade.com/exhibition",
+     "kind": "meeting"
     }
    ]
   },
@@ -681,10 +781,22 @@
    ],
    "published": [
     {
+     "name": "ISE Integrated Systems Europe",
+     "start": "2027-02-02",
+     "end": "2027-02-05",
+     "url": "https://www.iseurope.org/location-opening-hours",
+     "kind": "meeting",
+     "known": {
+      "people": 92170,
+      "basis": "2026 edition"
+     }
+    },
+    {
      "name": "MWC Barcelona",
      "start": "2027-03-01",
      "end": "2027-03-04",
-     "url": "https://www.gsma.com/about-us/regions/europe/gsma_events/mwc27-barcelona/"
+     "url": "https://www.gsma.com/about-us/regions/europe/gsma_events/mwc27-barcelona/",
+     "kind": "meeting"
     },
     {
      "name": "Barcelona Marathon",
@@ -693,17 +805,36 @@
      "url": "https://zurichmaratobarcelona.es/en"
     },
     {
+     "name": "KubeCon + CloudNativeCon Europe",
+     "start": "2027-03-15",
+     "end": "2027-03-18",
+     "url": "https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/",
+     "kind": "meeting",
+     "known": {
+      "people": 13000,
+      "basis": "organiser figure"
+     }
+    },
+    {
      "name": "Automobile Barcelona",
      "start": "2027-04-10",
      "end": "2027-04-18",
      "url": "https://www.firabarcelona.com/en/",
-     "tentative": true
+     "tentative": true,
+     "kind": "meeting"
     },
     {
      "name": "Primavera Sound",
      "start": "2027-06-02",
      "end": "2027-06-06",
      "url": "https://www.theolivepress.es/spain-news/2026/10/06/primavera-sound-barcelona-reveals-2027-line-up/"
+    },
+    {
+     "name": "EHA haematology congress",
+     "start": "2027-06-10",
+     "end": "2027-06-13",
+     "url": "https://ehaweb.org/connect-network/eha2027-congress",
+     "kind": "meeting"
     },
     {
      "name": "Sónar",
@@ -722,7 +853,8 @@
      "start": "2027-11-02",
      "end": "2027-11-04",
      "url": "https://www.firabarcelona.com/en/",
-     "tentative": true
+     "tentative": true,
+     "kind": "meeting"
     }
    ]
   },
@@ -822,6 +954,18 @@
    ],
    "published": [
     {
+     "name": "ECCO Crohn's and colitis congress",
+     "start": "2027-03-03",
+     "end": "2027-03-06",
+     "url": "https://healthmanagement.org/c/hospital/event/ecco27-congress-2027",
+     "kind": "meeting",
+     "tentative": true,
+     "known": {
+      "people": 8000,
+      "basis": "expected for 2027, per a listing"
+     }
+    },
+    {
      "name": "Copenhagen Marathon",
      "start": "2027-05-09",
      "end": "2027-05-09",
@@ -832,6 +976,18 @@
      "start": "2027-05-17",
      "end": "2027-05-17",
      "url": "https://www.visitdenmark.com/denmark/plan-your-trip/royal-run-copenhagen-gdk1130478"
+    },
+    {
+     "name": "Euroanaesthesia",
+     "start": "2027-05-29",
+     "end": "2027-05-31",
+     "url": "https://healthmanagement.org/c/icu/event/euroanaesthesia-2027",
+     "kind": "meeting",
+     "tentative": true,
+     "known": {
+      "people": 6100,
+      "basis": "2024 edition, per a listing"
+     }
     },
     {
      "name": "Distortion",
@@ -858,10 +1014,29 @@
      "url": "https://www.visitdenmark.com/denmark/plan-your-trip/copenhagen-pride-week-gdk474741"
     },
     {
+     "name": "EURETINA eye congress",
+     "start": "2027-09-16",
+     "end": "2027-09-19",
+     "url": "https://congressbookers.com/congresses/euretina-2027",
+     "kind": "meeting",
+     "tentative": true,
+     "known": {
+      "people": 10000,
+      "basis": "2025 edition in Paris, per a listing"
+     }
+    },
+    {
      "name": "Copenhagen Half Marathon",
      "start": "2027-09-19",
      "end": "2027-09-19",
      "url": "https://gorunningtours.com/copenhagen-running-races/"
+    },
+    {
+     "name": "ESICM intensive care congress",
+     "start": "2027-09-25",
+     "end": "2027-09-29",
+     "url": "https://www.esicm.org/events/40th-annual-congress-copenhagen/",
+     "kind": "meeting"
     }
    ]
   },
@@ -961,6 +1136,13 @@
    ],
    "published": [
     {
+     "name": "Conference on Cognitive Science, Dubrovnik",
+     "start": "2027-05-20",
+     "end": "2027-05-23",
+     "url": "https://ducog.cecog.eu/",
+     "kind": "meeting"
+    },
+    {
      "name": "Mediterranean Film Festival, Split",
      "start": "2027-06-10",
      "end": "2027-06-19",
@@ -971,6 +1153,13 @@
      "start": "2027-07-09",
      "end": "2027-07-11",
      "url": "https://events.liveit.io/ultra-europe/ultra-europe-2027/"
+    },
+    {
+     "name": "SDEWES conference, Dubrovnik",
+     "start": "2027-10-03",
+     "end": "2027-10-08",
+     "url": "https://www.dubrovnik2027.sdewes.org/",
+     "kind": "meeting"
     }
    ]
   },
@@ -1070,6 +1259,13 @@
    ],
    "published": [
     {
+     "name": "BTL travel market",
+     "start": "2027-03-03",
+     "end": "2027-03-07",
+     "url": "https://www.fil.pt/calendario-fil/",
+     "kind": "meeting"
+    },
+    {
      "name": "Lisbon Half Marathon",
      "start": "2027-03-07",
      "end": "2027-03-07",
@@ -1082,10 +1278,42 @@
      "url": "https://www.visitlisboa.com/en/events"
     },
     {
+     "name": "ESPGHAN paediatric congress",
+     "start": "2027-06-02",
+     "end": "2027-06-05",
+     "url": "https://espghancongress.org/general-information/",
+     "kind": "meeting"
+    },
+    {
+     "name": "World of Coffee",
+     "start": "2027-06-17",
+     "end": "2027-06-19",
+     "url": "https://europe.worldofcoffee.org/blog/world-of-coffee-announces-lisbon-as-2027-european-host-city",
+     "kind": "meeting"
+    },
+    {
+     "name": "FIA Lisboa crafts fair",
+     "start": "2027-06-26",
+     "end": "2027-07-04",
+     "url": "https://www.fil.pt/calendario-fil/",
+     "kind": "meeting"
+    },
+    {
      "name": "NOS Alive",
      "start": "2027-07-08",
      "end": "2027-07-10",
      "url": "https://www.visitlisboa.com/en/events/nos-alive_"
+    },
+    {
+     "name": "EAIE education conference",
+     "start": "2027-09-07",
+     "end": "2027-09-10",
+     "url": "https://www.eaie.org/events/lisbon.html",
+     "kind": "meeting",
+     "known": {
+      "people": 7300,
+      "basis": "2025 edition in Gothenburg"
+     }
     },
     {
      "name": "Lisbon Marathon",
@@ -1098,7 +1326,8 @@
      "start": "2027-11-08",
      "end": "2027-11-11",
      "url": "https://www.luminik.io/events/web-summit-lisbon-30521f636a79/",
-     "tentative": true
+     "tentative": true,
+     "kind": "meeting"
     }
    ]
   },
@@ -1197,10 +1426,30 @@
    ],
    "published": [
     {
+     "name": "Maison&Objet",
+     "start": "2027-01-14",
+     "end": "2027-01-18",
+     "url": "https://www.sortiraparis.com/en/what-to-do-in-paris/shows-and-fairs/guides/181704-major-trade-shows-not-to-miss-in-2027-in-paris-and-the-ile-de-france-region",
+     "kind": "meeting",
+     "tentative": true
+    },
+    {
      "name": "Paris Half Marathon",
      "start": "2027-03-07",
      "end": "2027-03-07",
      "url": "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/210126-paris-half-marathon-2027-when-it-takes-place-and-how-to-register"
+    },
+    {
+     "name": "SITL logistics fair",
+     "start": "2027-03-23",
+     "end": "2027-03-25",
+     "url": "https://www.agoris.io/en/salons/sitl",
+     "kind": "meeting",
+     "tentative": true,
+     "known": {
+      "people": 27000,
+      "basis": "organiser target, per a listing"
+     }
     },
     {
      "name": "Paris Marathon",
@@ -1218,7 +1467,19 @@
      "name": "Paris Air Show",
      "start": "2027-06-14",
      "end": "2027-06-20",
-     "url": "https://www.siae.fr/en/practical-info"
+     "url": "https://www.siae.fr/en/practical-info",
+     "kind": "meeting"
+    },
+    {
+     "name": "VivaTech",
+     "start": "2027-06-16",
+     "end": "2027-06-19",
+     "url": "https://parisjetaime.com/eng/convention/event/vivatech-2026-e1561",
+     "kind": "meeting",
+     "known": {
+      "people": 200000,
+      "basis": "a listing's rough figure, may count repeat visits"
+     }
     },
     {
      "name": "Tour de France finish",
@@ -1334,6 +1595,21 @@
      "start": "2027-05-04",
      "end": "2027-05-16",
      "url": "https://turismoroma.it/en/node/175799"
+    },
+    {
+     "name": "SRS robotic surgery congress",
+     "start": "2027-06-23",
+     "end": "2027-06-27",
+     "url": "https://www.hoteldomidea.com/en/srs-world-congress-robotic-surgery-2027-hotel/",
+     "kind": "meeting",
+     "tentative": true
+    },
+    {
+     "name": "B-CAD building and design fair",
+     "start": "2027-09-17",
+     "end": "2027-09-19",
+     "url": "https://www.bcadexpo.com/",
+     "kind": "meeting"
     }
    ]
   },
@@ -1442,13 +1718,22 @@
      "name": "Vinitaly, Verona",
      "start": "2027-04-11",
      "end": "2027-04-14",
-     "url": "https://www.vinitaly.com/en"
+     "url": "https://www.vinitaly.com/en",
+     "kind": "meeting"
     },
     {
      "name": "Biennale Architettura opening",
      "start": "2027-05-06",
      "end": "2027-05-08",
      "url": "https://www.labiennale.org/en/architecture/2027/information"
+    },
+    {
+     "name": "Fiera Campionaria, Padua",
+     "start": "2027-05-08",
+     "end": "2027-05-16",
+     "url": "https://www.eventseye.com/fairs/f-la-fiera-campionaria-10102-1.html",
+     "kind": "meeting",
+     "tentative": true
     },
     {
      "name": "Venice Film Festival",
@@ -1461,6 +1746,25 @@
      "start": "2027-09-05",
      "end": "2027-09-05",
      "url": "https://www.veneziaunica.it/en/things-to-do-in-venice/events/regata-storica-di-venezia"
+    },
+    {
+     "name": "Marmomac, Verona",
+     "start": "2027-09-28",
+     "end": "2027-10-01",
+     "url": "https://www.marmomac.com/en/visitor/useful-information/",
+     "kind": "meeting",
+     "known": {
+      "people": 50000,
+      "basis": "typical edition, per a listing"
+     }
+    },
+    {
+     "name": "Fieracavalli, Verona",
+     "start": "2027-11-04",
+     "end": "2027-11-07",
+     "url": "https://www.stanport.it/en/fair-calendar/",
+     "kind": "meeting",
+     "tentative": true
     }
    ],
    "busyDays": {
@@ -1644,6 +1948,39 @@
      "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
     },
     {
+     "name": "European Congress of Radiology",
+     "start": "2027-03-03",
+     "end": "2027-03-07",
+     "url": "https://meeting.vienna.info/en/meeting-calendar/european-congress-of-radiology-ecr-1117370",
+     "kind": "meeting",
+     "known": {
+      "people": 20000,
+      "basis": "expected for 2027, Vienna Convention Bureau"
+     }
+    },
+    {
+     "name": "EAHP hospital pharmacists congress",
+     "start": "2027-03-17",
+     "end": "2027-03-19",
+     "url": "https://meeting.vienna.info/en/meeting-calendar/31st-congress-of-the-european-association-of-hospital-pharmacists-eahp-1129636",
+     "kind": "meeting",
+     "known": {
+      "people": 3000,
+      "basis": "expected for 2027, Vienna Convention Bureau"
+     }
+    },
+    {
+     "name": "EGU geosciences assembly",
+     "start": "2027-04-04",
+     "end": "2027-04-09",
+     "url": "https://meeting.vienna.info/en/meeting-calendar/general-assembly-of-the-european-geosciences-union-egu-2027-1117486",
+     "kind": "meeting",
+     "known": {
+      "people": 20027,
+      "basis": "2026 edition, on site"
+     }
+    },
+    {
      "name": "Vienna City Marathon",
      "start": "2027-04-18",
      "end": "2027-04-18",
@@ -1660,6 +1997,17 @@
      "start": "2027-06-11",
      "end": "2027-06-11",
      "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+    },
+    {
+     "name": "European Astronomical Society meeting",
+     "start": "2027-06-21",
+     "end": "2027-06-25",
+     "url": "https://meeting.vienna.info/en/meeting-calendar/european-astronomical-society-annual-meeting-2027-eas-2027-1134502",
+     "kind": "meeting",
+     "known": {
+      "people": 1500,
+      "basis": "expected for 2027, Vienna Convention Bureau"
+     }
     },
     {
      "name": "Donauinselfest",
