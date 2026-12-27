@@ -120,13 +120,14 @@ const published = JSON.parse(await readFile(new URL('../data/events.json', impor
 for (const d of destinations) {
   d.published = (published.events[d.id] ?? []).filter((e) => e.start.startsWith(YEAR));
   for (const e of d.published) if (cleanEvent({ ...e, people: 1 }).error) throw new Error(`Bad event: ${d.id}, ${e.name}`);
+  for (const e of d.published) for (const v of e.at ?? []) if (!published.venues[v]) throw new Error(`Unknown venue: ${v}, ${e.name}`);
   const busy = published.officialBusyDays[d.id];
   if (busy?.dates[0].startsWith(YEAR)) d.busyDays = busy;
 }
 
 const span = `${years[0]}–${years.at(-1)}`;
 await writeFile(new URL('../data/planner.json', import.meta.url), JSON.stringify({
-  year: YEAR, built: new Date().toISOString().slice(0, 10), destinations, holidays,
+  year: YEAR, built: new Date().toISOString().slice(0, 10), destinations, holidays, venues: published.venues,
   notes: [
     `Each month's level is the average for ${span}. Easter moves each year, so check March and April with care.`,
     'The mix of foreign visitors is the national one, because Eurostat does not publish it by region. The split between domestic and foreign visitors is regional.',

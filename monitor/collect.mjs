@@ -1,7 +1,7 @@
 // Reads every source once and writes data/monitor.json. Run: npm run monitor
 import { writeFile } from 'node:fs/promises';
 import { DAY, km, originOf, status, mergeQuakes, outages, flaw, health } from './rules.js';
-import { advice, airports, codeOf, outbreaks, plain, rss, weather } from './travel-rules.js';
+import { advice, adviceByCountry, airports, codeOf, countriesIn, outbreaks, plain, rss, weather } from './travel-rules.js';
 
 const now = Date.now();
 const iso = (ms) => new Date(ms).toISOString().slice(0, 19);
@@ -24,7 +24,7 @@ const SOURCES = {
   us: { name: 'US State Department', about: 'Travel advice', page: 'https://travel.state.gov/', maxHours: 24 * 21, url: 'https://cadataapi.state.gov/api/TravelAdvisories', asOf: (d) => Math.max(...d.map((c) => utc(c.Updated))) },
   canada: { name: 'Global Affairs Canada', about: 'Travel advice', page: 'https://travel.gc.ca/travelling/advisories', maxHours: 24 * 4, url: 'https://data.international.gc.ca/travel-voyage/index-updated.json', asOf: (d) => d.metadata.generated.timestamp * 1000 },
   germany: { name: 'German Foreign Office', about: 'Travel advice', page: 'https://www.auswaertiges-amt.de/de/reiseundsicherheit', maxHours: 24 * 14, url: 'https://www.auswaertiges-amt.de/opendata/travelwarning', asOf: (d) => Math.max(...Object.values(d.response).map((c) => c?.lastModified ?? 0)) * 1000 },
-  who: { name: 'WHO', about: 'Disease outbreaks', page: 'https://www.who.int/emergencies/disease-outbreak-news', maxHours: 24 * 30, url: 'https://www.who.int/api/news/diseaseoutbreaknews?$orderby=PublicationDateAndTime%20desc&$top=30&$select=Title,OverrideTitle,UrlName,PublicationDateAndTime', asOf: (d) => Math.max(...d.value.map((v) => utc(v.PublicationDateAndTime))) },
+  who: { name: 'WHO', about: 'Disease outbreaks', page: 'https://www.who.int/emergencies/disease-outbreak-news', maxHours: 24 * 30, url: 'https://www.who.int/api/news/diseaseoutbreaknews?$orderby=PublicationDateAndTime%20desc&$top=30', asOf: (d) => Math.max(...d.value.map((v) => utc(v.PublicationDateAndTime))) },
   ecdc: { name: 'ECDC', about: 'Disease outbreaks, from Europe', page: 'https://www.ecdc.europa.eu/', text: true, maxHours: 24 * 45, url: 'https://www.ecdc.europa.eu/en/taxonomy/term/1310/feed', asOf: (d) => Math.max(...rss(d).map((i) => i.time)) },
   cdc: { name: 'US CDC', about: 'Travel health notices', page: 'https://wwwnc.cdc.gov/travel/notices', text: true, maxHours: 24 * 45, url: 'https://wwwnc.cdc.gov/travel/rss/notices.xml', asOf: (d) => Math.max(...rss(d).map((i) => i.time)) },
   faa: { name: 'US FAA', about: 'Delays at US airports', page: 'https://nasstatus.faa.gov/', text: true, maxHours: 1, url: 'https://nasstatus.faa.gov/api/airport-status-information', asOf: (d) => Date.parse(d.match(/<Update_Time>(.*?)</)[1]) },
@@ -149,10 +149,15 @@ for (const i of raw.google ?? []) {
   items.push(op('Google Cloud', { id: i.id, name: String(i.external_desc).slice(0, 140) }, [utc(i.begin), end], end ? 1 : i.severity === 'high' ? 3 : 2, `${i.severity} severity, ${end ? 'resolved' : 'ongoing'}`, `https://status.cloud.google.com/${i.uri}`));
 }
 
+// Countries each entry concerns. Those with no country, such as cloud services, stay untagged.
+for (const i of items) {
+  if (i.topic === 'net') i.cc = [i.id.split('/').pop()].filter((c) => /^[A-Z]{2}$/.test(c));
+  if (i.topic === 'quake' || i.topic === 'hazard') i.cc = [...countriesIn(i.title)];
+}
 items.sort((a, b) => b.level - a.level || b.time - a.time);
 const sources = Object.values(SOURCES).map((s) => ({ name: s.name, about: s.about, page: s.page, asOf: s.asOf, error: s.error, maxHours: s.maxHours, health: health(s, now) }));
 if (sources.every((s) => s.error)) { console.error('Every source failed, so the last data was kept.'); process.exit(1); }
-await writeFile(new URL('data/monitor.json', import.meta.url), JSON.stringify({ built: now, items, sources, notes }));
+await writeFile(new URL('data/monitor.json', import.meta.url), JSON.stringify({ built: now, items, advice: adviceByCountry(reports), sources, notes }));
 const tally = (f) => JSON.stringify(items.reduce((o, i) => ({ ...o, [f(i)]: (o[f(i)] ?? 0) + 1 }), {}));
 console.log(`${items.length} items`, tally((i) => i.topic), tally((i) => `${i.topic}/${i.status}`), tally((i) => `level ${i.level}`));
 console.log(sources.map((s) => `${s.name}: ${s.health}${s.error ? ` (${s.error})` : ''}`).join('; '));

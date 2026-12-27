@@ -3,25 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visitor Pressure Planner</title>
-<meta name="claude:search" content="A visitor pressure planner for tourism teams. Pick one of 13 European destinations and see a 2027 calendar shaded from quiet to very busy, with the reasons for each day. Add events or cruise calls and adjust the assumptions. Also known as a crowd calendar or tourism forecast dashboard.">
-<meta name="description" content="See which days a destination is likely to be crowded, using open data.">
+<title>Destination Overview</title>
+<meta name="claude:search" content="A destination overview for tourism authorities. Pick cities or countries to see current alerts there and in their visitor markets, what governments say about travelling there, and expected crowds over the next weeks. A crowd calendar covers 13 European destinations in 2027, with maps of the busiest areas. A world map lists outbreaks, disasters, outages and other disruption. Also known as a tourism dashboard, crowd calendar or risk monitor.">
+<meta name="description" content="Crowds and disruption for the cities and countries you look after.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="bar">
-      <p class="brand">Visitor Pressure Planner</p>
-      <label>Destination <select id="destination"></select></label>
+      <p class="brand">Destination Overview</p>
+      <nav aria-label="Views"><a href="#overview">Overview</a><a href="#calendar">Crowd calendar</a><a href="#world">Disruptions</a></nav>
     </div>
-    <h1 id="headline">Visitor Pressure Planner</h1>
-    <p id="summary">See the crowded days before they arrive.</p>
+    <div id="places" hidden><ul id="chips" aria-label="Your places"></ul><label class="sr" for="add">Add a city or country</label><select id="add"></select></div>
+    <h1 id="headline" tabindex="-1">Loading data…</h1>
+    <p id="summary"></p>
+    <div id="w-mapbox" hidden><svg id="w-map" viewBox="0 8 360 142" role="img" aria-label="World map of the earthquakes, storms, fires and floods listed below"></svg><p id="w-mapnote"></p></div>
   </div>
 </header>
 <main class="wrap">
-  <p id="status" role="status">Loading data…</p>
-  <div id="app" hidden>
+  <p id="old" hidden></p>
+  <div id="v-overview" hidden></div>
+  <div id="v-calendar" hidden>
+    <p id="nocalendar" hidden></p>
+    <div id="caldests" class="choices" hidden></div>
+    <div id="calbody">
     <section id="curve" aria-labelledby="curvetitle">
       <h2 id="curvetitle"></h2>
       <p class="muted">Seven-day average of the pressure index, where 100 is an average day in the busiest month. Select a point to see that day.</p>
@@ -46,7 +52,7 @@
           <section id="p-day" role="tabpanel" aria-labelledby="tab-day" aria-live="polite"></section>
           <section id="p-events" role="tabpanel" aria-labelledby="tab-events" hidden>
             <h3>Published events</h3>
-            <p class="muted">These are markers only. They change the forecast once you add visitor numbers.</p>
+            <p class="muted">These are markers only. They change the score once you add visitor numbers. Big ones already move their place up the list of busy areas.</p>
             <p id="nopublished" class="muted" hidden>No published dates found yet for this destination.</p>
             <h4>Festivals, sport and culture</h4>
             <ul id="published" class="list"></ul>
@@ -88,6 +94,8 @@
         <div><div id="maps"></div><p class="muted" id="mapkey"></p></div>
         <ol id="areas"></ol>
       </div>
+      <h3 id="elsewheretitle" hidden>Also on this day</h3>
+      <ul id="elsewhere"></ul>
       <p class="muted" id="wherecheck"></p>
     </section>
     <section aria-labelledby="busytitle">
@@ -110,6 +118,48 @@
         <ul id="notes"></ul>
       </div>
     </section>
+    </div>
+  </div>
+  <div id="v-world" hidden>
+  <div class="filters">
+    <div id="w-topics" role="group" aria-label="Topic"></div>
+    <label>Where <select id="w-where"><option value="">Everywhere</option><option value="mine">My places and their visitor markets</option></select></label>
+    <label>Search <input id="w-search" type="search" autocomplete="off"></label>
+    <label>Checked by <select id="w-status"><option value="">Any number of sources</option><option value="confirmed">Confirmed only</option><option value="single">Single source</option><option value="differ">Sources differ</option></select></label>
+    <label class="check"><input id="w-minor" type="checkbox"> Show minor</label>
+  </div>
+  <p id="w-count" role="status"></p>
+  <ul id="w-list"></ul>
+  <button type="button" id="w-more" hidden>Show more</button>
+  <section class="sources">
+    <h2>Sources</h2>
+    <p>Each source is checked for errors and, where it publishes a timestamp, for age.</p>
+    <div class="scroll"><table><thead><tr><th>Source</th><th>Covers</th><th>State</th><th>Its data is from</th></tr></thead><tbody id="w-health"></tbody></table></div>
+  </section>
+  <section class="rules">
+    <div>
+      <h2>How entries are checked</h2>
+      <dl>
+        <dt>Confirmed</dt><dd>At least two independent organisations report it. A feed that repeats another agency's reading doesn't count twice. For travel advice, two governments must advise against travel to the whole country. Sources that are out of date don't count.</dd>
+        <dt>Single source</dt><dd>One organisation reports it, or several repeat the same original report.</dd>
+        <dt>Sources differ</dt><dd>It is confirmed, but magnitudes differ by more than 0.5. Both are shown.</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>How levels are set</h2>
+      <dl>
+        <dt>Severe</dt><dd>A red GDACS or weather alert, two governments saying avoid all travel, a health notice at the highest US level, a flaw scored 9 or more or used in ransomware, or an ongoing critical cloud incident.</dd>
+        <dt>Serious</dt><dd>An orange GDACS or weather alert, two governments advising against non-essential travel or one against all travel, a US airport stop or closure, a quake of magnitude 7 or more, any other flaw used in attacks, or an outage seen in two or more signals.</dd>
+        <dt>Minor</dt><dd>Everything else, including resolved incidents.</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>What was left out</h2>
+      <ul id="w-notes"></ul>
+      <p>Levels are not comparable across topics. A severe software flaw is not the same as a severe earthquake.</p>
+      <p><strong>This is not a warning service.</strong> Follow official instructions in an emergency.</p>
+    </div>
+  </section>
   </div>
 </main>
 <script type="module" src="app.js"></script>

@@ -1,6 +1,12 @@
-# Visitor Pressure Planner
+# Destination Overview
 
-A static web page that shows which days of 2027 are likely to be crowded in 13 European destinations. It uses Eurostat overnight stays, school and public holidays in each destination's source markets, and events the user adds.
+A static web app for tourism authorities. People pick the cities or countries they look after and get three views:
+
+- **Overview**: current alerts there and in the visitor markets, what other governments say about travelling there, and the next 8 weeks of crowds, busy areas, events and school holidays.
+- **Crowd calendar**: which days of 2027 are likely to be crowded in 13 European destinations, and where.
+- **Disruptions**: the worldwide list and map.
+
+Chosen places and added events are saved in the browser only. The crowd forecast uses Eurostat overnight stays, school and public holidays in each destination's source markets, and events the user adds.
 
 ## Run it
 
@@ -22,10 +28,10 @@ This rewrites `data/planner.json`. For another year, use `npm run data -- 2028`.
 ## Files
 
 - `model.js`: the forecast. `npm test` checks it.
-- `app.js`, `index.html`, `style.css`: the page.
+- `index.html`, `style.css`, `app.js`: the page, the place picker and the overview. `calendar.js` and `world.js` are the other two views, and `dom.js` holds shared helpers.
+- `overview.js`: picks out what matters to one place. Tested in `test/overview.test.js`.
 - `scripts/build-data.mjs`: fetches and combines the open data.
-
-- `data/events.json`: published events, conferences and exhibitions, with a source for each date. `tentative` means the date comes from a listing site or could not be confirmed. `known` is a published attendance figure, shown as a hint and never added to the score. `data/school-extra.json`: school breaks that the open sources lack. Both were collected by hand for 2027 and need redoing each year.
+- `data/events.json`: published events, conferences and exhibitions, with a source for each date. `tentative` means the date comes from a listing site or could not be confirmed. `known` is a published attendance figure, shown as a hint and never added to the score. `at` links an event to `venues` in the same file; `usual` means the place comes from earlier editions, `wide` means the whole city, and `mass` marks races, parades and large open-air events. `approx` venues have hand-placed coordinates. `data/school-extra.json`: school breaks that the open sources lack. Both were collected by hand for 2027 and need redoing each year.
 
 ## Ticketmaster (not connected yet)
 
@@ -42,13 +48,13 @@ The forecast has not been compared with real daily visitor counts.
 
 ## Parts of the city
 
-`npm run areas` writes `data/areas.json`: up to 12 walkable areas per destination, ranked half by well-known sights (Wikidata) and half by short-term rental reviews in the last 12 months (Inside Airbnb, CC BY 4.0, credit required). Hotels, shopping and nightlife are missing. The planner works without the file.
+`npm run areas` writes `data/areas.json`: up to 12 walkable areas per destination, ranked half by well-known sights (Wikidata) and half by short-term rental reviews in the last 12 months (Inside Airbnb, CC BY 4.0, credit required). Hotels, shopping and nightlife are missing. The planner works without the file. On a given day, places with the user's own events come first, then places with a `mass` event or a known attendance of 10,000 or more, then the usual order.
 
-# Global Disruption Monitor
+## Disruption data
 
-A separate tool in `monitor/`. It collects public feeds on travel advice, disease outbreaks, European weather, US airports, natural hazards, software flaws used in attacks, internet outages and cloud incidents, and shows which reports are independently confirmed.
+`monitor/` collects public feeds on travel advice, disease outbreaks, European weather, US airports, natural hazards, software flaws used in attacks, internet outages and cloud incidents, and marks which reports are independently confirmed.
 
-- `npm run monitor` reads all 22 sources once and writes `monitor/data/monitor.json`. A scheduled Claude task runs this every 6 hours and updates the private preview. It does not commit the data, so the copy in this repository goes out of date.
+- `npm run monitor` reads all 22 sources once and writes `monitor/data/monitor.json`. `data/monitor.json` is a link to it. A scheduled Claude task runs this every 6 hours and updates the private preview. It does not commit the data, so the copy in this repository goes out of date.
+- Entries carry country codes in `cc`. `advice` holds what each government says about every country.
 - `monitor/rules.js` and `monitor/travel-rules.js` hold the matching and grading rules, tested in `test/`.
-- Serve the repository root and open `/monitor/`.
 - Check each source's reuse terms before publishing or selling this.

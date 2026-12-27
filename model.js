@@ -137,12 +137,34 @@ export function busyPeriods(days) {
   }).sort((a, b) => b.avg - a.avg);
 }
 
-// The areas in order for one day. Usual pull ranks them; an area where the user has placed
-// an event that day comes first, because that is a known extra crowd in a known spot.
-export function rankAreas(areas = [], day) {
-  const here = (a) => day.events.filter((e) => e.area === a.name);
-  return areas.map((a) => ({ ...a, events: here(a), extra: here(a).reduce((s, e) => s + e.people, 0) }))
-    .sort((a, b) => b.extra - a.extra || b.share - a.share);
+const km = (a, b) => Math.hypot((a.lon - b.lon) * Math.cos(a.lat * Math.PI / 180), a.lat - b.lat) * 111.2;
+
+// Where each published event takes place. A venue within a short walk of an area belongs to
+// that area. Any other venue is a spot of its own, or "far" if it is well outside the map.
+export function placeEvents(published, venues, areas = []) {
+  const spots = new Map();
+  const events = published.map((e) => ({ ...e, areas: [...new Set((e.at ?? []).map((id) => {
+    const v = venues[id], near = areas.map((a) => ({ a, d: km(v, a) })).sort((x, y) => x.d - y.d)[0];
+    if (near?.d <= 0.7) return near.a.name;
+    if (near) spots.set(v.name, { name: v.name, town: near.a.town, lon: v.lon, lat: v.lat, share: 0, places: [], spot: true, far: near.d > 8 ? Math.round(near.d) : 0 });
+    return v.name;
+  }))] }));
+  return { events, spots: [...spots.values()] };
+}
+
+// Big enough to change where people are: races, parades and large open-air events, or a fair with 10,000 people or more.
+export const drawsCrowd = (e) => !!e.mass || e.known?.people >= 10000;
+
+// The areas in order for one day. Places with the user's own events come first, by size, then
+// places with a big published event, then the usual order. Smaller events are shown but move nothing.
+export function rankAreas(areas = [], day, published = [], spots = []) {
+  const today = published.filter((e) => e.start <= day.date && day.date <= e.end);
+  const own = (name) => day.events.filter((e) => (e.area ? e.area === name : today.some((p) => p.name === e.name && p.areas.includes(name))));
+  const list = [...areas, ...spots.filter((s) => !s.far)].map((a) => {
+    const events = own(a.name), on = today.filter((p) => p.areas.includes(a.name) && !events.some((e) => e.name === p.name));
+    return { ...a, events, published: on, extra: events.reduce((s, e) => s + e.people, 0), big: on.some(drawsCrowd), known: Math.max(0, ...on.map((e) => e.known?.people ?? 0)) };
+  }).filter((a) => !a.spot || a.events.length || a.published.length);
+  return list.sort((a, b) => b.extra - a.extra || b.big - a.big || (a.big ? b.known - a.known : 0) || b.share - a.share);
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

@@ -102,7 +102,10 @@
      "start": "2027-02-20",
      "end": "2027-02-21",
      "url": "https://healthexpo.gr/en/",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "megaron"
+     ]
     },
     {
      "name": "Athens International Jewellery Show",
@@ -110,14 +113,21 @@
      "end": "2027-03-01",
      "url": "https://www.eventseye.com/fairs/c1_trade-shows_greece.html",
      "kind": "meeting",
-     "tentative": true
+     "tentative": true,
+     "at": [
+      "metropolitan-expo"
+     ]
     },
     {
      "name": "Athens Half Marathon",
      "start": "2027-03-07",
      "end": "2027-03-07",
      "url": "https://www.finishers.com/da/e/halvmaraton-i-athen",
-     "tentative": true
+     "tentative": true,
+     "at": [
+      "syntagma"
+     ],
+     "mass": true
     },
     {
      "name": "Food Expo Greece",
@@ -125,7 +135,14 @@
      "end": "2027-03-22",
      "url": "https://www.expobeds.com/event/food-expo/2027",
      "kind": "meeting",
-     "tentative": true
+     "tentative": true,
+     "at": [
+      "metropolitan-expo"
+     ],
+     "known": {
+      "people": 39969,
+      "basis": "expected, per a listing"
+     }
     },
     {
      "name": "DEFEA defence exhibition",
@@ -133,21 +150,36 @@
      "end": "2027-05-20",
      "url": "https://militaeraktuell.at/events/defea-2027/",
      "kind": "meeting",
-     "tentative": true
+     "tentative": true,
+     "at": [
+      "metropolitan-expo"
+     ],
+     "known": {
+      "people": 30137,
+      "basis": "2025 edition, per a listing"
+     }
     },
     {
      "name": "Aquaculture Europe",
      "start": "2027-10-18",
      "end": "2027-10-21",
      "url": "https://www.aquaeas.eu/AE-2027",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "megaron"
+     ]
     },
     {
      "name": "Athens Marathon",
      "start": "2027-11-14",
      "end": "2027-11-14",
      "url": "https://www.thisisathens.org/activities/sports-outdoors/athens-marathon-guide",
-     "tentative": true
+     "tentative": true,
+     "at": [
+      "panathenaic"
+     ],
+     "usual": true,
+     "mass": true
     }
    ]
   },
@@ -257,7 +289,11 @@
      "name": "Gyzi Megaron Festival, Santorini",
      "start": "2027-08-02",
      "end": "2027-08-12",
-     "url": "https://www.festivalfinder.eu/festivals/gyzi-megaron-festival-2027"
+     "url": "https://www.festivalfinder.eu/festivals/gyzi-megaron-festival-2027",
+     "at": [
+      "fira"
+     ],
+     "usual": true
     },
     {
      "name": "Rhodes International Jazz Festival",
@@ -479,7 +515,16 @@
      "end": "2027-09-19",
      "url": "https://grandpl.com/en/greece/fair/thessaloniki-international-fair-tif-100-years-of-history/",
      "tentative": true,
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "tif"
+     ],
+     "usual": true,
+     "mass": true,
+     "known": {
+      "people": 228974,
+      "basis": "2025 edition, organiser figure"
+     }
     }
    ]
   },
@@ -588,56 +633,72 @@
      "known": {
       "people": 10000,
       "basis": "organiser expects more than this for 2027, per a listing"
-     }
+     },
+     "at": [
+      "rai"
+     ]
     },
     {
      "name": "DGTL Festival",
      "start": "2027-03-26",
      "end": "2027-03-28",
-     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar",
+     "at": [
+      "ndsm"
+     ],
+     "mass": true
     },
     {
      "name": "Flower parade (Bloemencorso)",
      "start": "2027-04-17",
      "end": "2027-04-17",
-     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar",
+     "wide": true
     },
     {
      "name": "King's Night and King's Day",
      "start": "2027-04-26",
      "end": "2027-04-27",
-     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar",
+     "wide": true
     },
     {
      "name": "Liberation Day",
      "start": "2027-05-05",
      "end": "2027-05-05",
-     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar",
+     "wide": true
     },
     {
      "name": "HLTH Europe",
      "start": "2027-06-21",
      "end": "2027-06-24",
      "url": "https://hlth.com/events/europe/",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "rai"
+     ]
     },
     {
      "name": "Amsterdam Pride",
      "start": "2027-07-31",
      "end": "2027-08-08",
-     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar",
+     "wide": true
     },
     {
      "name": "Pride Canal Parade",
      "start": "2027-08-07",
      "end": "2027-08-07",
-     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar",
+     "wide": true
     },
     {
      "name": "Grachtenfestival",
      "start": "2027-08-13",
      "end": "2027-08-22",
-     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar",
+     "wide": true
     },
     {
      "name": "IBC trade show",
@@ -648,13 +709,22 @@
      "known": {
       "people": 41225,
       "basis": "2026 edition"
-     }
+     },
+     "at": [
+      "rai"
+     ],
+     "usual": true
     },
     {
      "name": "Dam tot Damloop",
      "start": "2027-09-18",
      "end": "2027-09-19",
-     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar",
+     "at": [
+      "prins"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "EADV dermatology congress",
@@ -662,26 +732,42 @@
      "end": "2027-09-25",
      "url": "https://expertexhibitsgmbh.com/events/eadv-congress/",
      "kind": "meeting",
-     "tentative": true
+     "tentative": true,
+     "at": [
+      "rai"
+     ]
     },
     {
      "name": "Amsterdam Dance Event",
      "start": "2027-10-20",
      "end": "2027-10-24",
-     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar"
+     "url": "https://www.iamsterdam.com/en/whats-on/annual-event-calendar",
+     "wide": true
     },
     {
      "name": "Amsterdam Marathon weekend",
      "start": "2027-10-30",
      "end": "2027-10-31",
-     "url": "https://running.life/races/amsterdam-marathon-guide"
+     "url": "https://running.life/races/amsterdam-marathon-guide",
+     "at": [
+      "olympic"
+     ],
+     "mass": true
     },
     {
      "name": "METSTRADE",
      "start": "2027-11-16",
      "end": "2027-11-18",
      "url": "https://www.metstrade.com/exhibition",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "rai"
+     ],
+     "usual": true,
+     "known": {
+      "people": 20000,
+      "basis": "2025 edition, unique visitors"
+     }
     }
    ]
   },
@@ -789,20 +875,37 @@
      "known": {
       "people": 92170,
       "basis": "2026 edition"
-     }
+     },
+     "at": [
+      "fira-gv"
+     ],
+     "usual": true
     },
     {
      "name": "MWC Barcelona",
      "start": "2027-03-01",
      "end": "2027-03-04",
      "url": "https://www.gsma.com/about-us/regions/europe/gsma_events/mwc27-barcelona/",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "fira-gv"
+     ],
+     "usual": true,
+     "known": {
+      "people": 105000,
+      "basis": "2026 edition, organiser figure"
+     }
     },
     {
      "name": "Barcelona Marathon",
      "start": "2027-03-14",
      "end": "2027-03-14",
-     "url": "https://zurichmaratobarcelona.es/en"
+     "url": "https://zurichmaratobarcelona.es/en",
+     "at": [
+      "catalunya",
+      "arc"
+     ],
+     "mass": true
     },
     {
      "name": "KubeCon + CloudNativeCon Europe",
@@ -813,7 +916,10 @@
      "known": {
       "people": 13000,
       "basis": "organiser figure"
-     }
+     },
+     "at": [
+      "fira-gv"
+     ]
     },
     {
      "name": "Automobile Barcelona",
@@ -821,32 +927,55 @@
      "end": "2027-04-18",
      "url": "https://www.firabarcelona.com/en/",
      "tentative": true,
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "fira-mj"
+     ],
+     "usual": true,
+     "known": {
+      "people": 350000,
+      "basis": "2025 edition, organiser figure"
+     }
     },
     {
      "name": "Primavera Sound",
      "start": "2027-06-02",
      "end": "2027-06-06",
-     "url": "https://www.theolivepress.es/spain-news/2026/10/06/primavera-sound-barcelona-reveals-2027-line-up/"
+     "url": "https://www.theolivepress.es/spain-news/2026/10/06/primavera-sound-barcelona-reveals-2027-line-up/",
+     "at": [
+      "forum"
+     ],
+     "mass": true
     },
     {
      "name": "EHA haematology congress",
      "start": "2027-06-10",
      "end": "2027-06-13",
      "url": "https://ehaweb.org/connect-network/eha2027-congress",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "fira-gv"
+     ]
     },
     {
      "name": "Sónar",
      "start": "2027-06-17",
      "end": "2027-06-19",
-     "url": "https://sonar.es/en/news/preventa-2027"
+     "url": "https://sonar.es/en/news/preventa-2027",
+     "at": [
+      "fira-gv"
+     ],
+     "mass": true
     },
     {
      "name": "Cruïlla",
      "start": "2027-07-07",
      "end": "2027-07-10",
-     "url": "https://ajuntament.barcelona.cat/centrescivics/en/detall/festival-cruilla-bcn_99400209139.html"
+     "url": "https://ajuntament.barcelona.cat/centrescivics/en/detall/festival-cruilla-bcn_99400209139.html",
+     "at": [
+      "forum"
+     ],
+     "mass": true
     },
     {
      "name": "Smart City Expo",
@@ -854,7 +983,15 @@
      "end": "2027-11-04",
      "url": "https://www.firabarcelona.com/en/",
      "tentative": true,
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "fira-gv"
+     ],
+     "usual": true,
+     "known": {
+      "people": 27000,
+      "basis": "2026 edition, organiser projection"
+     }
     }
    ]
   },
@@ -963,13 +1100,21 @@
      "known": {
       "people": 8000,
       "basis": "expected for 2027, per a listing"
-     }
+     },
+     "at": [
+      "bella"
+     ]
     },
     {
      "name": "Copenhagen Marathon",
      "start": "2027-05-09",
      "end": "2027-05-09",
-     "url": "https://www.visitcopenhagen.com/copenhagen/telenor-copenhagen-marathon-gdk474958"
+     "url": "https://www.visitcopenhagen.com/copenhagen/telenor-copenhagen-marathon-gdk474958",
+     "at": [
+      "faelled"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "Royal Run",
@@ -987,31 +1132,46 @@
      "known": {
       "people": 6100,
       "basis": "2024 edition, per a listing"
-     }
+     },
+     "at": [
+      "bella"
+     ]
     },
     {
      "name": "Distortion",
      "start": "2027-06-02",
      "end": "2027-06-06",
-     "url": "https://www.visitcopenhagen.com/copenhagen/planning/distortion-gdk759015"
+     "url": "https://www.visitcopenhagen.com/copenhagen/planning/distortion-gdk759015",
+     "wide": true
     },
     {
      "name": "Roskilde Festival",
      "start": "2027-06-26",
      "end": "2027-07-03",
-     "url": "https://www.roskilde-festival.dk/en/press/press-kit"
+     "url": "https://www.roskilde-festival.dk/en/press/press-kit",
+     "at": [
+      "roskilde"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "Copenhagen Jazz Festival",
      "start": "2027-07-02",
      "end": "2027-07-11",
-     "url": "https://www.visitcopenhagen.com/copenhagen/planning/copenhagen-jazz-festival-gdk474738"
+     "url": "https://www.visitcopenhagen.com/copenhagen/planning/copenhagen-jazz-festival-gdk474738",
+     "wide": true
     },
     {
      "name": "Copenhagen Pride",
      "start": "2027-08-14",
      "end": "2027-08-22",
-     "url": "https://www.visitdenmark.com/denmark/plan-your-trip/copenhagen-pride-week-gdk474741"
+     "url": "https://www.visitdenmark.com/denmark/plan-your-trip/copenhagen-pride-week-gdk474741",
+     "at": [
+      "radhus"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "EURETINA eye congress",
@@ -1023,20 +1183,31 @@
      "known": {
       "people": 10000,
       "basis": "2025 edition in Paris, per a listing"
-     }
+     },
+     "at": [
+      "bella"
+     ]
     },
     {
      "name": "Copenhagen Half Marathon",
      "start": "2027-09-19",
      "end": "2027-09-19",
-     "url": "https://gorunningtours.com/copenhagen-running-races/"
+     "url": "https://gorunningtours.com/copenhagen-running-races/",
+     "at": [
+      "faelled"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "ESICM intensive care congress",
      "start": "2027-09-25",
      "end": "2027-09-29",
      "url": "https://www.esicm.org/events/40th-annual-congress-copenhagen/",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "bella"
+     ]
     }
    ]
   },
@@ -1146,13 +1317,21 @@
      "name": "Mediterranean Film Festival, Split",
      "start": "2027-06-10",
      "end": "2027-06-19",
-     "url": "https://visitsplit.com/en/1344/festivals"
+     "url": "https://visitsplit.com/en/1344/festivals",
+     "at": [
+      "bacvice"
+     ],
+     "usual": true
     },
     {
      "name": "Ultra Europe, Split",
      "start": "2027-07-09",
      "end": "2027-07-11",
-     "url": "https://events.liveit.io/ultra-europe/ultra-europe-2027/"
+     "url": "https://events.liveit.io/ultra-europe/ultra-europe-2027/",
+     "at": [
+      "mladez"
+     ],
+     "mass": true
     },
     {
      "name": "SDEWES conference, Dubrovnik",
@@ -1263,19 +1442,34 @@
      "start": "2027-03-03",
      "end": "2027-03-07",
      "url": "https://www.fil.pt/calendario-fil/",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "fil"
+     ],
+     "usual": true,
+     "known": {
+      "people": 85000,
+      "basis": "2026 edition, press report"
+     }
     },
     {
      "name": "Lisbon Half Marathon",
      "start": "2027-03-07",
      "end": "2027-03-07",
-     "url": "https://www.visitlisboa.com/en/events/lisbon-half-marathon-2"
+     "url": "https://www.visitlisboa.com/en/events/lisbon-half-marathon-2",
+     "at": [
+      "jeronimos"
+     ],
+     "mass": true
     },
     {
      "name": "IndieLisboa film festival",
      "start": "2027-04-29",
      "end": "2027-05-09",
-     "url": "https://www.visitlisboa.com/en/events"
+     "url": "https://www.visitlisboa.com/en/events",
+     "at": [
+      "saojorge"
+     ]
     },
     {
      "name": "ESPGHAN paediatric congress",
@@ -1289,20 +1483,32 @@
      "start": "2027-06-17",
      "end": "2027-06-19",
      "url": "https://europe.worldofcoffee.org/blog/world-of-coffee-announces-lisbon-as-2027-european-host-city",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "fil"
+     ]
     },
     {
      "name": "FIA Lisboa crafts fair",
      "start": "2027-06-26",
      "end": "2027-07-04",
      "url": "https://www.fil.pt/calendario-fil/",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "fil"
+     ],
+     "usual": true
     },
     {
      "name": "NOS Alive",
      "start": "2027-07-08",
      "end": "2027-07-10",
-     "url": "https://www.visitlisboa.com/en/events/nos-alive_"
+     "url": "https://www.visitlisboa.com/en/events/nos-alive_",
+     "at": [
+      "alges"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "EAIE education conference",
@@ -1313,13 +1519,20 @@
      "known": {
       "people": 7300,
       "basis": "2025 edition in Gothenburg"
-     }
+     },
+     "at": [
+      "fil"
+     ]
     },
     {
      "name": "Lisbon Marathon",
      "start": "2027-10-09",
      "end": "2027-10-09",
-     "url": "https://www.visitlisboa.com/en/events/lisbon-marathon-2"
+     "url": "https://www.visitlisboa.com/en/events/lisbon-marathon-2",
+     "at": [
+      "comercio"
+     ],
+     "mass": true
     },
     {
      "name": "Web Summit",
@@ -1327,7 +1540,15 @@
      "end": "2027-11-11",
      "url": "https://www.luminik.io/events/web-summit-lisbon-30521f636a79/",
      "tentative": true,
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "fil"
+     ],
+     "usual": true,
+     "known": {
+      "people": 71386,
+      "basis": "2025 edition, organiser figure"
+     }
     }
    ]
   },
@@ -1431,13 +1652,26 @@
      "end": "2027-01-18",
      "url": "https://www.sortiraparis.com/en/what-to-do-in-paris/shows-and-fairs/guides/181704-major-trade-shows-not-to-miss-in-2027-in-paris-and-the-ile-de-france-region",
      "kind": "meeting",
-     "tentative": true
+     "tentative": true,
+     "at": [
+      "villepinte"
+     ],
+     "usual": true,
+     "known": {
+      "people": 69086,
+      "basis": "January 2025 edition"
+     }
     },
     {
      "name": "Paris Half Marathon",
      "start": "2027-03-07",
      "end": "2027-03-07",
-     "url": "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/210126-paris-half-marathon-2027-when-it-takes-place-and-how-to-register"
+     "url": "https://www.sortiraparis.com/en/what-to-do-in-paris/sport-wellness/articles/210126-paris-half-marathon-2027-when-it-takes-place-and-how-to-register",
+     "at": [
+      "alex3",
+      "champs"
+     ],
+     "mass": true
     },
     {
      "name": "SITL logistics fair",
@@ -1449,26 +1683,51 @@
      "known": {
       "people": 27000,
       "basis": "organiser target, per a listing"
-     }
+     },
+     "at": [
+      "versailles"
+     ]
     },
     {
      "name": "Paris Marathon",
      "start": "2027-04-04",
      "end": "2027-04-04",
-     "url": "https://www.redbull.com/fr-fr/marathon-paris-2027"
+     "url": "https://www.redbull.com/fr-fr/marathon-paris-2027",
+     "at": [
+      "champs",
+      "etoile"
+     ],
+     "mass": true,
+     "known": {
+      "people": 55000,
+      "basis": "runners, per a listing"
+     }
     },
     {
      "name": "Roland-Garros",
      "start": "2027-05-17",
      "end": "2027-06-06",
-     "url": "https://parisjetaime.com/eng/convention/article/top-events-paris-a1210"
+     "url": "https://parisjetaime.com/eng/convention/article/top-events-paris-a1210",
+     "at": [
+      "rg"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "Paris Air Show",
      "start": "2027-06-14",
      "end": "2027-06-20",
      "url": "https://www.siae.fr/en/practical-info",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "bourget"
+     ],
+     "usual": true,
+     "known": {
+      "people": 305200,
+      "basis": "2025 edition, organiser figure"
+     }
     },
     {
      "name": "VivaTech",
@@ -1479,13 +1738,22 @@
      "known": {
       "people": 200000,
       "basis": "a listing's rough figure, may count repeat visits"
-     }
+     },
+     "at": [
+      "versailles"
+     ],
+     "usual": true
     },
     {
      "name": "Tour de France finish",
      "start": "2027-07-25",
      "end": "2027-07-25",
-     "url": "https://parisjetaime.com/eng/convention/article/top-events-paris-a1210"
+     "url": "https://parisjetaime.com/eng/convention/article/top-events-paris-a1210",
+     "at": [
+      "champs"
+     ],
+     "usual": true,
+     "mass": true
     }
    ]
   },
@@ -1588,13 +1856,27 @@
      "name": "Rome Marathon",
      "start": "2027-03-14",
      "end": "2027-03-14",
-     "url": "https://www.infront.sport/news/run-rome-the-marathon-confirmed-through-2031-with-2027-race-set-for-14-march"
+     "url": "https://www.infront.sport/news/run-rome-the-marathon-confirmed-through-2031-with-2027-race-set-for-14-march",
+     "at": [
+      "colosseum",
+      "circo"
+     ],
+     "mass": true,
+     "known": {
+      "people": 35000,
+      "basis": "2026 runners, per a listing"
+     }
     },
     {
      "name": "Internazionali d'Italia tennis",
      "start": "2027-05-04",
      "end": "2027-05-16",
-     "url": "https://turismoroma.it/en/node/175799"
+     "url": "https://turismoroma.it/en/node/175799",
+     "at": [
+      "foro"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "SRS robotic surgery congress",
@@ -1602,14 +1884,28 @@
      "end": "2027-06-27",
      "url": "https://www.hoteldomidea.com/en/srs-world-congress-robotic-surgery-2027-hotel/",
      "kind": "meeting",
-     "tentative": true
+     "tentative": true,
+     "at": [
+      "nuvola"
+     ],
+     "known": {
+      "people": 3500,
+      "basis": "2026 edition, organiser figure"
+     }
     },
     {
      "name": "B-CAD building and design fair",
      "start": "2027-09-17",
      "end": "2027-09-19",
      "url": "https://www.bcadexpo.com/",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "nuvola"
+     ],
+     "known": {
+      "people": 30000,
+      "basis": "2026 edition, press report"
+     }
     }
    ]
   },
@@ -1712,20 +2008,38 @@
      "name": "Venice Carnival",
      "start": "2027-01-23",
      "end": "2027-02-09",
-     "url": "https://carnevale.venezia.it/en/"
+     "url": "https://carnevale.venezia.it/en/",
+     "at": [
+      "sanmarco"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "Vinitaly, Verona",
      "start": "2027-04-11",
      "end": "2027-04-14",
      "url": "https://www.vinitaly.com/en",
-     "kind": "meeting"
+     "kind": "meeting",
+     "at": [
+      "verona"
+     ],
+     "usual": true,
+     "known": {
+      "people": 90000,
+      "basis": "2026 edition, organiser figure"
+     }
     },
     {
      "name": "Biennale Architettura opening",
      "start": "2027-05-06",
      "end": "2027-05-08",
-     "url": "https://www.labiennale.org/en/architecture/2027/information"
+     "url": "https://www.labiennale.org/en/architecture/2027/information",
+     "at": [
+      "giardini",
+      "arsenale"
+     ],
+     "usual": true
     },
     {
      "name": "Fiera Campionaria, Padua",
@@ -1733,19 +2047,33 @@
      "end": "2027-05-16",
      "url": "https://www.eventseye.com/fairs/f-la-fiera-campionaria-10102-1.html",
      "kind": "meeting",
-     "tentative": true
+     "tentative": true,
+     "at": [
+      "padova"
+     ],
+     "usual": true
     },
     {
      "name": "Venice Film Festival",
      "start": "2027-09-01",
      "end": "2027-09-11",
-     "url": "https://www.labiennale.org/en/cinema/2027"
+     "url": "https://www.labiennale.org/en/cinema/2027",
+     "at": [
+      "lido"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "Regata Storica",
      "start": "2027-09-05",
      "end": "2027-09-05",
-     "url": "https://www.veneziaunica.it/en/things-to-do-in-venice/events/regata-storica-di-venezia"
+     "url": "https://www.veneziaunica.it/en/things-to-do-in-venice/events/regata-storica-di-venezia",
+     "at": [
+      "foscari"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "Marmomac, Verona",
@@ -1756,7 +2084,11 @@
      "known": {
       "people": 50000,
       "basis": "typical edition, per a listing"
-     }
+     },
+     "at": [
+      "verona"
+     ],
+     "usual": true
     },
     {
      "name": "Fieracavalli, Verona",
@@ -1764,7 +2096,15 @@
      "end": "2027-11-07",
      "url": "https://www.stanport.it/en/fair-calendar/",
      "kind": "meeting",
-     "tentative": true
+     "tentative": true,
+     "at": [
+      "verona"
+     ],
+     "usual": true,
+     "known": {
+      "people": 140000,
+      "basis": "2025 edition, organiser figure"
+     }
     }
    ],
    "busyDays": {
@@ -1945,7 +2285,11 @@
      "name": "Vienna Opera Ball",
      "start": "2027-02-04",
      "end": "2027-02-04",
-     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852",
+     "at": [
+      "opera"
+     ],
+     "usual": true
     },
     {
      "name": "European Congress of Radiology",
@@ -1956,7 +2300,11 @@
      "known": {
       "people": 20000,
       "basis": "expected for 2027, Vienna Convention Bureau"
-     }
+     },
+     "at": [
+      "acv"
+     ],
+     "usual": true
     },
     {
      "name": "EAHP hospital pharmacists congress",
@@ -1967,7 +2315,10 @@
      "known": {
       "people": 3000,
       "basis": "expected for 2027, Vienna Convention Bureau"
-     }
+     },
+     "at": [
+      "acv"
+     ]
     },
     {
      "name": "EGU geosciences assembly",
@@ -1978,25 +2329,44 @@
      "known": {
       "people": 20027,
       "basis": "2026 edition, on site"
-     }
+     },
+     "at": [
+      "acv"
+     ],
+     "usual": true
     },
     {
      "name": "Vienna City Marathon",
      "start": "2027-04-18",
      "end": "2027-04-18",
-     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852",
+     "at": [
+      "acv",
+      "burg"
+     ],
+     "mass": true
     },
     {
      "name": "Genuss Festival",
      "start": "2027-05-07",
      "end": "2027-05-09",
-     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852",
+     "at": [
+      "stadtpark"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "Summer Night Concert, Schönbrunn",
      "start": "2027-06-11",
      "end": "2027-06-11",
-     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852",
+     "at": [
+      "schonbrunn"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "European Astronomical Society meeting",
@@ -2007,25 +2377,40 @@
      "known": {
       "people": 1500,
       "basis": "expected for 2027, Vienna Convention Bureau"
-     }
+     },
+     "at": [
+      "acv"
+     ]
     },
     {
      "name": "Donauinselfest",
      "start": "2027-06-25",
      "end": "2027-06-27",
-     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852",
+     "at": [
+      "insel"
+     ],
+     "usual": true,
+     "mass": true
     },
     {
      "name": "Long Night of Museums",
      "start": "2027-10-02",
      "end": "2027-10-02",
-     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852",
+     "wide": true
     },
     {
      "name": "New Year's Eve Trail",
      "start": "2027-12-31",
      "end": "2027-12-31",
-     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852"
+     "url": "https://b2b.wien.info/de/reiseplanung/programmtipps/event-highlights-2027-1138852",
+     "at": [
+      "stephan",
+      "burg"
+     ],
+     "usual": true,
+     "mass": true
     }
    ]
   }
@@ -3740,6 +4125,269 @@
     "2027-12-31": "New Year’s Day"
    },
    "school": []
+  }
+ },
+ "venues": {
+  "metropolitan-expo": {
+   "name": "Metropolitan Expo",
+   "lon": 23.93,
+   "lat": 37.92,
+   "approx": true
+  },
+  "megaron": {
+   "name": "Megaron Athens conference centre",
+   "lon": 23.7542,
+   "lat": 37.9811
+  },
+  "panathenaic": {
+   "name": "Panathenaic Stadium",
+   "lon": 23.7411,
+   "lat": 37.9683
+  },
+  "syntagma": {
+   "name": "Syntagma Square",
+   "lon": 23.7347,
+   "lat": 37.9756
+  },
+  "tif": {
+   "name": "Thessaloniki exhibition centre",
+   "lon": 22.955,
+   "lat": 40.627
+  },
+  "fira": {
+   "name": "Fira",
+   "lon": 25.4317,
+   "lat": 36.42
+  },
+  "rai": {
+   "name": "RAI Amsterdam",
+   "lon": 4.8883,
+   "lat": 52.3422
+  },
+  "ndsm": {
+   "name": "NDSM wharf",
+   "lon": 4.8915,
+   "lat": 52.4016
+  },
+  "olympic": {
+   "name": "Olympic Stadium",
+   "lon": 4.8542,
+   "lat": 52.3434
+  },
+  "prins": {
+   "name": "Prins Hendrikkade",
+   "lon": 4.9061,
+   "lat": 52.3736
+  },
+  "fira-gv": {
+   "name": "Fira Gran Via",
+   "lon": 2.128,
+   "lat": 41.355,
+   "approx": true
+  },
+  "fira-mj": {
+   "name": "Fira Montjuïc",
+   "lon": 2.151,
+   "lat": 41.373,
+   "approx": true
+  },
+  "forum": {
+   "name": "Parc del Fòrum",
+   "lon": 2.225,
+   "lat": 41.4114
+  },
+  "arc": {
+   "name": "Arc de Triomf",
+   "lon": 2.1806,
+   "lat": 41.391,
+   "approx": true
+  },
+  "catalunya": {
+   "name": "Plaça de Catalunya",
+   "lon": 2.1701,
+   "lat": 41.387
+  },
+  "bella": {
+   "name": "Bella Center",
+   "lon": 12.5785,
+   "lat": 55.6378
+  },
+  "faelled": {
+   "name": "Fælledparken",
+   "lon": 12.57,
+   "lat": 55.6997
+  },
+  "radhus": {
+   "name": "City Hall Square",
+   "lon": 12.5688,
+   "lat": 55.6761
+  },
+  "roskilde": {
+   "name": "Roskilde festival site",
+   "lon": 12.0767,
+   "lat": 55.6217
+  },
+  "mladez": {
+   "name": "Park Mladeži",
+   "lon": 16.444,
+   "lat": 43.519
+  },
+  "bacvice": {
+   "name": "Bačvice",
+   "lon": 16.448,
+   "lat": 43.502,
+   "approx": true
+  },
+  "fil": {
+   "name": "FIL exhibition centre",
+   "lon": -9.0939,
+   "lat": 38.7709
+  },
+  "jeronimos": {
+   "name": "Jerónimos Monastery",
+   "lon": -9.2056,
+   "lat": 38.6978
+  },
+  "comercio": {
+   "name": "Praça do Comércio",
+   "lon": -9.1364,
+   "lat": 38.7075
+  },
+  "alges": {
+   "name": "Algés waterfront",
+   "lon": -9.2295,
+   "lat": 38.6958
+  },
+  "saojorge": {
+   "name": "Cinema São Jorge",
+   "lon": -9.1465,
+   "lat": 38.7204
+  },
+  "villepinte": {
+   "name": "Paris Nord Villepinte",
+   "lon": 2.5175,
+   "lat": 48.9711
+  },
+  "versailles": {
+   "name": "Paris Expo Porte de Versailles",
+   "lon": 2.2891,
+   "lat": 48.8319
+  },
+  "rg": {
+   "name": "Roland-Garros stadium",
+   "lon": 2.2494,
+   "lat": 48.8463
+  },
+  "bourget": {
+   "name": "Le Bourget exhibition centre",
+   "lon": 2.434,
+   "lat": 48.948,
+   "approx": true
+  },
+  "champs": {
+   "name": "Champs-Élysées",
+   "lon": 2.3079,
+   "lat": 48.8697
+  },
+  "etoile": {
+   "name": "Arc de Triomphe",
+   "lon": 2.295,
+   "lat": 48.8738
+  },
+  "alex3": {
+   "name": "Pont Alexandre III",
+   "lon": 2.3136,
+   "lat": 48.8636
+  },
+  "foro": {
+   "name": "Foro Italico",
+   "lon": 12.4574,
+   "lat": 41.9325
+  },
+  "nuvola": {
+   "name": "La Nuvola convention centre",
+   "lon": 12.4716,
+   "lat": 41.8308
+  },
+  "colosseum": {
+   "name": "Colosseum",
+   "lon": 12.4922,
+   "lat": 41.8903
+  },
+  "circo": {
+   "name": "Circus Maximus",
+   "lon": 12.4857,
+   "lat": 41.8859
+  },
+  "sanmarco": {
+   "name": "Piazza San Marco",
+   "lon": 12.338,
+   "lat": 45.434
+  },
+  "giardini": {
+   "name": "Biennale Gardens",
+   "lon": 12.3579,
+   "lat": 45.429
+  },
+  "arsenale": {
+   "name": "Venetian Arsenal",
+   "lon": 12.3531,
+   "lat": 45.4353
+  },
+  "lido": {
+   "name": "Palazzo del Cinema, Lido",
+   "lon": 12.3671,
+   "lat": 45.4058
+  },
+  "foscari": {
+   "name": "Ca' Foscari, Grand Canal",
+   "lon": 12.3266,
+   "lat": 45.4345
+  },
+  "verona": {
+   "name": "Veronafiere, Verona",
+   "lon": 10.9802,
+   "lat": 45.4178
+  },
+  "padova": {
+   "name": "Fiera di Padova, Padua",
+   "lon": 11.8906,
+   "lat": 45.4148
+  },
+  "opera": {
+   "name": "Vienna State Opera",
+   "lon": 16.3692,
+   "lat": 48.2033
+  },
+  "acv": {
+   "name": "Austria Center Vienna",
+   "lon": 16.4142,
+   "lat": 48.2353
+  },
+  "burg": {
+   "name": "Burgtheater",
+   "lon": 16.3614,
+   "lat": 48.2103
+  },
+  "stadtpark": {
+   "name": "Stadtpark",
+   "lon": 16.3794,
+   "lat": 48.2027
+  },
+  "schonbrunn": {
+   "name": "Schönbrunn Palace",
+   "lon": 16.3123,
+   "lat": 48.1848
+  },
+  "insel": {
+   "name": "Donauinsel",
+   "lon": 16.4088,
+   "lat": 48.229
+  },
+  "stephan": {
+   "name": "Stephansplatz",
+   "lon": 16.3716,
+   "lat": 48.208
   }
  },
  "notes": [
