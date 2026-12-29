@@ -1,6 +1,6 @@
 # Destination Overview
 
-A static web app for tourism authorities. People pick the cities or countries they look after and get four views:
+A static web app for tourism authorities. It opens on a home page with no place chosen. People pick the cities or countries they look after and get four views:
 
 - **Overview**: current alerts there and in the visitor markets, what other governments say about travelling there, and the next 8 weeks of crowds, busy areas, events and school holidays.
 - **Pressure check**: scores exposure (open data) and preparedness (15 answers), recommends actions and includes a toolkit.
@@ -28,6 +28,7 @@ This rewrites `data/planner.json`. For another year, use `npm run data -- 2028`.
 
 ## Files
 
+- `style.css` follows the TOPOSOPHY brand guidelines (2024): black, white and silver, pomegranate and vermilion, Roboto online. The colours are variables at the top.
 - `model.js`: the forecast. `npm test` checks it.
 - `index.html`, `style.css`, `app.js`: the page, the place picker and the overview. `calendar.js` and `world.js` are the other two views, and `dom.js` holds shared helpers.
 - `overview.js`: picks out what matters to one place. Tested in `test/overview.test.js`.

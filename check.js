@@ -155,7 +155,7 @@ function toolkit(root, s) {
 // A plain page that prints well and opens in a browser or Word.
 function page(t, s, f) {
   const e = (x) => String(x).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), li = (l) => `<ul>${l.map((x) => `<li>${e(x)}</li>`).join('')}</ul>`;
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${e(t.name)}</title><style>body{font:16px/1.5 sans-serif;max-width:700px;margin:40px auto;padding:0 20px}li{margin:6px 0}</style><h1>${e(t.name)}</h1><p>${e(place.name)}. ${e(f(t.intro))}</p>${t.items ? li(t.items.map((x, i) => `${s.ticks[t.id]?.[i] ? '☑' : '☐'} ${x}`)) : t.parts.map((p) => `<h2>${e(p.title)}</h2>${li(p.steps.map(f))}`).join('')}</html>`;
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${e(t.name)}</title><style>body{font:16px/1.5 Roboto,Arial,sans-serif;color:#000;max-width:700px;margin:40px auto;padding:0 20px}svg{width:170px;display:block;margin-bottom:40px}h1,h2{font-weight:500;line-height:1.2}h2{border-top:1px solid #000;padding-top:14px;margin-top:32px}li{margin:6px 0}</style>${document.querySelector('.brand svg')?.outerHTML ?? ''}<h1>${e(t.name)}</h1><p>${e(place.name)}. ${e(f(t.intro))}</p>${t.items ? li(t.items.map((x, i) => `${s.ticks[t.id]?.[i] ? '☑' : '☐'} ${x}`)) : t.parts.map((p) => `<h2>${e(p.title)}</h2>${li(p.steps.map(f))}`).join('')}</html>`;
 }
 const say = (t) => { $('checkmsg').textContent = t; };
 async function saveFile(name, text, type) { say(await download(name, text, type) ? '' : 'The file was not saved.'); }

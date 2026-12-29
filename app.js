@@ -5,7 +5,7 @@ import * as world from './world.js';
 import { drawsCrowd, extremeWeek, rankAreas } from './model.js';
 import { ahead, alertsFor, holidaysAhead, marketAlerts, serious } from './overview.js';
 
-// The shell: the places a person follows, the four views, and the overview of the active place.
+// The shell: the home page, the places a person follows, the four views, and the overview of the active place.
 // A place is 'athens' (a destination with a forecast) or 'c-GR' (a country).
 const names = new Intl.DisplayNames(['en'], { type: 'region' });
 const iso2 = (c) => (c === 'EL' ? 'GR' : c);
@@ -26,7 +26,8 @@ const valid = (p) => typeof p === 'string' && (p.startsWith('c-') ? /^c-[A-Z]{2}
 // The middle of a destination's busy areas. Regions with several towns use the strongest one.
 const centreOf = (d) => d?.areas?.list[0];
 const items = () => monitor?.items ?? [];
-const view = () => (VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview');
+// The app opens on a home page with no place chosen. An overview needs a place, so without one it is home too.
+const view = () => { const h = location.hash.slice(1); return VIEWS.includes(h) && (active || h !== 'overview') ? h : 'home'; };
 const press = (text, onclick, className = '') => Object.assign(el('button', { type: 'button', textContent: text, className }), { onclick });
 const top = (days) => days.reduce((a, b) => (b.index > a.index ? b : a));
 
@@ -41,12 +42,12 @@ function openCheck(t) { checkTab = t; jump('pressure'); scrollTo(0, 0); }
 const openAlert = (id) => { jump('world'); world.show(id); };
 
 function setPlaces(list, next) {
-  places = [...new Set(list)]; active = next ?? (places.includes(active) ? active : places[0] ?? null);
+  places = [...new Set(list)]; active = next ?? (places.includes(active) ? active : null);
   store.set('do:places', places); store.set('do:active', active);
   const codes = new Set(places.flatMap((p) => [codeOf(p), ...(destOf(p) ? [destOf(p)] : inCountry(codeOf(p))).flatMap((d) => d.markets.map((m) => m.code))]));
   const near = new Set(places.flatMap((p) => alertsFor(items(), codeOf(p), centreOf(destOf(p))).map((i) => i.id)));
   if (monitor) world.follow((i) => near.has(i.id) || i.cc?.some((c) => codes.has(c)), places.length > 0);
-  render();
+  if (active && view() === 'home') { jump('overview'); scrollTo(0, 0); } else render();
 }
 const addPlace = (p) => setPlaces([...places, p], p);
 
@@ -204,13 +205,12 @@ function compareBand(title, list) {
 
 function welcome() {
   const go = press('Search cities and countries', openPicker, 'main');
-  $('extra').replaceChildren(el('div', { className: 'welcome' }, el('div', {}, go, el('h2', { textContent: `With a crowd forecast for ${planner.year}` }), el('div', { className: 'choices' }, ...planner.destinations.map((d) => press(d.name, () => addPlace(d.id)))), el('p', { textContent: 'Any other country works too: you get alerts, foreign travel advice and the readiness check.' })), europe ? europeMap() : ''));
+  $('extra').replaceChildren(el('div', { className: 'welcome' }, el('div', {}, go, ...(places.length ? [el('h2', { textContent: 'Your places' }), el('div', { className: 'choices yours' }, ...places.map((p) => press(nameOf(p), () => addPlace(p))))] : []), el('h2', { textContent: `With a crowd forecast for ${planner.year}` }), el('div', { className: 'choices' }, ...planner.destinations.filter((d) => !places.includes(d.id)).map((d) => press(d.name, () => addPlace(d.id)))), el('p', { textContent: 'Any other country works too: you get alerts, foreign travel advice and the readiness check.' })), europe ? europeMap() : ''));
   $('v-overview').replaceChildren(band('', el('ul', { className: 'three' }, ...[['See it coming', 'A day-by-day forecast of crowds, with the events, holidays and areas behind each busy day.'], ['Know if you are ready', 'Fifteen questions and open data give two scores: how much pressure you face, and how prepared you are.'], ['Act on it', 'A ranked plan for your destination, with a playbook and checklists your teams can use.']].map(([t, x]) => el('li', {}, el('h2', { textContent: t }), el('p', { textContent: x }))))));
   return { title: 'How busy will your destination get, and are you ready?', sub: 'Choose the city, region or country you look after.' };
 }
 
 function overview() {
-  if (!active) return welcome();
   const code = codeOf(active), d = destOf(active), inside = inCountry(code), days = d ? calendar.forecastFor(d) : [], next = ahead(days, today), left = ahead(days, today, 366), kids = [];
   const n = monitor ? serious(alertsFor(items(), code, centreOf(d))).length : null, r = check.ready() ? check.result(active) : null, peak = d && extremeWeek(left.length > 7 ? left : days);
   const facts = [
@@ -249,16 +249,18 @@ function calendarView() {
 const setHead = (h) => { $('headline').textContent = h.title; $('summary').textContent = h.sub; };
 function render() {
   const v = view(), moved = v !== lastView; lastView = v;
-  document.body.dataset.view = active || v !== 'overview' ? v : 'welcome';
+  if (v === 'home' && active) { active = null; store.set('do:active', null); }
+  document.body.dataset.view = v === 'home' ? 'welcome' : v;
+  document.querySelector('nav a').hidden = !active;
   $('place').textContent = active ? nameOf(active) : 'Choose a place';
   $('switch').setAttribute('aria-label', active ? `${nameOf(active)}. Change place` : 'Choose a place');
-  for (const x of VIEWS) $(`v-${x}`).hidden = x !== v;
+  for (const x of VIEWS) $(`v-${x}`).hidden = x !== (v === 'home' ? 'overview' : v);
   for (const a of document.querySelectorAll('nav a')) if (a.hash === `#${v}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   $('w-mapbox').hidden = v !== 'world' || !monitor;
   if (v === 'world' && !monitor) $('v-world').hidden = true;
   $('old').hidden = !monitor || !world.late() || !['overview', 'world'].includes(v);
-  if (v !== 'overview') $('extra').replaceChildren();
-  setHead(v === 'overview' ? overview() : v === 'pressure' ? pressureView() : v === 'calendar' ? calendarView() : monitor ? world.head() : { title: "The alerts couldn't be loaded", sub: 'Refresh the page to try again.' });
+  if (v !== 'overview' && v !== 'home') $('extra').replaceChildren();
+  setHead(v === 'home' ? welcome() : v === 'overview' ? overview() : v === 'pressure' ? pressureView() : v === 'calendar' ? calendarView() : monitor ? world.head() : { title: "The alerts couldn't be loaded", sub: 'Refresh the page to try again.' });
   return moved;
 }
 
@@ -274,7 +276,7 @@ try {
     if (world.late()) $('old').textContent = `The alerts are ${world.age()} old, so an update was missed. Check the sources for the current situation.`;
   }
   const saved = store.get('do:places', [store.get('vpp:destination', null)].filter(Boolean));
-  active = store.get('do:active', null); if (active && !valid(active)) active = null;
+  active = store.get('do:active', null); if (active && (!valid(active) || view() === 'home')) active = null;
   setPlaces((Array.isArray(saved) ? saved : []).filter(valid));
   addEventListener('hashchange', () => { if (!jumping) { render(); scrollTo(0, 0); } jumping = false; });
 } catch (err) {

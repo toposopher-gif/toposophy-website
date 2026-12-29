@@ -64,7 +64,7 @@ function drawMap(land) {
     c.addEventListener('click', () => show(i.id));
     return c;
   }));
-  $('w-mapnote').textContent = `Earthquakes, storms, fires, floods and droughts. Pale is minor, orange is serious, red is severe. Select a dot for details. Other alerts are only in the list.`;
+  $('w-mapnote').textContent = `Earthquakes, storms, fires, floods and droughts. Grey is minor, coral is serious, white is severe. Select a dot for details. Other alerts are only in the list.`;
 }
 
 export function head() {
