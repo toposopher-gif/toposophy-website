@@ -22,3 +22,9 @@ export async function download(name, text, type = 'text/csv') {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return true;
 }
+export const svg = (tag, attrs = {}, ...kids) => {
+  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  n.append(...kids.filter((k) => k != null));
+  return n;
+};

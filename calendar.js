@@ -1,6 +1,6 @@
 import { drawsCrowd, placeEvents, rankAreas, smooth, busyPeriods, addDays, forecast, extremeWeek, levelOf, LEVELS, DEFAULTS, weekday, cleanEvent, parseEvents, toCsv, parse } from './model.js';
 
-import { $, download as saveFile, el, link, plural, store } from './dom.js';
+import { $, download as saveFile, el, link, plural, store, svg } from './dom.js';
 
 // The crowd calendar for one destination. The shell calls init once, then pick for each destination.
 const fmt = (d, o) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...o }).format(parse(d));
@@ -153,6 +153,7 @@ function renderDetail() {
 }
 
 // Parts of the city, strongest first, for the selected day.
+let everyArea = false;
 function renderAreas() {
   const d = days.find((x) => x.date === selected), { list: found = [], cells = [], stays } = dest.areas ?? {};
   const list = rankAreas(found, d, dest.published, dest.spots);
@@ -163,13 +164,14 @@ function renderAreas() {
   const level = d.level.id >= 3 ? 'Expect the most pressure in these areas, strongest first.' : 'Any crowding is most likely in these areas, strongest first.';
   $('wherenote').textContent = `${long(d.date)} is ${d.level.name.toLowerCase()} overall (${Math.round(d.index)}). ${level} ${list.some((a) => a.extra || a.big) ? 'Places with a big event that day come first.' : 'No big event is linked to a place that day, so this is the usual order.'}`;
   $('maps').replaceChildren(...towns.map((t) => el('figure', {}, areaMap(list, cells, t), towns.length > 1 ? el('figcaption', { textContent: t }) : '')));
-  $('mapkey').textContent = `${stays ? 'Stronger colour means more guest stays in short-term rentals. Numbers match the list.' : 'Numbers match the list. No guest stay data is available here, so the order uses sights only.'}${list.some((a) => a.spot) ? ' A pin on the edge of the map is further out in that direction.' : ''}`;
+  $('mapkey').textContent = `${stays ? 'Larger dots mean more guest stays in short-term rentals. Numbers match the list.' : 'Numbers match the list. No guest stay data is available here, so the order uses sights only.'}${list.some((a) => a.spot) ? ' A pin on the edge of the map is further out in that direction.' : ''}`;
   const far = new Map(dest.spots.filter((s) => s.far).map((s) => [s.name, s.far]));
   $('elsewhere').replaceChildren(...publishedOn(d.date).filter((e) => e.wide || !e.areas.length || e.areas.some((n) => far.has(n))).map((e) => el('li', {}, link(e.name, e.url), `: ${e.wide ? 'across the city' : e.areas.length ? `${e.areas[0]}, about ${far.get(e.areas[0])} km from the areas above` : 'venue not confirmed'}`)));
   $('elsewheretitle').hidden = !$('elsewhere').children.length;
   const top = Math.max(...found.flatMap((a) => [a.sights, a.stays ?? 0]));
   const bar = (label, v) => { const i = el('i'); i.style.width = `${v / top * 100}%`; return [el('dt', { textContent: label }), el('div', { className: 'track', ariaHidden: 'true' }, i), el('dd', { textContent: `${v < 1 ? v : Math.round(v)}%` })]; };
-  $('areas').replaceChildren(...list.map((a) => {
+  $('allareas').hidden = list.length <= 6; $('allareas').textContent = everyArea ? 'Show the top six' : `Show all ${list.length} areas`;
+  $('areas').replaceChildren(...list.slice(0, everyArea ? 99 : 6).map((a) => {
     const known = a.places.filter((p) => p.visitors).slice(0, 2).map((p) => `${p.name}: ${num(p.visitors)} visitors in ${p.year}`);
     const others = a.places.map((p) => p.name).filter((n) => !a.name.includes(n)).slice(0, 3);
     return el('li', {},
@@ -184,7 +186,7 @@ function renderAreas() {
 }
 
 // A town drawn from its guest stays, with the numbered areas on top.
-function areaMap(list, cells, town) {
+export function areaMap(list, cells, town) {
   const mine = list.filter((a) => a.town === town && !a.spot), spots = list.filter((a) => a.town === town && a.spot), k = Math.cos(mine[0].lat * Math.PI / 180);
   const X = (lon) => lon * k * 1000, Y = (lat) => -lat * 1000, pad = 9;
   const xs = mine.map((a) => X(a.lon)), ys = mine.map((a) => Y(a.lat));
@@ -192,10 +194,10 @@ function areaMap(list, cells, town) {
   let x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
   const w = Math.max(28, x1 - x0, (y1 - y0) * 4 / 3), h = w * 3 / 4, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   x0 = cx - w / 2; y0 = cy - h / 2;
-  const root = svg('svg', { viewBox: `${x0} ${y0} ${w} ${h}`, role: 'img', 'aria-label': `Map of ${town}: ${[...mine, ...spots].map((a) => `${list.indexOf(a) + 1}, ${a.name}`).join('; ')}` });
+  const root = svg('svg', { class: 'areamap', viewBox: `${x0} ${y0} ${w} ${h}`, role: 'img', 'aria-label': `Map of ${town}: ${[...mine, ...spots].map((a) => `${list.indexOf(a) + 1}, ${a.name}`).join('; ')}` });
   const seen = cells.filter(([lon, lat]) => X(lon) > x0 - 2 && X(lon) < x0 + w + 2 && Y(lat) > y0 - 2 && Y(lat) < y0 + h + 2);
   const max = Math.max(...seen.map((c) => c[2]));
-  root.append(...seen.map(([lon, lat, v]) => svg('rect', { class: 'cell', x: X(lon) - 1, y: Y(lat) - 1, width: 1.92, height: 1.92, opacity: (0.1 + 0.8 * Math.sqrt(v / max)).toFixed(2) })));
+  root.append(...seen.map(([lon, lat, v]) => svg('circle', { class: 'cell', cx: X(lon), cy: Y(lat), r: (0.22 + 0.74 * Math.sqrt(v / max)).toFixed(2) })));
   for (const a of [...[...mine].reverse(), ...spots]) {
     const g = svg('g', { class: 'pin' }), r = w / 38, in_ = (v, lo, size) => Math.max(lo + r * 1.3, Math.min(lo + size - r * 1.3, v));
     const px = in_(X(a.lon), x0, w), py = in_(Y(a.lat), y0, h);
@@ -253,12 +255,6 @@ function renderPeriods(periods) {
   }));
 }
 
-const svg = (tag, attrs = {}, text) => {
-  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  if (text !== undefined) n.textContent = text;
-  return n;
-};
 let chart = null; // geometry of the last drawing, for hover and click
 
 function drawChart() {
@@ -408,6 +404,8 @@ $('import').onchange = async (e) => {
   $('eventmsg').textContent = [`Imported ${res.events.length} events.`, ...res.errors.slice(0, 5)].join('\n');
 };
 $('export').onclick = () => download(`${dest.id}-events.csv`, toCsv(events));
+$('allareas').onclick = () => { everyArea = !everyArea; renderAreas(); };
+export const showAreas = () => $('where').scrollIntoView();
 $('exportdays').onclick = () => {
   const q = (s) => `"${s.replaceAll('"', '""')}"`;
   download(`${dest.id}-${data.year}.csv`, ['date,index,level,why', ...days.map((d) => [d.date, d.index.toFixed(1), d.level.name, q(reasons(d).join(' | '))].join(','))].join('\n'));

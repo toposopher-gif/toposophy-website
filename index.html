@@ -4,28 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Destination Overview</title>
-<meta name="claude:search" content="A destination overview for tourism authorities. Pick cities or countries to see current alerts there and in their visitor markets, what governments say about travelling there, and expected crowds over the next weeks. A visitor pressure check scores exposure and preparedness, recommends actions and includes a playbook and checklists. A crowd calendar covers 13 European destinations in 2027, with maps of the busiest areas. A world map lists outbreaks, disasters, outages and other disruption.">
+<meta name="claude:search" content="A destination overview for tourism authorities. Pick a city, region or country from a map of Europe or a search box to see its year of crowds as a bar picture, current alerts, visitor markets and what to do first. A pressure check asks 15 questions, one at a time, then gives scores, a ranked action plan, a playbook and checklists. A crowd calendar and an alerts page add detail. Deep teal with orange; also known as a tourism dashboard.">
 <meta name="description" content="Crowds and disruption for the cities and countries you look after.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <div class="bar">
-      <p class="brand">Destination Overview</p>
-      <nav aria-label="Views"><a href="#overview">Overview</a><a href="#pressure">Pressure check</a><a href="#calendar">Crowd calendar</a><a href="#world">Disruptions</a></nav>
-    </div>
-    <div id="places" hidden><ul id="chips" aria-label="Your places"></ul><label class="sr" for="add">Add a city or country</label><select id="add"></select></div>
-    <h1 id="headline" tabindex="-1">Loading data…</h1>
+  <div class="wrap bar">
+    <a class="brand" href="#overview">Destination Overview</a>
+    <button type="button" id="switch"><span id="place">Choose a place</span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <nav aria-label="Views"><a href="#overview">Overview</a><a href="#pressure">Pressure check</a><a href="#calendar">Crowds</a><a href="#world">Alerts</a></nav>
+  </div>
+  <div class="wrap hero">
+    <h1 id="headline" tabindex="-1">Loading your overview…</h1>
     <p id="summary"></p>
+    <div id="extra"></div>
     <div id="w-mapbox" hidden><svg id="w-map" viewBox="0 8 360 142" role="img" aria-label="World map of the earthquakes, storms, fires and floods listed below"></svg><p id="w-mapnote"></p></div>
   </div>
 </header>
-<main class="wrap">
+<main>
   <p id="old" hidden></p>
   <div id="v-overview" hidden></div>
-  <div id="v-pressure" hidden></div>
-  <div id="v-calendar" hidden>
+  <div id="v-pressure" class="wrap" hidden></div>
+  <div id="v-calendar" class="wrap" hidden>
     <p id="nocalendar" hidden></p>
     <div id="caldests" class="choices" hidden></div>
     <div id="calbody">
@@ -93,7 +94,7 @@
       <p class="muted" id="wherenote"></p>
       <div class="wheregrid">
         <div><div id="maps"></div><p class="muted" id="mapkey"></p></div>
-        <ol id="areas"></ol>
+        <div><ol id="areas"></ol><button type="button" id="allareas"></button></div>
       </div>
       <h3 id="elsewheretitle" hidden>Also on this day</h3>
       <ul id="elsewhere"></ul>
@@ -106,6 +107,7 @@
       <button id="exportdays" type="button">Download all days as CSV</button>
       <p id="dlmsg" class="muted" role="status"></p>
     </section>
+    <details class="more"><summary>How to read this, data sources and limits</summary>
     <section id="about">
       <div>
         <h2>How to read this</h2>
@@ -119,19 +121,21 @@
         <ul id="notes"></ul>
       </div>
     </section>
+    </details>
     </div>
   </div>
-  <div id="v-world" hidden>
+  <div id="v-world" class="wrap" hidden>
   <div class="filters">
-    <div id="w-topics" role="group" aria-label="Topic"></div>
-    <label>Where <select id="w-where"><option value="">Everywhere</option><option value="mine">My places and their visitor markets</option></select></label>
-    <label>Search <input id="w-search" type="search" autocomplete="off"></label>
-    <label>Checked by <select id="w-status"><option value="">Any number of sources</option><option value="confirmed">Confirmed only</option><option value="single">Single source</option><option value="differ">Sources differ</option></select></label>
+    <div id="w-scope" class="seg" role="group" aria-label="Which alerts"><button type="button" id="w-mine">My places and markets</button><button type="button" id="w-all">Worldwide</button></div>
+    <label class="search"><span class="sr">Search alerts</span><input id="w-search" type="search" placeholder="Search alerts" autocomplete="off"></label>
+    <label><span class="sr">Checked by</span><select id="w-status"><option value="">Any number of sources</option><option value="confirmed">Confirmed only</option><option value="single">Single source</option><option value="differ">Sources differ</option></select></label>
     <label class="check"><input id="w-minor" type="checkbox"> Show minor</label>
+    <div id="w-topics" role="group" aria-label="Topic"></div>
   </div>
   <p id="w-count" role="status"></p>
-  <ul id="w-list"></ul>
+  <div id="w-list"></div>
   <button type="button" id="w-more" hidden>Show more</button>
+  <details class="more"><summary>How alerts are checked, graded and sourced</summary>
   <section class="sources">
     <h2>Sources</h2>
     <p>Each source is checked for errors and, where it publishes a timestamp, for age.</p>
@@ -161,8 +165,16 @@
       <p><strong>This is not a warning service.</strong> Follow official instructions in an emergency.</p>
     </div>
   </section>
+  </details>
   </div>
 </main>
+<dialog id="picker" aria-labelledby="pickertitle">
+  <div class="headrow"><h2 id="pickertitle">Choose a place</h2><button type="button" id="pickerclose">Close</button></div>
+  <label class="sr" for="find">Search for a city or country</label>
+  <input id="find" type="search" placeholder="Search for a city or country" autocomplete="off" autofocus>
+  <div id="mine"><h3>Your places</h3><ul id="minelist"></ul></div>
+  <div id="found"></div>
+</dialog>
 <script type="module" src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
